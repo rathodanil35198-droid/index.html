@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>00–99 Colorful Pair Game & Master Panel</title>
+  <title>00–99 Pair Game</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -14,7 +14,7 @@
       color: #0f172a;
     }
     .app {
-      max-width: 620px;
+      max-width: 600px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: 22px;
@@ -85,7 +85,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .time-box {
       background: #fdf4ff;
@@ -113,6 +113,14 @@
       font-weight: 900;
       color: #92400e;
       letter-spacing: 2px;
+    }
+    .down-box {
+      text-align: center;
+      padding: 28px 16px;
+      border: 3px solid #ef4444;
+      background: #fef2f2;
+      border-radius: 18px;
+      color: #7f1d1d;
     }
     .card {
       border: 2px solid #a5b4fc;
@@ -255,49 +263,6 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .master-btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-    .master-btn:disabled {
-      background: #94a3b8;
-      cursor: not-allowed;
-    }
-    .server-btn {
-      width: 100%;
-      padding: 12px;
-      border: 2px solid #0f172a;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .server-btn.is-up {
-      background: #fee2e2;
-      color: #991b1b;
-      border-color: #dc2626;
-    }
-    .server-btn.is-down {
-      background: #dcfce7;
-      color: #166534;
-      border-color: #16a34a;
-    }
-    .down-box {
-      text-align: center;
-      padding: 28px 16px;
-      border: 3px solid #ef4444;
-      background: #fef2f2;
-      border-radius: 18px;
-      color: #7f1d1d;
-    }
     .msg {
       margin-top: 10px;
       font-size: 13px;
@@ -338,43 +303,6 @@
       font-size: 8px;
       opacity: 0.75;
     }
-    .heat-grid {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 5px;
-      max-height: 300px;
-      overflow-y: auto;
-      padding: 6px;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      background: #f8fafc;
-    }
-    .heat-cell {
-      border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      padding: 5px 2px;
-      text-align: center;
-      background: #ffffff;
-      color: #0f172a;
-      font-size: 11px;
-      font-weight: 800;
-      line-height: 1.25;
-    }
-    .heat-cell.ordered-green {
-      background: #16a34a;
-      border-color: #15803d;
-      color: #ffffff;
-    }
-    .heat-cell.highest-red {
-      background: #dc2626;
-      border-color: #991b1b;
-      color: #ffffff;
-    }
-    .heat-cell span.amt-sub {
-      display: block;
-      font-size: 9px;
-      opacity: 0.95;
-    }
     .log-list {
       display: flex;
       flex-direction: column;
@@ -390,7 +318,6 @@
       font-size: 12px;
       line-height: 1.5;
     }
-    /* ಆಟ ಮುಗಿದ ಹಳೆಯ ಆರ್ಡರ್‌ಗಳು ಕೆಂಪು ಅಕ್ಷರದಲ್ಲಿ ಲಾಕ್ */
     .log-item.locked-old {
       background: #fef2f2;
       border: 2px solid #ef4444;
@@ -427,12 +354,10 @@
       <div class="btn-row">
         <button class="chip-btn active-tab" id="tabGame" onclick="switchView('game')">ಆಟ</button>
         <button class="chip-btn" id="tabLucky" onclick="switchView('lucky')">ಲಕ್ಕಿ ಬಾಕ್ಸ್</button>
-        <button class="chip-btn" id="tabMaster" onclick="switchView('master')">ಮಾಸ್ಟರ್</button>
         <button class="chip-btn" id="langToggle" onclick="toggleLang()">English</button>
       </div>
     </div>
 
-    <!-- TOP TOTAL AMOUNT & ORDERS COUNT -->
     <div class="stats-strip">
       <div class="stat-pill stat-amt">
         <span>ಒಟ್ಟು ಆರ್ಡರ್ ಹಣ</span>
@@ -444,17 +369,15 @@
       </div>
     </div>
 
-    <!-- 3 TIMINGS WITH RIGHT MARK CYCLE -->
-    <div class="timings-bar" id="timingsBar">
+    <div class="timings-bar">
       <div class="time-box" id="slotBadge-12:30">ಆಟ 1: 12:30</div>
       <div class="time-box" id="slotBadge-3:30">ಆಟ 2: 3:30</div>
       <div class="time-box" id="slotBadge-8:30">ಆಟ 3: 8:30</div>
     </div>
 
-    <!-- MASTER STAR BANNER -->
     <div class="star-banner" id="starBanner">★ ★ ★</div>
 
-    <!-- SERVER DOWN NOTICE FOR PLAYERS -->
+    <!-- SERVER DOWN MESSAGE -->
     <div class="down-box hidden" id="serverDownBanner">
       <h2 style="margin:0 0 8px;font-size:20px;">🔒 ಆಟ ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಂತಿದೆ</h2>
       <p style="margin:0;font-size:15px;font-weight:800;">
@@ -463,7 +386,7 @@
     </div>
 
     <div id="mainAppContent">
-      <!-- FIRST PAGE LOGIN CARD (Only once per mobile) -->
+      <!-- FIRST TIME LOGIN -->
       <div class="card card-pink" id="loginCard">
         <h3 style="margin:0 0 10px;font-size:16px;">ಲಾಗಿನ್ ಫಾರಂ (ಮೊದಲ ಬಾರಿ ಮಾತ್ರ)</h3>
         <div class="field">
@@ -478,7 +401,7 @@
         <div class="msg" id="loginMsg"></div>
       </div>
 
-      <!-- GAME VIEW -->
+      <!-- PLAYER GAME VIEW -->
       <div id="gameView" class="hidden">
         <div class="id-banner">
           <span id="userSummary">ಆಟಗಾರ: -</span>
@@ -494,7 +417,7 @@
         <div class="card card-teal">
           <div class="field">
             <label>ಆಟದ ಸಮಯ / Game Slot</label>
-            <select id="slotSelect" onchange="saveSlotPref(); refreshTimingsUI();">
+            <select id="slotSelect" onchange="saveSlotPref()">
               <option value="12:30">12:30 ಆಟ</option>
               <option value="3:30">3:30 ಆಟ</option>
               <option value="8:30">8:30 ಆಟ</option>
@@ -503,17 +426,17 @@
 
           <label>ಪ್ರತಿ ಜೋಡಿ ಅಂಕಿಗೆ ದರ ಆಯ್ಕೆ (₹10 ರಿಂದ ₹100 ವರೆಗೆ)</label>
           <div class="ten-steps" id="tenSteps">
-            <button type="button" class="step-btn" data-rate="8" onclick="setPerPickRate(8, this)">₹8</button>
-            <button type="button" class="step-btn active-step" data-rate="10" onclick="setPerPickRate(10, this)">₹10</button>
-            <button type="button" class="step-btn" data-rate="20" onclick="setPerPickRate(20, this)">₹20</button>
-            <button type="button" class="step-btn" data-rate="30" onclick="setPerPickRate(30, this)">₹30</button>
-            <button type="button" class="step-btn" data-rate="40" onclick="setPerPickRate(40, this)">₹40</button>
-            <button type="button" class="step-btn" data-rate="50" onclick="setPerPickRate(50, this)">₹50</button>
-            <button type="button" class="step-btn" data-rate="60" onclick="setPerPickRate(60, this)">₹60</button>
-            <button type="button" class="step-btn" data-rate="70" onclick="setPerPickRate(70, this)">₹70</button>
-            <button type="button" class="step-btn" data-rate="80" onclick="setPerPickRate(80, this)">₹80</button>
-            <button type="button" class="step-btn" data-rate="90" onclick="setPerPickRate(90, this)">₹90</button>
-            <button type="button" class="step-btn" data-rate="100" onclick="setPerPickRate(100, this)">₹100</button>
+            <button type="button" class="step-btn" onclick="setPerPickRate(8, this)">₹8</button>
+            <button type="button" class="step-btn active-step" onclick="setPerPickRate(10, this)">₹10</button>
+            <button type="button" class="step-btn" onclick="setPerPickRate(20, this)">₹20</button>
+            <button type="button" class="step-btn" onclick="setPerPickRate(30, this)">₹30</button>
+            <button type="button" class="step-btn" onclick="setPerPickRate(40, this)">₹40</button>
+            <button type="button" class="step-btn" onclick="setPerPickRate(50, this)">₹50</button>
+            <button type="button" class="step-btn" onclick="setPerPickRate(60, this)">₹60</button>
+            <button type="button" class="step-btn" onclick="setPerPickRate(70, this)">₹70</button>
+            <button type="button" class="step-btn" onclick="setPerPickRate(80, this)">₹80</button>
+            <button type="button" class="step-btn" onclick="setPerPickRate(90, this)">₹90</button>
+            <button type="button" class="step-btn" onclick="setPerPickRate(100, this)">₹100</button>
           </div>
 
           <div class="summary-box">
@@ -551,80 +474,18 @@
           <div class="lucky-grid" id="luckyGrid"></div>
         </div>
       </div>
-
-      <!-- MASTER PANEL VIEW -->
-      <div id="masterView" class="hidden">
-        <div class="card card-amber">
-          <h3 style="margin:0 0 10px;font-size:16px;">ಸರ್ವರ್ ಕಂಟ್ರೋಲ್ (Server Down / ON)</h3>
-          <button class="server-btn is-up" id="btnServerToggle" onclick="toggleServerDown()">
-            ಸರ್ವರ್ ಡೌನ್ ಮಾಡಿ (OFF / STOP)
-          </button>
-          <div class="msg" id="serverMsg"></div>
-        </div>
-
-        <div class="card card-pink">
-          <h3 style="margin:0 0 10px;font-size:16px;">ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ — ಲಕ್ಕಿ ನಂಬರ್ & ಸ್ಟಾರ್</h3>
-          <div class="field">
-            <label>ಮುಂದಿನ ಆಟದ ಟೈಮಿಂಗ್ ಆಯ್ಕೆ (ಒಂದು ಆಟಕ್ಕೆ ಒಮ್ಮೆ ಮಾತ್ರ OK)</label>
-            <select id="masterSlotSelect" onchange="updateMasterButtonState()">
-              <option value="12:30">12:30 ಆಟ</option>
-              <option value="3:30">3:30 ಆಟ</option>
-              <option value="8:30">8:30 ಆಟ</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>ಲಕ್ಕಿ ಜೋಡಿ ಸಂಖ್ಯೆ (00 ರಿಂದ 99)</label>
-            <input type="text" id="masterInputNum" maxlength="2" placeholder="00 ರಿಂದ 99 (ಉದಾ: 45)" />
-          </div>
-          <div class="field">
-            <label>ಶೋ ಸ್ಟಾರ್ (Star Rating / Display)</label>
-            <select id="masterStarSelect" onchange="saveStarDisplay()">
-              <option value="★">★ (1 Star)</option>
-              <option value="★ ★">★ ★ (2 Stars)</option>
-              <option value="★ ★ ★" selected>★ ★ ★ (3 Stars)</option>
-              <option value="★ ★ ★ ★">★ ★ ★ ★ (4 Stars)</option>
-              <option value="★ ★ ★ ★ ★">★ ★ ★ ★ ★ (5 Stars)</option>
-            </select>
-          </div>
-          <button class="master-btn" id="btnMasterOk" onclick="drawMasterNumber()">OK — ಲಕ್ಕಿ ನಂಬರ್ ಪ್ರಕಟಿಸಿ</button>
-          <div class="msg" id="masterMsg"></div>
-        </div>
-
-        <div class="card">
-          <h3 style="margin:0 0 6px;font-size:15px;">ನಂಬರ್ ಮೊತ್ತದ ವಿವರ</h3>
-          <p style="margin:0 0 8px;font-size:11px;color:#475569;">
-            <strong style="color:#dc2626;">■ ಕೆಂಪು:</strong> ಅತಿ ಹೆಚ್ಚು ಹಣ ಬಂದಿರುವ ನಂಬರ್ &nbsp;|&nbsp;
-            <strong style="color:#16a34a;">■ ಹಸಿರು:</strong> ಆರ್ಡರ್ ಬಂದಿರುವ ನಂಬರ್ &nbsp;|&nbsp;
-            <strong>□ ಬಿಳಿ:</strong> ಆರ್ಡರ್ ಇಲ್ಲದ ನಂಬರ್
-          </p>
-          <div class="heat-grid" id="heatGrid"></div>
-        </div>
-
-        <div class="card">
-          <h3 style="margin:0 0 8px;font-size:15px;">ಬಳಕೆದಾರರ ಆರ್ಡರ್ ಪಟ್ಟಿ (ಹೊಸದು ಮೇಲೆ / ಮುಗಿದ ಆಟ ಕೆಂಪು ಲಾಕ್)</h3>
-          <div class="log-list" id="masterLogsList"></div>
-        </div>
-
-        <div class="card">
-          <h3 style="margin:0 0 8px;font-size:15px;">ಮಾಸ್ಟರ್ ಡ್ರಾ ಇತಿಹಾಸ</h3>
-          <div class="log-list" id="masterHistoryList"></div>
-        </div>
-      </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEYS = {
-      userByPhone: "pairGameUserByPhone_v5",
-      activePhone: "pairGameActivePhone_v5",
-      orders: "pairGameOrders_v5",
-      drawState: "pairGameDrawState_v5",
-      drawnSlotsByDate: "pairGameDrawnSlots_v5",
-      masterHistory: "pairGameMasterHistory_v5",
-      luckyBoxes: "pairGameLuckyBoxes_v5",
-      selectedSlot: "pairGameSelectedSlot_v5",
-      starDisplay: "pairGameStarDisplay_v5",
-      serverDown: "pairGameServerDown_v5"
+    // master.html ನಲ್ಲಿ ಹಾಕಿದ ಅದೇ Firebase Realtime Database URL ಇಲ್ಲಿಯೂ ಹಾಕಿ
+    const FIREBASE_DB_URL = "";
+
+    const SHARED_KEY = "pairGameSharedCloud_v1";
+    const LOCAL_USER_KEYS = {
+      userByPhone: "pairGameCustomerUsers_v1",
+      activePhone: "pairGameCustomerActive_v1",
+      selectedSlot: "pairGameCustomerSlot_v1"
     };
 
     const SLOT_ORDER = ["12:30", "3:30", "8:30"];
@@ -638,27 +499,19 @@
     let selectedPairs = [];
     let perPickRate = 10;
 
-    let userMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.userByPhone) || "{}");
-    let activePhone = localStorage.getItem(STORAGE_KEYS.activePhone) || "";
+    let userMap = JSON.parse(localStorage.getItem(LOCAL_USER_KEYS.userByPhone) || "{}");
+    let activePhone = localStorage.getItem(LOCAL_USER_KEYS.activePhone) || "";
     let currentUser = activePhone && userMap[activePhone] ? userMap[activePhone] : null;
 
-    let allOrders = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders) || "[]");
-    let drawState = JSON.parse(localStorage.getItem(STORAGE_KEYS.drawState) || "null") || {
-      drawn: false,
-      slot: "",
-      number: "00",
-      dateStr: ""
+    let sharedState = {
+      orders: [],
+      drawState: { drawn: false, slot: "", number: "00", dateStr: "" },
+      drawnSlotsByDate: {},
+      masterHistory: [],
+      luckyBoxes: Array(1000).fill(""),
+      starDisplay: "★ ★ ★",
+      isServerDown: false
     };
-    let drawnSlotsByDate = JSON.parse(localStorage.getItem(STORAGE_KEYS.drawnSlotsByDate) || "{}");
-    let masterHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.masterHistory) || "[]");
-    let luckyBoxes = JSON.parse(localStorage.getItem(STORAGE_KEYS.luckyBoxes) || "null");
-    let starDisplay = localStorage.getItem(STORAGE_KEYS.starDisplay) || "★ ★ ★";
-    let isServerDown = localStorage.getItem(STORAGE_KEYS.serverDown) === "true";
-
-    if (!Array.isArray(luckyBoxes) || luckyBoxes.length < 1000) {
-      luckyBoxes = Array(1000).fill("");
-      localStorage.setItem(STORAGE_KEYS.luckyBoxes, JSON.stringify(luckyBoxes));
-    }
 
     function toPairStr(n) {
       return String(n).padStart(2, "0");
@@ -688,53 +541,47 @@
       return String(1000 + Math.abs(hash));
     }
 
-    function applyServerDownUI() {
-      const downBanner = document.getElementById("serverDownBanner");
-      const mainContent = document.getElementById("mainAppContent");
-      const btnServer = document.getElementById("btnServerToggle");
-      const serverMsg = document.getElementById("serverMsg");
-
-      // ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ ತೆರೆದಾಗ ಮಾತ್ರ ಆಡಳಿತಗಾರರಿಗೆ ಕಾಣಿಸಲು ಅನುಕೂಲ
-      const isMasterTabActive = !document.getElementById("masterView").classList.contains("hidden");
-
-      if (isServerDown && !isMasterTabActive) {
-        downBanner.classList.remove("hidden");
-        mainContent.classList.add("hidden");
-      } else {
-        downBanner.classList.add("hidden");
-        mainContent.classList.remove("hidden");
+    async function pushToCloud() {
+      localStorage.setItem(SHARED_KEY, JSON.stringify(sharedState));
+      if (!FIREBASE_DB_URL) return;
+      try {
+        await fetch(`${FIREBASE_DB_URL.replace(/\/$/, "")}/pairGameData.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(sharedState)
+        });
+      } catch (e) {
+        console.error(e);
       }
+    }
 
-      if (btnServer) {
-        if (isServerDown) {
-          btnServer.className = "server-btn is-down";
-          btnServer.textContent = "ಸರ್ವರ್ ಆನ್ ಮಾಡಿ (OPEN / START)";
-          if (serverMsg) {
-            serverMsg.style.color = "#991b1b";
-            serverMsg.textContent = "ಸರ್ವರ್ ಡೌನ್ ಆಗಿದೆ: ಬಳಕೆದಾರರಿಗೆ 'ಇವತ್ತು ನಿಮ್ಮ ಲಕ್ಕಿ ಲಾಟರಿ ಡ್ರಾ ಬಂದಾಗಿದೆ, ನಾಳೆ ಓಪನ್ ಆಗುತ್ತದೆ' ಕಾಣುತ್ತದೆ.";
+    async function syncFromCloud() {
+      if (FIREBASE_DB_URL) {
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL.replace(/\/$/, "")}/pairGameData.json`);
+          const data = await res.json();
+          if (data && typeof data === "object") {
+            sharedState = {
+              orders: Array.isArray(data.orders) ? data.orders : [],
+              drawState: data.drawState || { drawn: false, slot: "", number: "00", dateStr: "" },
+              drawnSlotsByDate: data.drawnSlotsByDate || {},
+              masterHistory: Array.isArray(data.masterHistory) ? data.masterHistory : [],
+              luckyBoxes: Array.isArray(data.luckyBoxes) && data.luckyBoxes.length >= 1000
+                ? data.luckyBoxes
+                : Array(1000).fill(""),
+              starDisplay: data.starDisplay || "★ ★ ★",
+              isServerDown: Boolean(data.isServerDown)
+            };
+            localStorage.setItem(SHARED_KEY, JSON.stringify(sharedState));
           }
-        } else {
-          btnServer.className = "server-btn is-up";
-          btnServer.textContent = "ಸರ್ವರ್ ಡೌನ್ ಮಾಡಿ (OFF / STOP)";
-          if (serverMsg) {
-            serverMsg.style.color = "#166534";
-            serverMsg.textContent = "ಸರ್ವರ್ ಚಾಲನೆಯಲ್ಲಿದೆ (ON).";
-          }
+        } catch (e) {
+          console.error(e);
         }
+      } else {
+        const local = JSON.parse(localStorage.getItem(SHARED_KEY) || "null");
+        if (local) sharedState = { ...sharedState, ...local };
       }
-    }
-
-    function toggleServerDown() {
-      isServerDown = !isServerDown;
-      localStorage.setItem(STORAGE_KEYS.serverDown, String(isServerDown));
-      applyServerDownUI();
-    }
-
-    function saveStarDisplay() {
-      const sel = document.getElementById("masterStarSelect");
-      starDisplay = sel.value;
-      localStorage.setItem(STORAGE_KEYS.starDisplay, starDisplay);
-      document.getElementById("starBanner").textContent = starDisplay;
+      renderPlayerUI();
     }
 
     function doLogin() {
@@ -749,96 +596,42 @@
       }
 
       if (!userMap[phone]) {
-        userMap[phone] = {
-          name,
-          phone,
-          fourId: generate4DigitIdForPhone(phone)
-        };
+        userMap[phone] = { name, phone, fourId: generate4DigitIdForPhone(phone) };
       } else {
         userMap[phone].name = name;
       }
-      localStorage.setItem(STORAGE_KEYS.userByPhone, JSON.stringify(userMap));
-
+      localStorage.setItem(LOCAL_USER_KEYS.userByPhone, JSON.stringify(userMap));
       currentUser = userMap[phone];
       activePhone = phone;
-      localStorage.setItem(STORAGE_KEYS.activePhone, activePhone);
-      renderAll();
+      localStorage.setItem(LOCAL_USER_KEYS.activePhone, activePhone);
+      renderPlayerUI();
     }
 
     function saveSlotPref() {
-      const s = document.getElementById("slotSelect").value;
-      localStorage.setItem(STORAGE_KEYS.selectedSlot, s);
+      localStorage.setItem(LOCAL_USER_KEYS.selectedSlot, document.getElementById("slotSelect").value);
     }
 
     function getTodayDrawnMap() {
       const tKey = todayKey();
-      if (!drawnSlotsByDate[tKey]) {
-        drawnSlotsByDate[tKey] = {};
-      }
-      return drawnSlotsByDate[tKey];
-    }
-
-    function isSlotDrawnToday(slotKey) {
-      const todayMap = getTodayDrawnMap();
-      return Boolean(todayMap[slotKey]);
+      return sharedState.drawnSlotsByDate[tKey] || {};
     }
 
     function isSlotCompletedByClock(slotKey) {
       const win = SLOT_WINDOWS[slotKey];
       if (!win) return false;
       const now = new Date();
-      const minsNow = now.getHours() * 60 + now.getMinutes();
-      const minsTarget = win.hour * 60 + win.minute;
-      return minsNow >= minsTarget;
-    }
-
-    function refreshTimingsUI() {
-      const todayMap = getTodayDrawnMap();
-      const allThreeDone = SLOT_ORDER.every((s) => Boolean(todayMap[s]));
-
-      // ಮೂರು ಆಟ ಮುಗಿದ ಮೇಲೆ ಮತ್ತೆ ಮೊದಲಿನಿಂದ ರೈಟ್ ಮಾರ್ಕ್ ವ್ಯವಸ್ಥೆ
-      if (allThreeDone) {
-        const tKey = todayKey();
-        drawnSlotsByDate[tKey] = {};
-        localStorage.setItem(STORAGE_KEYS.drawnSlotsByDate, JSON.stringify(drawnSlotsByDate));
-      }
-
-      const activeTodayMap = getTodayDrawnMap();
-      SLOT_ORDER.forEach((slotKey, index) => {
-        const badge = document.getElementById(`slotBadge-${slotKey}`);
-        const done = Boolean(activeTodayMap[slotKey]);
-        badge.classList.toggle("done", done);
-        badge.textContent = done
-          ? `ಆಟ ${index + 1}: ${slotKey} ✓`
-          : `ಆಟ ${index + 1}: ${slotKey}`;
-      });
-
-      const masterDisp = document.getElementById("masterSetDisplay");
-      const waitEl = document.getElementById("waitTimingText");
-
-      if (!drawState.drawn || drawState.dateStr !== todayKey()) {
-        masterDisp.textContent = "00";
-        waitEl.textContent = "ಇನ್ನೂ ಟೈಮಿಂಗ್ ಆಗಿಲ್ಲ, ದಯವಿಟ್ಟು ಕಾಯಿರಿ";
-        return;
-      }
-
-      if (isSlotCompletedByClock(drawState.slot) || Boolean(activeTodayMap[drawState.slot])) {
-        masterDisp.textContent = drawState.number;
-        waitEl.textContent = `${drawState.slot} ಆಟದ ಲಕ್ಕಿ ನಂಬರ್: ${drawState.number}`;
-      } else {
-        masterDisp.textContent = "00";
-        waitEl.textContent = "ಇನ್ನೂ ಟೈಮಿಂಗ್ ಆಗಿಲ್ಲ, ದಯವಿಟ್ಟು ಕಾಯಿರಿ";
-      }
+      return now.getHours() * 60 + now.getMinutes() >= win.hour * 60 + win.minute;
     }
 
     function isOrderLockedOld(order) {
       if (!order) return false;
       const todayMap = getTodayDrawnMap();
-      const drawnAtThisSlot = todayMap[order.slot];
-      if (drawnAtThisSlot && order.dateKey === todayKey()) {
-        return true;
-      }
-      if (drawState.drawn && drawState.slot === order.slot && order.dateKey === drawState.dateStr) {
+      if (todayMap[order.slot] && order.dateKey === todayKey()) return true;
+      if (
+        sharedState.drawState.drawn &&
+        sharedState.drawState.slot === order.slot &&
+        order.dateKey === sharedState.drawState.dateStr
+      ) {
         return true;
       }
       return false;
@@ -893,14 +686,7 @@
         `₹${total} (₹${perPickRate} × ${selectedPairs.length})`;
     }
 
-    function updateTopStats() {
-      const totalMoney = allOrders.reduce((acc, item) => acc + Number(item.totalAmount || 0), 0);
-      const totalCount = allOrders.length;
-      document.getElementById("topTotalMoney").textContent = `₹${totalMoney}`;
-      document.getElementById("topTotalCount").textContent = `${totalCount}`;
-    }
-
-    function placeOrder() {
+    async function placeOrder() {
       const orderMsg = document.getElementById("orderMsg");
       if (!currentUser) {
         orderMsg.style.color = "#b91c1c";
@@ -916,6 +702,8 @@
       const slot = document.getElementById("slotSelect").value;
       const totalAmount = selectedPairs.length * perPickRate;
 
+      await syncFromCloud();
+
       const record = {
         id: "ORD-" + Date.now(),
         fourId: currentUser.fourId,
@@ -930,104 +718,16 @@
         timestamp: formatNow()
       };
 
-      // ಹೊಸ ಆರ್ಡರ್‌ಗಳು ಮೇಲೆ ಬರುವಂತೆ ಇರಿಸುವುದು
-      allOrders.unshift(record);
-      localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(allOrders));
+      sharedState.orders.unshift(record);
+      await pushToCloud();
 
       selectedPairs = [];
       buildGrid();
       updateSummary();
-      updateTopStats();
-      renderLogs();
-      renderHeatGrid();
+      renderPlayerUI();
 
       orderMsg.style.color = "#065f46";
-      orderMsg.textContent = "ನಿಮ್ಮ ಹೊಸ ಆರ್ಡರ್ ದಾಖಲಾಗಿದೆ!";
-    }
-
-    function selectNextAvailableMasterSlot() {
-      const sel = document.getElementById("masterSlotSelect");
-      const nextSlot = SLOT_ORDER.find((s) => !isSlotDrawnToday(s));
-      if (nextSlot) {
-        sel.value = nextSlot;
-      }
-      updateMasterButtonState();
-    }
-
-    function updateMasterButtonState() {
-      const selSlot = document.getElementById("masterSlotSelect").value;
-      const btn = document.getElementById("btnMasterOk");
-      const msg = document.getElementById("masterMsg");
-
-      if (isSlotDrawnToday(selSlot)) {
-        btn.disabled = true;
-        btn.textContent = `${selSlot} ಆಟ ಈಗಾಗಲೇ OK ಆಗಿದೆ (ಮುಂದಿನ ಆಟ ಆರಿಸಿ)`;
-        msg.style.color = "#b45309";
-        msg.textContent = `${selSlot} ಆಟಕ್ಕೆ ಈಗಾಗಲೇ ಲಕ್ಕಿ ನಂಬರ್ ಕೊಡಲಾಗಿದೆ.`;
-      } else {
-        btn.disabled = false;
-        btn.textContent = `OK — ${selSlot} ಲಕ್ಕಿ ನಂಬರ್ ಪ್ರಕಟಿಸಿ`;
-        msg.textContent = "";
-      }
-    }
-
-    function drawMasterNumber() {
-      const slot = document.getElementById("masterSlotSelect").value;
-      const raw = document.getElementById("masterInputNum").value.trim();
-      const msg = document.getElementById("masterMsg");
-      const parsed = Number(raw);
-
-      if (isSlotDrawnToday(slot)) {
-        updateMasterButtonState();
-        return;
-      }
-
-      if (raw === "" || Number.isNaN(parsed) || parsed < 0 || parsed > 99) {
-        msg.style.color = "#b91c1c";
-        msg.textContent = "00 ರಿಂದ 99 ರ ಒಳಗಿನ ಜೋಡಿ ಸಂಖ್ಯೆ ಹಾಕಿ.";
-        return;
-      }
-
-      const pair = toPairStr(parsed);
-      const tKey = todayKey();
-      if (!drawnSlotsByDate[tKey]) drawnSlotsByDate[tKey] = {};
-      drawnSlotsByDate[tKey][slot] = pair;
-      localStorage.setItem(STORAGE_KEYS.drawnSlotsByDate, JSON.stringify(drawnSlotsByDate));
-
-      drawState = {
-        drawn: true,
-        slot,
-        number: pair,
-        dateStr: tKey
-      };
-      localStorage.setItem(STORAGE_KEYS.drawState, JSON.stringify(drawState));
-
-      masterHistory.unshift({
-        slot,
-        number: pair,
-        timestamp: formatNow()
-      });
-      localStorage.setItem(STORAGE_KEYS.masterHistory, JSON.stringify(masterHistory));
-
-      const emptyIdx = luckyBoxes.findIndex((item) => item === "");
-      if (emptyIdx !== -1) {
-        luckyBoxes[emptyIdx] = pair;
-      } else {
-        luckyBoxes.push(pair);
-        while (luckyBoxes.length % 1000 !== 0) {
-          luckyBoxes.push("");
-        }
-      }
-      localStorage.setItem(STORAGE_KEYS.luckyBoxes, JSON.stringify(luckyBoxes));
-
-      document.getElementById("masterInputNum").value = "";
-      refreshTimingsUI();
-      renderLuckyBoxes();
-      renderLogs();
-      selectNextAvailableMasterSlot();
-
-      msg.style.color = "#065f46";
-      msg.textContent = `${slot} ಆಟಕ್ಕೆ ಲಕ್ಕಿ ನಂಬರ್ ${pair} OK ಆಗಿದೆ! ಹಳೆಯ ಆರ್ಡರ್‌ಗಳು ಲಾಕ್ ಆಗಿವೆ.`;
+      orderMsg.textContent = "ನಿಮ್ಮ ಹೊಸ ಆರ್ಡರ್ ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್‌ಗೆ ತಲುಪಿದೆ!";
     }
 
     function renderLuckyBoxes() {
@@ -1035,11 +735,8 @@
       const titleEl = document.getElementById("luckyBoxTitle");
       const q = (document.getElementById("luckySearch")?.value || "").trim();
 
-      if (titleEl) {
-        titleEl.textContent = `ಲಕ್ಕಿ ಪಟ್ಟಿ (${luckyBoxes.length.toLocaleString("en-IN")} ಬಾಕ್ಸ್‌ಗಳು)`;
-      }
-
-      grid.innerHTML = luckyBoxes
+      titleEl.textContent = `ಲಕ್ಕಿ ಪಟ್ಟಿ (${sharedState.luckyBoxes.length.toLocaleString("en-IN")} ಬಾಕ್ಸ್‌ಗಳು)`;
+      grid.innerHTML = sharedState.luckyBoxes
         .map((val, idx) => {
           const hasVal = val !== "";
           const highlight = q !== "" && hasVal && val.includes(q);
@@ -1052,113 +749,12 @@
         .join("");
     }
 
-    function renderHeatGrid() {
-      const heatEl = document.getElementById("heatGrid");
-      if (!heatEl) return;
-
-      const totalsByPair = {};
-      for (let i = 0; i <= 99; i++) {
-        totalsByPair[toPairStr(i)] = 0;
-      }
-
-      allOrders.forEach((o) => {
-        const perNum = o.rate || (o.pairs && o.pairs.length ? o.totalAmount / o.pairs.length : 0);
-        (o.pairs || []).forEach((p) => {
-          if (totalsByPair[p] !== undefined) {
-            totalsByPair[p] += perNum;
-          }
-        });
-      });
-
-      const values = Object.values(totalsByPair).filter((v) => v > 0);
-      const maxVal = values.length ? Math.max(...values) : 0;
-
-      let html = "";
-      for (let i = 0; i <= 99; i++) {
-        const pair = toPairStr(i);
-        const amt = Math.round(totalsByPair[pair] || 0);
-        let cls = "heat-cell";
-        if (amt > 0 && amt === maxVal) {
-          cls += " highest-red";
-        } else if (amt > 0) {
-          cls += " ordered-green";
-        }
-        html += `<div class="${cls}">
-          <strong>${pair}</strong>
-          <span class="amt-sub">₹${amt}</span>
-        </div>`;
-      }
-      heatEl.innerHTML = html;
-    }
-
-    function formatOrderCard(o, includePhone) {
-      const locked = isOrderLockedOld(o);
-      const badgeHtml = locked
-        ? `<span class="lock-tag">🔒 ಆಟ ಮುಗಿದಿದೆ — ಹಳೆಯ ಆರ್ಡರ್</span><br/>`
-        : `<span class="new-tag">ಹೊಸ ಆರ್ಡರ್</span><br/>`;
-      const whoLine = includePhone
-        ? `<strong>ID: ${o.fourId}</strong> | <strong>${o.name}</strong> (${o.phone}) | ಆಟ: <strong>${o.slot}</strong>`
-        : `<strong>ID: ${o.fourId}</strong> | ಆಟ: <strong>${o.slot}</strong>`;
-
-      return `<div class="log-item ${locked ? "locked-old" : ""}">
-        ${badgeHtml}
-        ${whoLine}<br/>
-        ದಿನಾಂಕ/ಸಮಯ: ${o.timestamp}<br/>
-        ಜೋಡಿ (${o.count}): <strong>${o.pairs.join(", ")}</strong><br/>
-        ದರ: ₹${o.rate} | ಒಟ್ಟು: <strong>₹${o.totalAmount}</strong>
-      </div>`;
-    }
-
-    function renderLogs() {
-      const myList = document.getElementById("myOrdersList");
-      const masterList = document.getElementById("masterLogsList");
-      const histList = document.getElementById("masterHistoryList");
-
-      // ಹೊಸ ಆರ್ಡರ್‌ಗಳು ಮೇಲೆ, ಮುಗಿದ ಹಳೆಯ ಆರ್ಡರ್‌ಗಳು ಕೆಳಗೆ
-      const sortNewFirstOldLast = (a, b) => {
-        const aOld = isOrderLockedOld(a) ? 1 : 0;
-        const bOld = isOrderLockedOld(b) ? 1 : 0;
-        return aOld - bOld;
-      };
-
-      const mine = (currentUser ? allOrders.filter((o) => o.fourId === currentUser.fourId) : []).sort(
-        sortNewFirstOldLast
-      );
-      myList.innerHTML = mine.length
-        ? mine.map((o) => formatOrderCard(o, false)).join("")
-        : `<div class="log-item">ಇನ್ನೂ ಯಾವುದೇ ಆರ್ಡರ್ ಸಲ್ಲಿಸಿಲ್ಲ.</div>`;
-
-      const orderedMaster = [...allOrders].sort(sortNewFirstOldLast);
-      masterList.innerHTML = orderedMaster.length
-        ? orderedMaster.map((o) => formatOrderCard(o, true)).join("")
-        : `<div class="log-item">ಯಾವುದೇ ಆರ್ಡರ್ ಇನ್ನೂ ಬಂದಿಲ್ಲ.</div>`;
-
-      histList.innerHTML = masterHistory.length
-        ? masterHistory
-            .map(
-              (h) => `<div class="log-item">
-                ಆಟ: <strong>${h.slot}</strong> | ಲಕ್ಕಿ ಜೋಡಿ: <strong>${h.number}</strong> | ${h.timestamp}
-              </div>`
-            )
-            .join("")
-        : `<div class="log-item">ಮಾಸ್ಟರ್ ಡ್ರಾ ಇತಿಹಾಸ ಇನ್ನೂ ಇಲ್ಲ.</div>`;
-    }
-
     function switchView(viewName) {
       document.getElementById("gameView").classList.toggle("hidden", viewName !== "game");
       document.getElementById("luckyView").classList.toggle("hidden", viewName !== "lucky");
-      document.getElementById("masterView").classList.toggle("hidden", viewName !== "master");
-
       document.getElementById("tabGame").classList.toggle("active-tab", viewName === "game");
       document.getElementById("tabLucky").classList.toggle("active-tab", viewName === "lucky");
-      document.getElementById("tabMaster").classList.toggle("active-tab", viewName === "master");
-
       if (viewName === "lucky") renderLuckyBoxes();
-      if (viewName === "master") {
-        renderHeatGrid();
-        selectNextAvailableMasterSlot();
-      }
-      applyServerDownUI();
     }
 
     function toggleLang() {
@@ -1169,7 +765,47 @@
       updateSummary();
     }
 
-    function renderAll() {
+    function renderPlayerUI() {
+      const downBanner = document.getElementById("serverDownBanner");
+      const mainContent = document.getElementById("mainAppContent");
+      if (sharedState.isServerDown) {
+        downBanner.classList.remove("hidden");
+        mainContent.classList.add("hidden");
+      } else {
+        downBanner.classList.add("hidden");
+        mainContent.classList.remove("hidden");
+      }
+
+      const totalMoney = sharedState.orders.reduce((s, o) => s + Number(o.totalAmount || 0), 0);
+      document.getElementById("topTotalMoney").textContent = `₹${totalMoney}`;
+      document.getElementById("topTotalCount").textContent = `${sharedState.orders.length}`;
+      document.getElementById("starBanner").textContent = sharedState.starDisplay;
+
+      const todayMap = getTodayDrawnMap();
+      SLOT_ORDER.forEach((slotKey, idx) => {
+        const badge = document.getElementById(`slotBadge-${slotKey}`);
+        const done = Boolean(todayMap[slotKey]);
+        badge.classList.toggle("done", done);
+        badge.textContent = done ? `ಆಟ ${idx + 1}: ${slotKey} ✓` : `ಆಟ ${idx + 1}: ${slotKey}`;
+      });
+
+      const masterDisp = document.getElementById("masterSetDisplay");
+      const waitEl = document.getElementById("waitTimingText");
+      const ds = sharedState.drawState;
+
+      if (
+        ds &&
+        ds.drawn &&
+        ds.dateStr === todayKey() &&
+        (isSlotCompletedByClock(ds.slot) || Boolean(todayMap[ds.slot]))
+      ) {
+        masterDisp.textContent = ds.number;
+        waitEl.textContent = `${ds.slot} ಆಟದ ಲಕ್ಕಿ ನಂಬರ್: ${ds.number}`;
+      } else {
+        masterDisp.textContent = "00";
+        waitEl.textContent = "ಇನ್ನೂ ಟೈಮಿಂಗ್ ಆಗಿಲ್ಲ, ದಯವಿಟ್ಟು ಕಾಯಿರಿ";
+      }
+
       if (currentUser) {
         document.getElementById("loginCard").classList.add("hidden");
         document.getElementById("gameView").classList.remove("hidden");
@@ -1177,27 +813,36 @@
         document.getElementById("user4Id").textContent = `ID: ${currentUser.fourId}`;
       }
 
-      const savedSlot = localStorage.getItem(STORAGE_KEYS.selectedSlot);
-      if (savedSlot) {
-        document.getElementById("slotSelect").value = savedSlot;
-      }
+      const savedSlot = localStorage.getItem(LOCAL_USER_KEYS.selectedSlot);
+      if (savedSlot) document.getElementById("slotSelect").value = savedSlot;
 
-      const starSel = document.getElementById("masterStarSelect");
-      if (starSel) starSel.value = starDisplay;
-      document.getElementById("starBanner").textContent = starDisplay;
+      const sortNewFirst = (a, b) => (isOrderLockedOld(a) ? 1 : 0) - (isOrderLockedOld(b) ? 1 : 0);
+      const mine = (currentUser
+        ? sharedState.orders.filter((o) => o.fourId === currentUser.fourId)
+        : []
+      ).sort(sortNewFirst);
 
-      updateTopStats();
-      buildGrid();
-      updateSummary();
-      refreshTimingsUI();
-      renderLogs();
+      document.getElementById("myOrdersList").innerHTML = mine.length
+        ? mine
+            .map((o) => {
+              const locked = isOrderLockedOld(o);
+              return `<div class="log-item ${locked ? "locked-old" : ""}">
+                ${locked ? `<span class="lock-tag">🔒 ಆಟ ಮುಗಿದಿದೆ — ಹಳೆಯ ಆರ್ಡರ್</span><br/>` : `<span class="new-tag">ಹೊಸ ಆರ್ಡರ್</span><br/>`}
+                <strong>ID: ${o.fourId}</strong> | ಆಟ: <strong>${o.slot}</strong> | ${o.timestamp}<br/>
+                ಜೋಡಿ (${o.count}): <strong>${o.pairs.join(", ")}</strong><br/>
+                ದರ: ₹${o.rate} | ಒಟ್ಟು: <strong>₹${o.totalAmount}</strong>
+              </div>`;
+            })
+            .join("")
+        : `<div class="log-item">ಇನ್ನೂ ಯಾವುದೇ ಆರ್ಡರ್ ಸಲ್ಲಿಸಿಲ್ಲ.</div>`;
+
       renderLuckyBoxes();
-      renderHeatGrid();
-      selectNextAvailableMasterSlot();
-      applyServerDownUI();
     }
 
-    renderAll();
+    buildGrid();
+    updateSummary();
+    syncFromCloud();
+    setInterval(syncFromCloud, 5000);
   </script>
 </body>
 </html>
