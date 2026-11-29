@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>00–99 Fun Number Game & Master Panel</title>
+  <title>00–99 Fun Pair Game & Master Panel</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -13,7 +13,7 @@
       color: #0f172a;
     }
     .app {
-      max-width: 580px;
+      max-width: 600px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: 18px;
@@ -61,14 +61,10 @@
       font-weight: 800;
       color: #1e3a8a;
     }
-    .note {
-      font-size: 12px;
-      background: #fef9c3;
-      color: #713f12;
-      padding: 8px 12px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      font-weight: 600;
+    .time-box.done {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
     }
     .card {
       border: 1px solid #e2e8f0;
@@ -89,6 +85,8 @@
       margin-bottom: 12px;
       font-size: 13px;
       font-weight: 700;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .id-code {
       background: #065f46;
@@ -102,7 +100,7 @@
       background: linear-gradient(135deg, #eff6ff, #dbeafe);
       border: 1px solid #93c5fd;
       border-radius: 14px;
-      padding: 12px;
+      padding: 14px;
       text-align: center;
       margin-bottom: 14px;
     }
@@ -113,9 +111,15 @@
       margin-bottom: 4px;
     }
     .master-num {
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 900;
       color: #1d4ed8;
+    }
+    .wait-msg {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #b45309;
     }
     .field { margin-bottom: 10px; }
     label {
@@ -133,19 +137,24 @@
       font-size: 14px;
     }
     .ten-steps {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
       margin-bottom: 12px;
     }
     .step-btn {
-      padding: 6px 9px;
+      padding: 8px 4px;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
       background: #f8fafc;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+    }
+    .step-btn.active-step {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
     }
     .summary-box {
       background: #f1f5f9;
@@ -242,6 +251,38 @@
       font-size: 8px;
       opacity: 0.7;
     }
+    .heat-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 6px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+    .heat-cell {
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 4px 2px;
+      text-align: center;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .heat-cell.high-amt {
+      background: #16a34a;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+    .heat-cell span.amt-sub {
+      display: block;
+      font-size: 9px;
+      opacity: 0.9;
+    }
     .log-list {
       display: flex;
       flex-direction: column;
@@ -263,7 +304,7 @@
 <body>
   <div class="app">
     <div class="top-bar">
-      <h1 id="appTitle">00–99 ಮಜಾ ಜೋಡಿ ಆಟ</h1>
+      <h1 id="appTitle">00–99 ಜೋಡಿ ಸಂಖ್ಯೆ ಆಟ</h1>
       <div class="btn-row">
         <button class="chip-btn active-tab" id="tabGame" onclick="switchView('game')">ಆಟ</button>
         <button class="chip-btn" id="tabLucky" onclick="switchView('lucky')">ಲಕ್ಕಿ (1000)</button>
@@ -272,28 +313,24 @@
       </div>
     </div>
 
-    <div class="timings-bar">
-      <div class="time-box">ಆಟ 1: 12:30</div>
-      <div class="time-box">ಆಟ 2: 3:30</div>
-      <div class="time-box">ಆಟ 3: 8:30</div>
+    <div class="timings-bar" id="timingsBar">
+      <div class="time-box" id="slotBadge-12:30">ಆಟ 1: 12:30</div>
+      <div class="time-box" id="slotBadge-3:30">ಆಟ 2: 3:30</div>
+      <div class="time-box" id="slotBadge-8:30">ಆಟ 3: 8:30</div>
     </div>
 
-    <div class="note" id="funNote">
-      ಮನರಂಜನೆಗಾಗಿ ಮಾತ್ರ (ಒಟ್ಟು 3 ಆಟಗಳು): ಜೋಡಿ ಅಂಕಿಗಳು (00–99), ದರ ಆಯ್ಕೆ (₹10 / ₹8), 10 ರ ಲೆಂತ್ (₹100 ವರೆಗೆ) — ಯಾವುದೇ ನೈಜ ಹಣದ ವ್ಯವಹಾರವಲ್ಲ.
-    </div>
-
-    <!-- LOGIN CARD (No personal info hardcoded) -->
+    <!-- FIRST PAGE LOGIN CARD (Only once per mobile) -->
     <div class="card" id="loginCard">
-      <h3 style="margin:0 0 10px;font-size:15px;">ಲಾಗಿನ್ (4-ಅಂಕಿಯ ID)</h3>
+      <h3 style="margin:0 0 10px;font-size:16px;">ಲಾಗಿನ್ ಫಾರಂ (ಮೊದಲ ಬಾರಿ ಮಾತ್ರ)</h3>
       <div class="field">
-        <label>ನಿಮ್ಮ ಹೆಸರು / Nickname</label>
-        <input type="text" id="loginName" placeholder="ಹೆಸರು ಹಾಕಿ" />
+        <label>ಹೆಸರು / Name</label>
+        <input type="text" id="loginName" placeholder="ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಿರಿ" />
       </div>
       <div class="field">
-        <label>ನಿಮ್ಮ 4-ಅಂಕಿಯ ಕೋಡ್ / 4-Digit Code</label>
-        <input type="tel" id="loginCode" maxlength="4" placeholder="4 ಅಂಕಿ (ಉದಾ: 1234)" />
+        <label>ಮೊಬೈಲ್ ನಂಬರ್ / Mobile Number</label>
+        <input type="tel" id="loginPhone" maxlength="10" placeholder="10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್" />
       </div>
-      <button class="primary-btn" onclick="doLogin()">ಲಾಗಿನ್ & ID ಪಡೆಯಿರಿ</button>
+      <button class="primary-btn" onclick="doLogin()">ಲಾಗಿನ್ & 4-ಅಂಕಿಯ ID ಪಡೆಯಿರಿ</button>
       <div class="msg" id="loginMsg"></div>
     </div>
 
@@ -306,13 +343,14 @@
 
       <div class="master-box">
         <div class="master-label">ಮಾಸ್ಟರ್ ನಿಗದಿಪಡಿಸಿದ ಜೋಡಿ ಸಂಖ್ಯೆ</div>
-        <div class="master-num" id="masterSetDisplay">--</div>
+        <div class="master-num" id="masterSetDisplay">00</div>
+        <div class="wait-msg" id="waitTimingText">ಇನ್ನೂ ಟೈಮಿಂಗ್ ಆಗಿಲ್ಲ, ದಯವಿಟ್ಟು ಕಾಯಿರಿ</div>
       </div>
 
       <div class="card">
         <div class="field">
           <label>ಆಟದ ಸಮಯ / Game Slot</label>
-          <select id="slotSelect">
+          <select id="slotSelect" onchange="saveSlotPref(); refreshTimingsUI();">
             <option value="12:30">12:30 ಆಟ</option>
             <option value="3:30">3:30 ಆಟ</option>
             <option value="8:30">8:30 ಆಟ</option>
@@ -320,25 +358,25 @@
         </div>
 
         <div class="field">
-          <label>ಮನರಂಜನಾ ದರ (ಪ್ರತಿ ಜೋಡಿ ಅಂಕಿಗೆ)</label>
+          <label>ದರ ಆಯ್ಕೆ (ಪ್ರತಿ ಜೋಡಿ ಅಂಕಿಗೆ)</label>
           <select id="rateSelect" onchange="updateSummary()">
-            <option value="10">₹10 / ಜೋಡಿ (ಮನರಂಜನೆ)</option>
-            <option value="8">₹8 / ಜೋಡಿ (ಮನರಂಜನೆ)</option>
+            <option value="10">₹10 / ಜೋಡಿ</option>
+            <option value="8">₹8 / ಜೋಡಿ</option>
           </select>
         </div>
 
         <label>10 ರ ಲೆಂತ್ (₹100 ವರೆಗೆ — ಆಪ್ಷನ್)</label>
-        <div class="ten-steps">
-          <button type="button" class="step-btn" onclick="setStepAmount(10)">10</button>
-          <button type="button" class="step-btn" onclick="setStepAmount(20)">20</button>
-          <button type="button" class="step-btn" onclick="setStepAmount(30)">30</button>
-          <button type="button" class="step-btn" onclick="setStepAmount(40)">40</button>
-          <button type="button" class="step-btn" onclick="setStepAmount(50)">50</button>
-          <button type="button" class="step-btn" onclick="setStepAmount(60)">60</button>
-          <button type="button" class="step-btn" onclick="setStepAmount(70)">70</button>
-          <button type="button" class="step-btn" onclick="setStepAmount(80)">80</button>
-          <button type="button" class="step-btn" onclick="setStepAmount(90)">90</button>
-          <button type="button" class="step-btn" onclick="setStepAmount(100)">100</button>
+        <div class="ten-steps" id="tenSteps">
+          <button type="button" class="step-btn" data-amt="10" onclick="applyStepAmount(10, this)">₹10</button>
+          <button type="button" class="step-btn" data-amt="20" onclick="applyStepAmount(20, this)">₹20</button>
+          <button type="button" class="step-btn" data-amt="30" onclick="applyStepAmount(30, this)">₹30</button>
+          <button type="button" class="step-btn" data-amt="40" onclick="applyStepAmount(40, this)">₹40</button>
+          <button type="button" class="step-btn" data-amt="50" onclick="applyStepAmount(50, this)">₹50</button>
+          <button type="button" class="step-btn" data-amt="60" onclick="applyStepAmount(60, this)">₹60</button>
+          <button type="button" class="step-btn" data-amt="70" onclick="applyStepAmount(70, this)">₹70</button>
+          <button type="button" class="step-btn" data-amt="80" onclick="applyStepAmount(80, this)">₹80</button>
+          <button type="button" class="step-btn" data-amt="90" onclick="applyStepAmount(90, this)">₹90</button>
+          <button type="button" class="step-btn" data-amt="100" onclick="applyStepAmount(100, this)">₹100</button>
         </div>
 
         <div class="summary-box">
@@ -363,13 +401,13 @@
       <div class="card">
         <h3 style="margin:0 0 6px;font-size:16px;">ಲಕ್ಕಿ ಪಟ್ಟಿ (1,000 ಬಾಕ್ಸ್‌ಗಳು)</h3>
         <p style="margin:0 0 10px;font-size:12px;color:#475569;">
-          ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್‌ನಿಂದ ಆಯ್ಕೆ ಮಾಡುವ ಸಂಖ್ಯೆಗಳು ಇಲ್ಲಿ ಒಂದೊಂದಾಗಿ ಬಾಕ್ಸ್‌ಗಳಲ್ಲಿ ಸೇವ್ ಆಗುತ್ತವೆ. ನಿಮ್ಮ ನಂಬರ್ ಇದೆಯೇ ಎಂದು ಚೆಕ್ ಮಾಡಿ.
+          ಮಾಸ್ಟರ್ ಲಕ್ಕಿ ನಂಬರ್ ಕೊಟ್ಟಾಗ ಮಾತ್ರ ಇಲ್ಲಿ ಬಾಕ್ಸ್‌ಗಳಲ್ಲಿ ನಂಬರ್ ಕಾಣಿಸುತ್ತದೆ; ಇಲ್ಲದಿದ್ದರೆ ಬಾಕ್ಸ್‌ಗಳು ಖಾಲಿಯಾಗಿರುತ್ತವೆ.
         </p>
         <input
           type="text"
           id="luckySearch"
           maxlength="2"
-          placeholder="ನಂಬರ್ ಚೆಕ್ ಮಾಡಿ (ಉದಾ: 05, 42)"
+          placeholder="ನಂಬರ್ ಚೆಕ್ ಮಾಡಿ (ಉದಾ: 05, 45)"
           oninput="renderLuckyBoxes()"
           style="margin-bottom:10px;"
         />
@@ -382,20 +420,36 @@
       <div class="card">
         <h3 style="margin:0 0 10px;font-size:16px;">ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ (Master Panel)</h3>
         <div class="field">
-          <label>ಮಾಸ್ಟರ್ ಜೋಡಿ ಸಂಖ್ಯೆ (00 ರಿಂದ 99)</label>
-          <input type="text" id="masterInputNum" maxlength="2" placeholder="00 ರಿಂದ 99 (ಉದಾ: 07, 84)" />
+          <label>ಯಾವ ಆಟದ ಡ್ರಾ / ಟೈಮಿಂಗ್?</label>
+          <select id="masterSlotSelect">
+            <option value="12:30">12:30 ಆಟ</option>
+            <option value="3:30">3:30 ಆಟ</option>
+            <option value="8:30">8:30 ಆಟ</option>
+          </select>
         </div>
-        <button class="master-btn" onclick="setMasterNumber()">ಮಾಸ್ಟರ್ ನಂಬರ್ OK / ಸೇವ್ ಮಾಡಿ</button>
+        <div class="field">
+          <label>ಲಕ್ಕಿ ಜೋಡಿ ಸಂಖ್ಯೆ (00 ರಿಂದ 99)</label>
+          <input type="text" id="masterInputNum" maxlength="2" placeholder="00 ರಿಂದ 99 (ಉದಾ: 45)" />
+        </div>
+        <button class="master-btn" onclick="drawMasterNumber()">ಡ್ರಾ / OK ಮಾಡಿ (ಲಕ್ಕಿ ನಂಬರ್ ಪ್ರಕಟಿಸಿ)</button>
         <div class="msg" id="masterMsg"></div>
       </div>
 
       <div class="card">
-        <h3 style="margin:0 0 8px;font-size:15px;">ಬಳಕೆದಾರರ ಆಯ್ಕೆಗಳ ಪಟ್ಟಿ (ಡಿಲೀಟ್ ಆಗುವುದಿಲ್ಲ)</h3>
+        <h3 style="margin:0 0 6px;font-size:15px;">ಯಾವ ನಂಬರಿಗೆ ಜಾಸ್ತಿ ಹಣ ಬಂದಿದೆ? (ಹಸಿರು ಬಣ್ಣ = ಹೆಚ್ಚು ಮೊತ್ತ)</h3>
+        <p style="margin:0 0 8px;font-size:11px;color:#475569;">
+          ₹500 ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು ಮೊತ್ತ ಬಿದ್ದ ಜೋಡಿ ನಂಬರ್‌ಗಳು ಹಸಿರು ಬಣ್ಣದಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ; ಸಾಮಾನ್ಯ ಮೊತ್ತ ನಾರ್ಮಲ್ ಆಗಿರುತ್ತದೆ.
+        </p>
+        <div class="heat-grid" id="heatGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:15px;">ಬಳಕೆದಾರರ ಆರ್ಡರ್ ಪಟ್ಟಿ (ಡಿಲೀಟ್ ಆಗುವುದಿಲ್ಲ)</h3>
         <div class="log-list" id="masterLogsList"></div>
       </div>
 
       <div class="card">
-        <h3 style="margin:0 0 8px;font-size:15px;">ಮಾಸ್ಟರ್ ನಂಬರ್ ಇತಿಹಾಸ</h3>
+        <h3 style="margin:0 0 8px;font-size:15px;">ಮಾಸ್ಟರ್ ಡ್ರಾ ಇತಿಹಾಸ</h3>
         <div class="log-list" id="masterHistoryList"></div>
       </div>
     </div>
@@ -403,18 +457,37 @@
 
   <script>
     const STORAGE_KEYS = {
-      user: "pairGameUser_v2",
-      orders: "pairGameOrders_v2",
-      masterNum: "pairGameMasterNum_v2",
-      masterHistory: "pairGameMasterHistory_v2",
-      luckyBoxes: "pairGameLucky1000_v2"
+      userByPhone: "pairGameUserByPhone_v3",
+      activePhone: "pairGameActivePhone_v3",
+      orders: "pairGameOrders_v3",
+      drawState: "pairGameDrawState_v3",
+      masterHistory: "pairGameMasterHistory_v3",
+      luckyBoxes: "pairGameLucky1000_v3",
+      selectedSlot: "pairGameSelectedSlot_v3"
+    };
+
+    const HIGH_AMOUNT_THRESHOLD = 500;
+    const SLOT_WINDOWS = {
+      "12:30": { hour: 12, minute: 30, label: "12:30" },
+      "3:30": { hour: 15, minute: 30, label: "3:30" },
+      "8:30": { hour: 20, minute: 30, label: "8:30" }
     };
 
     let lang = "kn";
     let selectedPairs = [];
-    let currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.user) || "null");
+    let fixedAmountTarget = null;
+
+    let userMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.userByPhone) || "{}");
+    let activePhone = localStorage.getItem(STORAGE_KEYS.activePhone) || "";
+    let currentUser = activePhone && userMap[activePhone] ? userMap[activePhone] : null;
+
     let allOrders = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders) || "[]");
-    let masterCurrent = localStorage.getItem(STORAGE_KEYS.masterNum) || "";
+    let drawState = JSON.parse(localStorage.getItem(STORAGE_KEYS.drawState) || "null") || {
+      drawn: false,
+      slot: "",
+      number: "00",
+      dateStr: ""
+    };
     let masterHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.masterHistory) || "[]");
     let luckyBoxes = JSON.parse(localStorage.getItem(STORAGE_KEYS.luckyBoxes) || "null");
 
@@ -425,6 +498,11 @@
 
     function toPairStr(n) {
       return String(n).padStart(2, "0");
+    }
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
     }
 
     function formatNow() {
@@ -438,21 +516,99 @@
       });
     }
 
-    function generate4DigitId() {
-      return String(Math.floor(1000 + Math.random() * 9000));
+    function generate4DigitIdForPhone(phone) {
+      let hash = 0;
+      for (let i = 0; i < phone.length; i++) {
+        hash = (hash * 31 + phone.charCodeAt(i)) % 9000;
+      }
+      return String(1000 + Math.abs(hash));
     }
 
     function doLogin() {
-      const name = document.getElementById("loginName").value.trim() || "Player";
-      const rawCode = document.getElementById("loginCode").value.trim();
+      const name = document.getElementById("loginName").value.trim();
+      const phone = document.getElementById("loginPhone").value.replace(/\D/g, "").trim();
       const msg = document.getElementById("loginMsg");
 
-      const fourId = /^\d{4}$/.test(rawCode) ? rawCode : generate4DigitId();
-      currentUser = { name, fourId };
-      localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(currentUser));
-      msg.style.color = "#065f46";
-      msg.textContent = `ID: ${fourId}`;
+      if (!name || phone.length < 10) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "ದಯವಿಟ್ಟು ಹೆಸರು ಮತ್ತು 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ಹಾಕಿ.";
+        return;
+      }
+
+      if (!userMap[phone]) {
+        userMap[phone] = {
+          name,
+          phone,
+          fourId: generate4DigitIdForPhone(phone)
+        };
+        localStorage.setItem(STORAGE_KEYS.userByPhone, JSON.stringify(userMap));
+      } else {
+        userMap[phone].name = name;
+        localStorage.setItem(STORAGE_KEYS.userByPhone, JSON.stringify(userMap));
+      }
+
+      currentUser = userMap[phone];
+      activePhone = phone;
+      localStorage.setItem(STORAGE_KEYS.activePhone, activePhone);
       renderAll();
+    }
+
+    function saveSlotPref() {
+      const s = document.getElementById("slotSelect").value;
+      localStorage.setItem(STORAGE_KEYS.selectedSlot, s);
+    }
+
+    function isSlotCompletedByTime(slotKey) {
+      if (drawState.drawn && drawState.slot === slotKey && drawState.dateStr === todayKey()) {
+        return true;
+      }
+      const win = SLOT_WINDOWS[slotKey];
+      if (!win) return false;
+      const now = new Date();
+      const minsNow = now.getHours() * 60 + now.getMinutes();
+      const minsTarget = win.hour * 60 + win.minute;
+      return minsNow >= minsTarget;
+    }
+
+    function refreshTimingsUI() {
+      ["12:30", "3:30", "8:30"].forEach((slotKey, index) => {
+        const badge = document.getElementById(`slotBadge-${slotKey}`);
+        const done = isSlotCompletedByTime(slotKey);
+        badge.classList.toggle("done", done);
+        badge.textContent = done
+          ? `ಆಟ ${index + 1}: ${slotKey} ✓ ಕಂಪ್ಲೀಟ್`
+          : `ಆಟ ${index + 1}: ${slotKey}`;
+      });
+
+      const masterDisp = document.getElementById("masterSetDisplay");
+      const waitEl = document.getElementById("waitTimingText");
+
+      if (!drawState.drawn) {
+        masterDisp.textContent = "00";
+        waitEl.textContent = "ಇನ್ನೂ ಟೈಮಿಂಗ್ ಆಗಿಲ್ಲ, ದಯವಿಟ್ಟು ಕಾಯಿರಿ";
+        return;
+      }
+
+      const win = SLOT_WINDOWS[drawState.slot];
+      const now = new Date();
+      const minsNow = now.getHours() * 60 + now.getMinutes();
+      const minsTarget = win ? win.hour * 60 + win.minute : 0;
+      const isSameDay = drawState.dateStr === todayKey();
+
+      if (isSameDay && minsNow >= minsTarget) {
+        masterDisp.textContent = drawState.number;
+        waitEl.textContent = `${drawState.slot} ಆಟದ ಲಕ್ಕಿ ನಂಬರ್: ${drawState.number}`;
+      } else {
+        masterDisp.textContent = "00";
+        waitEl.textContent = "ಇನ್ನೂ ಟೈಮಿಂಗ್ ಆಗಿಲ್ಲ, ದಯವಿಟ್ಟು ಕಾಯಿರಿ";
+      }
+    }
+
+    function applyStepAmount(amt, btnEl) {
+      fixedAmountTarget = amt;
+      document.querySelectorAll(".step-btn").forEach((b) => b.classList.remove("active-step"));
+      if (btnEl) btnEl.classList.add("active-step");
+      updateSummary();
     }
 
     function buildGrid() {
@@ -480,30 +636,25 @@
       updateSummary();
     }
 
-    function setStepAmount(stepVal) {
+    function getComputedTotal() {
       const rate = Number(document.getElementById("rateSelect").value || 10);
-      const count = Math.max(1, Math.min(99, Math.floor(stepVal / rate)));
-      selectedPairs = [];
-      for (let i = 0; i < count; i++) {
-        selectedPairs.push(toPairStr(i));
-      }
-      buildGrid();
-      updateSummary();
+      const byPicks = selectedPairs.length * rate;
+      return fixedAmountTarget !== null ? Math.max(byPicks, fixedAmountTarget) : byPicks;
     }
 
     function updateSummary() {
-      const rate = Number(document.getElementById("rateSelect").value || 10);
       const countEl = document.getElementById("pickedCountText");
       const totalEl = document.getElementById("totalAmtText");
+      const total = getComputedTotal();
 
       if (!selectedPairs.length) {
-        countEl.textContent = lang === "kn" ? "ಆಯ್ಕೆ ಮಾಡಿದ ಜೋಡಿ: ಯಾವುದೂ ಇಲ್ಲ" : "Selected Pairs: None";
+        countEl.textContent = lang === "kn" ? "ಆಯ್ಕೆ ಮಾಡಿದ ಜೋಡಿ: ಯಾವುದೂ ಇಲ್ಲ" : "Selected: None";
       } else {
         countEl.textContent =
           (lang === "kn" ? "ಆಯ್ಕೆ ಜೋಡಿ: " : "Selected: ") +
           `${selectedPairs.join(", ")} (${selectedPairs.length})`;
       }
-      totalEl.textContent = (lang === "kn" ? "ಒಟ್ಟು ಮೊತ್ತ: ₹" : "Total: ₹") + selectedPairs.length * rate;
+      totalEl.textContent = (lang === "kn" ? "ಒಟ್ಟು ಮೊತ್ತ: ₹" : "Total: ₹") + total;
     }
 
     function placeOrder() {
@@ -515,18 +666,19 @@
       }
       if (!selectedPairs.length) {
         orderMsg.style.color = "#b91c1c";
-        orderMsg.textContent = "ಕನಿಷ್ಠ ಒಂದು ಜೋಡಿ ಅಂಕಿ (00–99) ಆಯ್ಕೆ ಮಾಡಿ.";
+        orderMsg.textContent = "ಕನಿಷ್ಠ ಒಂದು ಜೋಡಿ ನಂಬರ್ ಆಯ್ಕೆ ಮಾಡಿ.";
         return;
       }
 
       const slot = document.getElementById("slotSelect").value;
       const rate = Number(document.getElementById("rateSelect").value || 10);
-      const totalAmount = selectedPairs.length * rate;
+      const totalAmount = getComputedTotal();
 
       const record = {
         id: "ORD-" + Date.now(),
         fourId: currentUser.fourId,
         name: currentUser.name,
+        phone: currentUser.phone,
         slot,
         pairs: [...selectedPairs],
         count: selectedPairs.length,
@@ -539,15 +691,19 @@
       localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(allOrders));
 
       selectedPairs = [];
+      fixedAmountTarget = null;
+      document.querySelectorAll(".step-btn").forEach((b) => b.classList.remove("active-step"));
       buildGrid();
       updateSummary();
       renderLogs();
+      renderHeatGrid();
 
       orderMsg.style.color = "#065f46";
-      orderMsg.textContent = "ನಿಮ್ಮ ಆರ್ಡರ್ ಸೇವ್ ಆಗಿದೆ!";
+      orderMsg.textContent = "ನಿಮ್ಮ ಆರ್ಡರ್ ದಾಖಲಾಗಿದೆ!";
     }
 
-    function setMasterNumber() {
+    function drawMasterNumber() {
+      const slot = document.getElementById("masterSlotSelect").value;
       const raw = document.getElementById("masterInputNum").value.trim();
       const msg = document.getElementById("masterMsg");
       const parsed = Number(raw);
@@ -559,26 +715,39 @@
       }
 
       const pair = toPairStr(parsed);
-      masterCurrent = pair;
-      localStorage.setItem(STORAGE_KEYS.masterNum, masterCurrent);
+      drawState = {
+        drawn: true,
+        slot,
+        number: pair,
+        dateStr: todayKey()
+      };
+      localStorage.setItem(STORAGE_KEYS.drawState, JSON.stringify(drawState));
 
       masterHistory.unshift({
+        slot,
         number: pair,
         timestamp: formatNow()
       });
       localStorage.setItem(STORAGE_KEYS.masterHistory, JSON.stringify(masterHistory));
 
-      const emptyIndex = luckyBoxes.findIndex((item) => item === "");
-      if (emptyIndex !== -1) {
-        luckyBoxes[emptyIndex] = pair;
+      const emptyIdx = luckyBoxes.findIndex((item) => item === "");
+      if (emptyIdx !== -1) {
+        luckyBoxes[emptyIdx] = pair;
       } else {
         luckyBoxes.push(pair);
       }
       localStorage.setItem(STORAGE_KEYS.luckyBoxes, JSON.stringify(luckyBoxes));
 
+      selectedPairs = [];
+      fixedAmountTarget = null;
+      buildGrid();
+      updateSummary();
+      refreshTimingsUI();
+      renderLuckyBoxes();
+      renderLogs();
+
       msg.style.color = "#065f46";
-      msg.textContent = `ಮಾಸ್ಟರ್ ಸಂಖ್ಯೆ ${pair} ಸೇವ್ ಆಗಿದೆ ಮತ್ತು ಲಕ್ಕಿ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಸೇರಿದೆ.`;
-      renderAll();
+      msg.textContent = `${slot} ಆಟಕ್ಕೆ ಲಕ್ಕಿ ನಂಬರ್ ${pair} ಡ್ರಾ ಆಗಿದೆ; ಆರ್ಡರ್‌ಗಳು ಕ್ಲಿಯರ್ ಆಗಿವೆ ಮತ್ತು ನಂಬರ್ 00 ಗೆ ರೀಸೆಟ್ ಆಗಿದೆ.`;
     }
 
     function renderLuckyBoxes() {
@@ -587,35 +756,46 @@
 
       grid.innerHTML = luckyBoxes
         .map((val, idx) => {
-          const hasVal = val !== "";
+          const hasVal = drawState.drawn && val !== "";
           const highlight = q !== "" && hasVal && val.includes(q);
           const bgStyle = highlight ? 'style="background:#bbf7d0;border-color:#15803d;color:#14532d;"' : "";
           return `<div class="lucky-box ${hasVal ? "filled" : ""}" ${bgStyle}>
             <span class="idx">#${idx + 1}</span>
-            <span>${hasVal ? val : "--"}</span>
+            <span>${hasVal ? val : ""}</span>
           </div>`;
         })
         .join("");
     }
 
-    function switchView(viewName) {
-      document.getElementById("gameView").classList.toggle("hidden", viewName !== "game");
-      document.getElementById("luckyView").classList.toggle("hidden", viewName !== "lucky");
-      document.getElementById("masterView").classList.toggle("hidden", viewName !== "master");
+    function renderHeatGrid() {
+      const heatEl = document.getElementById("heatGrid");
+      if (!heatEl) return;
 
-      document.getElementById("tabGame").classList.toggle("active-tab", viewName === "game");
-      document.getElementById("tabLucky").classList.toggle("active-tab", viewName === "lucky");
-      document.getElementById("tabMaster").classList.toggle("active-tab", viewName === "master");
+      const totalsByPair = {};
+      for (let i = 0; i <= 99; i++) {
+        totalsByPair[toPairStr(i)] = 0;
+      }
 
-      if (viewName === "lucky") renderLuckyBoxes();
-    }
+      allOrders.forEach((o) => {
+        const share = o.pairs && o.pairs.length ? o.totalAmount / o.pairs.length : 0;
+        (o.pairs || []).forEach((p) => {
+          if (totalsByPair[p] !== undefined) {
+            totalsByPair[p] += share;
+          }
+        });
+      });
 
-    function toggleLang() {
-      lang = lang === "kn" ? "en" : "kn";
-      document.getElementById("appTitle").textContent =
-        lang === "kn" ? "00–99 ಮಜಾ ಜೋಡಿ ಆಟ" : "00–99 Fun Pair Game";
-      document.getElementById("langToggle").textContent = lang === "kn" ? "English" : "ಕನ್ನಡ";
-      updateSummary();
+      let html = "";
+      for (let i = 0; i <= 99; i++) {
+        const pair = toPairStr(i);
+        const amt = Math.round(totalsByPair[pair] || 0);
+        const isHigh = amt >= HIGH_AMOUNT_THRESHOLD;
+        html += `<div class="heat-cell ${isHigh ? "high-amt" : ""}">
+          <strong>${pair}</strong>
+          <span class="amt-sub">₹${amt}</span>
+        </div>`;
+      }
+      heatEl.innerHTML = html;
     }
 
     function renderLogs() {
@@ -630,7 +810,7 @@
               (o) => `<div class="log-item">
                 <strong>ID: ${o.fourId}</strong> | ಆಟ: <strong>${o.slot}</strong> | ${o.timestamp}<br/>
                 ಜೋಡಿ (${o.count}): <strong>${o.pairs.join(", ")}</strong><br/>
-                ದರ: ₹${o.rate} | ಒಟ್ಟು: <strong>₹${o.totalAmount}</strong> (ಮನರಂಜನೆ)
+                ಒಟ್ಟು: <strong>₹${o.totalAmount}</strong> (ಮನರಂಜನೆ)
               </div>`
             )
             .join("")
@@ -640,38 +820,66 @@
         ? allOrders
             .map(
               (o) => `<div class="log-item">
-                <strong>ID: ${o.fourId}</strong> | <strong>${o.name}</strong> | ಆಟ: <strong>${o.slot}</strong><br/>
+                <strong>ID: ${o.fourId}</strong> | <strong>${o.name}</strong> (${o.phone}) | ಆಟ: <strong>${o.slot}</strong><br/>
                 ದಿನಾಂಕ/ಸಮಯ: ${o.timestamp}<br/>
-                ಜೋಡಿ (${o.count}): <strong>${o.pairs.join(", ")}</strong><br/>
-                ದರ: ₹${o.rate} | ಒಟ್ಟು: <strong>₹${o.totalAmount}</strong>
+                ನಂಬರ್‌ಗಳು (${o.count}): <strong>${o.pairs.join(", ")}</strong><br/>
+                ಒಟ್ಟು ಮೊತ್ತ: <strong>₹${o.totalAmount}</strong>
               </div>`
             )
             .join("")
-        : `<div class="log-item">ಯಾವುದೇ ಬಳಕೆದಾರರ ಆಯ್ಕೆ ಇನ್ನೂ ಬಂದಿಲ್ಲ.</div>`;
+        : `<div class="log-item">ಯಾವುದೇ ಆರ್ಡರ್ ಇನ್ನೂ ಬಂದಿಲ್ಲ.</div>`;
 
       histList.innerHTML = masterHistory.length
         ? masterHistory
             .map(
               (h) => `<div class="log-item">
-                ಮಾಸ್ಟರ್ ಜೋಡಿ: <strong>${h.number}</strong> | ದಿನಾಂಕ/ಸಮಯ: ${h.timestamp}
+                ಆಟ: <strong>${h.slot}</strong> | ಲಕ್ಕಿ ಜೋಡಿ: <strong>${h.number}</strong> | ${h.timestamp}
               </div>`
             )
             .join("")
-        : `<div class="log-item">ಮಾಸ್ಟರ್ ನಂಬರ್ ಇತಿಹಾಸ ಇನ್ನೂ ಇಲ್ಲ.</div>`;
+        : `<div class="log-item">ಮಾಸ್ಟರ್ ಡ್ರಾ ಇತಿಹಾಸ ಇನ್ನೂ ಇಲ್ಲ.</div>`;
+    }
+
+    function switchView(viewName) {
+      document.getElementById("gameView").classList.toggle("hidden", viewName !== "game");
+      document.getElementById("luckyView").classList.toggle("hidden", viewName !== "lucky");
+      document.getElementById("masterView").classList.toggle("hidden", viewName !== "master");
+
+      document.getElementById("tabGame").classList.toggle("active-tab", viewName === "game");
+      document.getElementById("tabLucky").classList.toggle("active-tab", viewName === "lucky");
+      document.getElementById("tabMaster").classList.toggle("active-tab", viewName === "master");
+
+      if (viewName === "lucky") renderLuckyBoxes();
+      if (viewName === "master") renderHeatGrid();
+    }
+
+    function toggleLang() {
+      lang = lang === "kn" ? "en" : "kn";
+      document.getElementById("appTitle").textContent =
+        lang === "kn" ? "00–99 ಜೋಡಿ ಸಂಖ್ಯೆ ಆಟ" : "00–99 Fun Pair Game";
+      document.getElementById("langToggle").textContent = lang === "kn" ? "English" : "ಕನ್ನಡ";
+      updateSummary();
     }
 
     function renderAll() {
       if (currentUser) {
         document.getElementById("loginCard").classList.add("hidden");
         document.getElementById("gameView").classList.remove("hidden");
-        document.getElementById("userSummary").textContent = currentUser.name;
+        document.getElementById("userSummary").textContent = `${currentUser.name} (${currentUser.phone})`;
         document.getElementById("user4Id").textContent = `ID: ${currentUser.fourId}`;
       }
-      document.getElementById("masterSetDisplay").textContent = masterCurrent || "--";
+
+      const savedSlot = localStorage.getItem(STORAGE_KEYS.selectedSlot);
+      if (savedSlot) {
+        document.getElementById("slotSelect").value = savedSlot;
+      }
+
       buildGrid();
       updateSummary();
+      refreshTimingsUI();
       renderLogs();
       renderLuckyBoxes();
+      renderHeatGrid();
     }
 
     renderAll();
