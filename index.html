@@ -3,265 +3,551 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1-100 Number Game | ಸಂಖ್ಯೆ ಆಟ</title>
+  <title>1–100 Fun Number Game & Master Panel</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
-      padding: 16px;
-      background: #f3f6fb;
-      color: #1f2937;
+      padding: 14px;
+      background: linear-gradient(135deg, #eef2ff, #f8fafc);
+      color: #0f172a;
     }
     .app {
-      max-width: 520px;
+      max-width: 560px;
       margin: 0 auto;
       background: #ffffff;
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 18px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
     }
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
-    h1 {
-      font-size: 20px;
-      margin: 0;
-      color: #111827;
-    }
-    .lang-btn {
-      border: 1px solid #d1d5db;
-      background: #f9fafb;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-weight: 600;
+    h1 { font-size: 19px; margin: 0; }
+    .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
+    }
+    .chip-btn.active-tab {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
     }
     .note {
       font-size: 12px;
       background: #fef9c3;
       color: #713f12;
       padding: 8px 12px;
-      border-radius: 8px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .card {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
       margin-bottom: 14px;
+      background: #ffffff;
+    }
+    .id-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .id-code {
+      background: #065f46;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      letter-spacing: 1px;
     }
     .master-box {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 12px;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 1px solid #93c5fd;
+      border-radius: 14px;
+      padding: 14px;
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .master-label {
       font-size: 13px;
-      color: #1e40af;
+      color: #1e3a8a;
+      font-weight: 700;
       margin-bottom: 4px;
-      font-weight: 600;
     }
     .master-num {
-      font-size: 32px;
-      font-weight: 800;
+      font-size: 34px;
+      font-weight: 900;
       color: #1d4ed8;
     }
-    .form-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
+    .field { margin-bottom: 10px; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #334155;
     }
-    input {
-      flex: 1;
+    input, select {
+      width: 100%;
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 15px;
-    }
-    .selected-badge {
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-      padding: 8px 12px;
-      border-radius: 10px;
       font-size: 14px;
-      font-weight: 600;
+    }
+    .summary-box {
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 10px 12px;
       margin-bottom: 12px;
-      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
     .grid {
       display: grid;
       grid-template-columns: repeat(10, 1fr);
       gap: 6px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .num-btn {
-      padding: 10px 0;
+      padding: 9px 0;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       background: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       cursor: pointer;
+      transition: transform 0.08s ease;
     }
-    .num-btn.active {
+    .num-btn:active { transform: scale(0.95); }
+    .num-btn.selected {
       background: #16a34a;
       color: #ffffff;
       border-color: #16a34a;
     }
-    .submit-btn {
+    .primary-btn {
       width: 100%;
       padding: 12px;
       border: none;
-      border-radius: 10px;
-      background: #111827;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
       color: #ffffff;
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
       cursor: pointer;
     }
-    .status-msg {
-      margin-top: 10px;
+    .master-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: #1d4ed8;
+      color: #ffffff;
       font-size: 14px;
-      text-align: center;
-      font-weight: 600;
-      min-height: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
     }
+    .msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      min-height: 18px;
+    }
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .log-item {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="top-bar">
-      <h1 id="title">1–100 ಸಂಖ್ಯೆ ಆಟ</h1>
-      <button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
+      <h1 id="appTitle">1–100 ಮಜಾ ಸಂಖ್ಯೆ ಆಟ</h1>
+      <div class="btn-row">
+        <button class="chip-btn active-tab" id="tabGame" onclick="switchView('game')">ಆಟ / ಆರ್ಡರ್</button>
+        <button class="chip-btn" id="tabMaster" onclick="switchView('master')">ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್</button>
+        <button class="chip-btn" id="langToggle" onclick="toggleLang()">English</button>
+      </div>
     </div>
 
-    <div class="note" id="disclaimer">
-      ಇದು ಕೇವಲ ಮನರಂಜನೆಗಾಗಿ ಇರುವ ಸರಳ ಆಟ ಮಾತ್ರ.
+    <div class="note" id="funNote">
+      ಮನರಂಜನೆಗಾಗಿ ಮಾತ್ರ: ಪ್ರತಿ ಸಂಖ್ಯೆಯ ಆಯ್ಕೆಗೆ ತೋರಿಸುವ ದರ (₹10 ಅಥವಾ ₹8) — ಯಾವುದೇ ನೈಜ ಹಣದ ವ್ಯವಹಾರವಲ್ಲ.
     </div>
 
-    <div class="master-box">
-      <div class="master-label" id="masterLabel">ಮಾಸ್ಟರ್ ನಿಗದಿಪಡಿಸಿದ ಸಂಖ್ಯೆ</div>
-      <div class="master-num" id="masterNum">--</div>
+    <!-- LOGIN CARD -->
+    <div class="card" id="loginCard">
+      <h3 id="loginTitle" style="margin:0 0 10px;font-size:16px;">ಲಾಗಿನ್ ಫಾರಂ</h3>
+      <div class="field">
+        <label id="lblName">ಹೆಸರು / Name</label>
+        <input type="text" id="loginName" placeholder="ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಿರಿ" />
+      </div>
+      <div class="field">
+        <label id="lblPhone">ಮೊಬೈಲ್ ನಂಬರ್ / Mobile Number</label>
+        <input type="tel" id="loginPhone" maxlength="10" placeholder="10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್" />
+      </div>
+      <button class="primary-btn" id="btnLogin" onclick="doLogin()">ಲಾಗಿನ್ & 4-ಅಂಕಿಯ ID ಪಡೆಯಿರಿ</button>
+      <div class="msg" id="loginMsg"></div>
     </div>
 
-    <div class="form-row">
-      <input type="text" id="playerName" placeholder="ನಿಮ್ಮ ಹೆಸರು / ಕೋಡ್ ಹಾಕಿ" />
+    <!-- GAME VIEW -->
+    <div id="gameView" class="hidden">
+      <div class="id-banner">
+        <span id="userSummary">ಬಳಕೆದಾರರು: -</span>
+        <span class="id-code" id="user4Id">ID: ----</span>
+      </div>
+
+      <div class="master-box">
+        <div class="master-label" id="masterSetLabel">ಮಾಸ್ಟರ್ ನಿಗದಿಪಡಿಸಿದ ಸಂಖ್ಯೆ</div>
+        <div class="master-num" id="masterSetDisplay">--</div>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label id="lblRate">ಮನರಂಜನಾ ದರ ಆಯ್ಕೆ (ಪ್ರತಿ ನಂಬರ್‌ಗೆ)</label>
+          <select id="rateSelect" onchange="updateSummary()">
+            <option value="10">₹10 / ನಂಬರ್ (ಮನರಂಜನೆ)</option>
+            <option value="8">₹8 / ನಂಬರ್ (ಮನರಂಜನೆ)</option>
+          </select>
+        </div>
+
+        <div class="summary-box">
+          <span id="pickedCountText">ಆಯ್ಕೆ ಮಾಡಿದ ನಂಬರ್‌ಗಳು: ಯಾವುದೂ ಇಲ್ಲ</span>
+          <span id="totalAmtText">ಒಟ್ಟು ಮೊತ್ತ: ₹0</span>
+        </div>
+
+        <div class="grid" id="numberGrid"></div>
+
+        <button class="primary-btn" id="btnOrder" onclick="placeOrder()">ಆರ್ಡರ್ / ಸಬ್‌ಮಿಟ್ (OK)</button>
+        <div class="msg" id="orderMsg"></div>
+      </div>
+
+      <div class="card">
+        <h3 id="myOrdersTitle" style="margin:0 0 8px;font-size:15px;">ನನ್ನ ಸಲ್ಲಿಸಿದ ಆರ್ಡರ್‌ಗಳು</h3>
+        <div class="log-list" id="myOrdersList"></div>
+      </div>
     </div>
 
-    <div class="selected-badge" id="selectedText">
-      ಆಯ್ಕೆ ಮಾಡಿದ ಸಂಖ್ಯೆ: ಯಾವುದೂ ಇಲ್ಲ
+    <!-- MASTER PANEL VIEW -->
+    <div id="masterView" class="hidden">
+      <div class="card">
+        <h3 id="masterPanelTitle" style="margin:0 0 10px;font-size:16px;">ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ (Master Panel)</h3>
+        <div class="field">
+          <label id="lblMasterPick">ಬಳಕೆದಾರರಿಗೆ ಕಾಣಬೇಕಾದ ಮಾಸ್ಟರ್ ನಂಬರ್ (1–100)</label>
+          <input type="number" id="masterInputNum" min="1" max="100" placeholder="1 ರಿಂದ 100 ನಡುವೆ ನಂಬರ್ ಹಾಕಿ" />
+        </div>
+        <button class="master-btn" id="btnMasterOk" onclick="setMasterNumber()">ಮಾಸ್ಟರ್ ನಂಬರ್ OK / ಸೇವ್ ಮಾಡಿ</button>
+        <div class="msg" id="masterMsg"></div>
+      </div>
+
+      <div class="card">
+        <h3 id="allPicksTitle" style="margin:0 0 8px;font-size:15px;">ಬಳಕೆದಾರರ ಆಯ್ಕೆಗಳ ಪಟ್ಟಿ (ಡಿಲೀಟ್ ಆಗುವುದಿಲ್ಲ)</h3>
+        <div class="log-list" id="masterLogsList"></div>
+      </div>
+
+      <div class="card">
+        <h3 id="masterHistoryTitle" style="margin:0 0 8px;font-size:15px;">ಮಾಸ್ಟರ್ ನಂಬರ್ ಇತಿಹಾಸ (ದಿನಾಂಕ & ಸಮಯದೊಂದಿಗೆ)</h3>
+        <div class="log-list" id="masterHistoryList"></div>
+      </div>
     </div>
-
-    <div class="grid" id="grid"></div>
-
-    <button class="submit-btn" id="submitBtn" onclick="submitPick()">
-      ಸಂಖ್ಯೆ ಸಲ್ಲಿಸಿ
-    </button>
-
-    <div class="status-msg" id="statusMsg"></div>
   </div>
 
   <script>
-    let lang = "kn";
-    let selectedNumber = null;
+    const STORAGE_KEYS = {
+      user: "funGameUser_v1",
+      orders: "funGameOrders_v1",
+      masterNum: "funGameMasterNum_v1",
+      masterHistory: "funGameMasterHistory_v1"
+    };
 
-    const i18n = {
+    let lang = "kn";
+    let selectedNums = [];
+    let currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.user) || "null");
+    let allOrders = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders) || "[]");
+    let masterCurrent = localStorage.getItem(STORAGE_KEYS.masterNum) || "";
+    let masterHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.masterHistory) || "[]");
+
+    const textMap = {
       kn: {
-        title: "1–100 ಸಂಖ್ಯೆ ಆಟ",
-        langBtn: "English",
-        disclaimer: "ಇದು ಕೇವಲ ಮನರಂಜನೆಗಾಗಿ ಇರುವ ಸರಳ ಆಟ ಮಾತ್ರ.",
-        masterLabel: "ಮಾಸ್ಟರ್ ನಿಗದಿಪಡಿಸಿದ ಸಂಖ್ಯೆ",
-        placeholder: "ನಿಮ್ಮ ಹೆಸರು / ಕೋಡ್ ಹಾಕಿ",
-        noPick: "ಆಯ್ಕೆ ಮಾಡಿದ ಸಂಖ್ಯೆ: ಯಾವುದೂ ಇಲ್ಲ",
-        picked: (n) => `ಆಯ್ಕೆ ಮಾಡಿದ ಸಂಖ್ಯೆ: ${n}`,
-        submitBtn: "ಸಂಖ್ಯೆ ಸಲ್ಲಿಸಿ",
-        needNum: "ದಯವಿಟ್ಟು 1 ರಿಂದ 100 ರಲ್ಲಿ ಒಂದು ಸಂಖ್ಯೆಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ.",
-        needName: "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು ಅಥವಾ ಕೋಡ್ ಬರೆಯಿರಿ.",
-        savedLocal: (name, n) => `${name} — ${n} ಸಂಖ್ಯೆ ದಾಖಲಾಗಿದೆ (ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ ಜೋಡಿಸಿದಾಗ ಲೈವ್ ಆಗುತ್ತದೆ).`
+        appTitle: "1–100 ಮಜಾ ಸಂಖ್ಯೆ ಆಟ",
+        tabGame: "ಆಟ / ಆರ್ಡರ್",
+        tabMaster: "ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್",
+        langToggle: "English",
+        funNote: "ಮನರಂಜನೆಗಾಗಿ ಮಾತ್ರ: ಪ್ರತಿ ಸಂಖ್ಯೆಯ ಆಯ್ಕೆಗೆ ತೋರಿಸುವ ದರ (₹10 ಅಥವಾ ₹8) — ಯಾವುದೇ ನೈಜ ಹಣದ ವ್ಯವಹಾರವಲ್ಲ.",
+        masterSetLabel: "ಮಾಸ್ಟರ್ ನಿಗದಿಪಡಿಸಿದ ಸಂಖ್ಯೆ",
+        noPick: "ಆಯ್ಕೆ ಮಾಡಿದ ನಂಬರ್‌ಗಳು: ಯಾವುದೂ ಇಲ್ಲ",
+        pickedPrefix: "ಆಯ್ಕೆ ಮಾಡಿದ ನಂಬರ್‌ಗಳು: ",
+        totalPrefix: "ಒಟ್ಟು ಮೊತ್ತ: ₹",
+        btnOrder: "ಆರ್ಡರ್ / ಸಬ್‌ಮಿಟ್ (OK)",
+        needNum: "ದಯವಿಟ್ಟು ಕನಿಷ್ಠ ಒಂದು ನಂಬರ್ ಆಯ್ಕೆ ಮಾಡಿ.",
+        needLogin: "ದಯವಿಟ್ಟು ಮೊದಲು ಹೆಸರು ಮತ್ತು 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ಹಾಕಿ ಲಾಗಿನ್ ಆಗಿ.",
+        orderDone: "ನಿಮ್ಮ ಆರ್ಡರ್ ದಾಖಲಾಗಿದೆ! ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್‌ನಲ್ಲಿ ತಕ್ಷಣ ಕಾಣಿಸುತ್ತದೆ."
       },
       en: {
-        title: "1–100 Number Game",
-        langBtn: "ಕನ್ನಡ",
-        disclaimer: "For fun and entertainment only.",
-        masterLabel: "Master Set Number",
-        placeholder: "Enter your name or code",
-        noPick: "Selected Number: None",
-        picked: (n) => `Selected Number: ${n}`,
-        submitBtn: "Submit Number",
-        needNum: "Please pick a number from 1 to 100.",
-        needName: "Please enter your name or code.",
-        savedLocal: (name, n) => `${name} — Number ${n} noted (will sync live once Master Panel is connected).`
+        appTitle: "1–100 Fun Number Game",
+        tabGame: "Game / Order",
+        tabMaster: "Master Panel",
+        langToggle: "ಕನ್ನಡ",
+        funNote: "For fun & entertainment only: display rate per pick (₹10 or ₹8) — no real money or lottery.",
+        masterSetLabel: "Master Set Number",
+        noPick: "Selected Numbers: None",
+        pickedPrefix: "Selected Numbers: ",
+        totalPrefix: "Total Amount: ₹",
+        btnOrder: "Order / Submit (OK)",
+        needNum: "Please select at least one number.",
+        needLogin: "Please enter your name and 10-digit mobile number to login first.",
+        orderDone: "Your order is recorded and visible in Master Panel."
       }
     };
 
+    function formatNow() {
+      return new Date().toLocaleString("en-IN", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+
+    function generate4DigitId() {
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    function doLogin() {
+      const name = document.getElementById("loginName").value.trim();
+      const phone = document.getElementById("loginPhone").value.trim();
+      const msg = document.getElementById("loginMsg");
+
+      if (!name || phone.length < 10) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = textMap[lang].needLogin;
+        return;
+      }
+
+      const existing = currentUser && currentUser.phone === phone ? currentUser.fourId : generate4DigitId();
+      currentUser = { name, phone, fourId: existing };
+      localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(currentUser));
+      msg.style.color = "#065f46";
+      msg.textContent = `ID: ${currentUser.fourId}`;
+      renderAll();
+    }
+
     function buildGrid() {
-      const grid = document.getElementById("grid");
+      const grid = document.getElementById("numberGrid");
       grid.innerHTML = "";
       for (let i = 1; i <= 100; i++) {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "num-btn";
+        btn.className = "num-btn" + (selectedNums.includes(i) ? " selected" : "");
         btn.textContent = i;
-        btn.dataset.num = i;
-        btn.onclick = () => selectNum(i, btn);
+        btn.onclick = () => toggleNumber(i);
         grid.appendChild(btn);
       }
     }
 
-    function selectNum(num, btn) {
-      selectedNumber = num;
-      document.querySelectorAll(".num-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      updateSelectedText();
+    function toggleNumber(num) {
+      if (selectedNums.includes(num)) {
+        selectedNums = selectedNums.filter((n) => n !== num);
+      } else {
+        selectedNums.push(num);
+        selectedNums.sort((a, b) => a - b);
+      }
+      buildGrid();
+      updateSummary();
     }
 
-    function updateSelectedText() {
-      const t = i18n[lang];
-      const el = document.getElementById("selectedText");
-      el.textContent = selectedNumber ? t.picked(selectedNumber) : t.noPick;
+    function updateSummary() {
+      const t = textMap[lang];
+      const rate = Number(document.getElementById("rateSelect").value || 10);
+      const countEl = document.getElementById("pickedCountText");
+      const totalEl = document.getElementById("totalAmtText");
+
+      if (!selectedNums.length) {
+        countEl.textContent = t.noPick;
+      } else {
+        countEl.textContent = `${t.pickedPrefix}${selectedNums.join(", ")} (${selectedNums.length})`;
+      }
+      totalEl.textContent = `${t.totalPrefix}${selectedNums.length * rate}`;
+    }
+
+    function placeOrder() {
+      const orderMsg = document.getElementById("orderMsg");
+      if (!currentUser) {
+        orderMsg.style.color = "#b91c1c";
+        orderMsg.textContent = textMap[lang].needLogin;
+        return;
+      }
+      if (!selectedNums.length) {
+        orderMsg.style.color = "#b91c1c";
+        orderMsg.textContent = textMap[lang].needNum;
+        return;
+      }
+
+      const rate = Number(document.getElementById("rateSelect").value || 10);
+      const totalAmount = selectedNums.length * rate;
+      const record = {
+        id: "ORD-" + Date.now(),
+        fourId: currentUser.fourId,
+        name: currentUser.name,
+        phone: currentUser.phone,
+        numbers: [...selectedNums],
+        count: selectedNums.length,
+        rate,
+        totalAmount,
+        timestamp: formatNow()
+      };
+
+      allOrders.unshift(record);
+      localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(allOrders));
+
+      selectedNums = [];
+      buildGrid();
+      updateSummary();
+      renderLogs();
+
+      orderMsg.style.color = "#065f46";
+      orderMsg.textContent = textMap[lang].orderDone;
+    }
+
+    function setMasterNumber() {
+      const inputVal = Number(document.getElementById("masterInputNum").value);
+      const msg = document.getElementById("masterMsg");
+      if (!inputVal || inputVal < 1 || inputVal > 100) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "1 ರಿಂದ 100 ರ ಒಳಗಿನ ಸಂಖ್ಯೆ ಹಾಕಿ.";
+        return;
+      }
+
+      masterCurrent = String(inputVal);
+      localStorage.setItem(STORAGE_KEYS.masterNum, masterCurrent);
+
+      masterHistory.unshift({
+        number: masterCurrent,
+        timestamp: formatNow()
+      });
+      localStorage.setItem(STORAGE_KEYS.masterHistory, JSON.stringify(masterHistory));
+
+      msg.style.color = "#065f46";
+      msg.textContent = `ಮಾಸ್ಟರ್ ಸಂಖ್ಯೆ ${masterCurrent} ಸೇವ್ ಆಗಿದೆ.`;
+      renderAll();
+    }
+
+    function switchView(viewName) {
+      document.getElementById("gameView").classList.toggle("hidden", viewName !== "game");
+      document.getElementById("masterView").classList.toggle("hidden", viewName !== "master");
+      document.getElementById("tabGame").classList.toggle("active-tab", viewName === "game");
+      document.getElementById("tabMaster").classList.toggle("active-tab", viewName === "master");
     }
 
     function toggleLang() {
       lang = lang === "kn" ? "en" : "kn";
-      applyLang();
+      const t = textMap[lang];
+      document.getElementById("appTitle").textContent = t.appTitle;
+      document.getElementById("tabGame").textContent = t.tabGame;
+      document.getElementById("tabMaster").textContent = t.tabMaster;
+      document.getElementById("langToggle").textContent = t.langToggle;
+      document.getElementById("funNote").textContent = t.funNote;
+      document.getElementById("masterSetLabel").textContent = t.masterSetLabel;
+      document.getElementById("btnOrder").textContent = t.btnOrder;
+      updateSummary();
     }
 
-    function applyLang() {
-      const t = i18n[lang];
-      document.getElementById("title").textContent = t.title;
-      document.getElementById("langBtn").textContent = t.langBtn;
-      document.getElementById("disclaimer").textContent = t.disclaimer;
-      document.getElementById("masterLabel").textContent = t.masterLabel;
-      document.getElementById("playerName").placeholder = t.placeholder;
-      document.getElementById("submitBtn").textContent = t.submitBtn;
-      updateSelectedText();
+    function renderLogs() {
+      const myList = document.getElementById("myOrdersList");
+      const masterList = document.getElementById("masterLogsList");
+      const histList = document.getElementById("masterHistoryList");
+
+      const mine = currentUser ? allOrders.filter((o) => o.fourId === currentUser.fourId) : [];
+      myList.innerHTML = mine.length
+        ? mine
+            .map(
+              (o) => `<div class="log-item">
+                <strong>ID: ${o.fourId}</strong> | ${o.timestamp}<br/>
+                ನಂಬರ್‌ಗಳು (${o.count}): <strong>${o.numbers.join(", ")}</strong><br/>
+                ದರ: ₹${o.rate} | ಒಟ್ಟು: <strong>₹${o.totalAmount}</strong> (ಮನರಂಜನೆ)
+              </div>`
+            )
+            .join("")
+        : `<div class="log-item">ಇನ್ನೂ ಯಾವುದೇ ಆರ್ಡರ್ ಸಲ್ಲಿಸಿಲ್ಲ.</div>`;
+
+      masterList.innerHTML = allOrders.length
+        ? allOrders
+            .map(
+              (o) => `<div class="log-item">
+                <strong>ID: ${o.fourId}</strong> | <strong>${o.name}</strong> (${o.phone})<br/>
+                ದಿನಾಂಕ/ಸಮಯ: ${o.timestamp}<br/>
+                ಆಯ್ಕೆ ನಂಬರ್‌ಗಳು (${o.count}): <strong>${o.numbers.join(", ")}</strong><br/>
+                ದರ: ₹${o.rate} | ಒಟ್ಟು ಮೊತ್ತ: <strong>₹${o.totalAmount}</strong>
+              </div>`
+            )
+            .join("")
+        : `<div class="log-item">ಯಾವುದೇ ಬಳಕೆದಾರರ ಆಯ್ಕೆ ಇನ್ನೂ ಬಂದಿಲ್ಲ.</div>`;
+
+      histList.innerHTML = masterHistory.length
+        ? masterHistory
+            .map(
+              (h) => `<div class="log-item">
+                ಮಾಸ್ಟರ್ ನಂಬರ್: <strong>${h.number}</strong> | ದಿನಾಂಕ/ಸಮಯ: ${h.timestamp}
+              </div>`
+            )
+            .join("")
+        : `<div class="log-item">ಮಾಸ್ಟರ್ ನಂಬರ್ ಇತಿಹಾಸ ಇನ್ನೂ ಇಲ್ಲ.</div>`;
     }
 
-    function submitPick() {
-      const t = i18n[lang];
-      const nameInput = document.getElementById("playerName");
-      const status = document.getElementById("statusMsg");
-      const name = nameInput.value.trim();
-
-      if (!selectedNumber) {
-        status.style.color = "#b91c1c";
-        status.textContent = t.needNum;
-        return;
+    function renderAll() {
+      if (currentUser) {
+        document.getElementById("loginCard").classList.add("hidden");
+        document.getElementById("gameView").classList.remove("hidden");
+        document.getElementById("userSummary").textContent = `${currentUser.name} (${currentUser.phone})`;
+        document.getElementById("user4Id").textContent = `ID: ${currentUser.fourId}`;
       }
-      if (!name) {
-        status.style.color = "#b91c1c";
-        status.textContent = t.needName;
-        return;
-      }
-
-      status.style.color = "#065f46";
-      status.textContent = t.savedLocal(name, selectedNumber);
+      document.getElementById("masterSetDisplay").textContent = masterCurrent || "--";
+      buildGrid();
+      updateSummary();
+      renderLogs();
     }
 
-    buildGrid();
-    applyLang();
+    renderAll();
   </script>
 </body>
 </html>
