@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1–100 Fun Number Game & Master Panel</title>
+  <title>00–99 Fun Number Game & Master Panel</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -13,7 +13,7 @@
       color: #0f172a;
     }
     .app {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: 18px;
@@ -28,7 +28,7 @@
       margin-bottom: 10px;
       flex-wrap: wrap;
     }
-    h1 { font-size: 19px; margin: 0; }
+    h1 { font-size: 18px; margin: 0; }
     .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .chip-btn {
       border: 1px solid #cbd5e1;
@@ -44,6 +44,22 @@
       background: #1d4ed8;
       color: #ffffff;
       border-color: #1d4ed8;
+    }
+    .timings-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .time-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1e3a8a;
     }
     .note {
       font-size: 12px;
@@ -86,18 +102,18 @@
       background: linear-gradient(135deg, #eff6ff, #dbeafe);
       border: 1px solid #93c5fd;
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px;
       text-align: center;
       margin-bottom: 14px;
     }
     .master-label {
-      font-size: 13px;
+      font-size: 12px;
       color: #1e3a8a;
       font-weight: 700;
       margin-bottom: 4px;
     }
     .master-num {
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 900;
       color: #1d4ed8;
     }
@@ -115,6 +131,21 @@
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       font-size: 14px;
+    }
+    .ten-steps {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .step-btn {
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
     }
     .summary-box {
       background: #f1f5f9;
@@ -142,9 +173,7 @@
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.08s ease;
     }
-    .num-btn:active { transform: scale(0.95); }
     .num-btn.selected {
       background: #16a34a;
       color: #ffffff;
@@ -180,11 +209,44 @@
       text-align: center;
       min-height: 18px;
     }
+    .lucky-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 6px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+    .lucky-box {
+      height: 34px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #64748b;
+    }
+    .lucky-box.filled {
+      background: #dbeafe;
+      border-color: #2563eb;
+      color: #1e3a8a;
+    }
+    .lucky-box span.idx {
+      font-size: 8px;
+      opacity: 0.7;
+    }
     .log-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 360px;
+      max-height: 320px;
       overflow-y: auto;
     }
     .log-item {
@@ -201,90 +263,139 @@
 <body>
   <div class="app">
     <div class="top-bar">
-      <h1 id="appTitle">1–100 ಮಜಾ ಸಂಖ್ಯೆ ಆಟ</h1>
+      <h1 id="appTitle">00–99 ಮಜಾ ಜೋಡಿ ಆಟ</h1>
       <div class="btn-row">
-        <button class="chip-btn active-tab" id="tabGame" onclick="switchView('game')">ಆಟ / ಆರ್ಡರ್</button>
-        <button class="chip-btn" id="tabMaster" onclick="switchView('master')">ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್</button>
+        <button class="chip-btn active-tab" id="tabGame" onclick="switchView('game')">ಆಟ</button>
+        <button class="chip-btn" id="tabLucky" onclick="switchView('lucky')">ಲಕ್ಕಿ (1000)</button>
+        <button class="chip-btn" id="tabMaster" onclick="switchView('master')">ಮಾಸ್ಟರ್</button>
         <button class="chip-btn" id="langToggle" onclick="toggleLang()">English</button>
       </div>
     </div>
 
-    <div class="note" id="funNote">
-      ಮನರಂಜನೆಗಾಗಿ ಮಾತ್ರ: ಪ್ರತಿ ಸಂಖ್ಯೆಯ ಆಯ್ಕೆಗೆ ತೋರಿಸುವ ದರ (₹10 ಅಥವಾ ₹8) — ಯಾವುದೇ ನೈಜ ಹಣದ ವ್ಯವಹಾರವಲ್ಲ.
+    <div class="timings-bar">
+      <div class="time-box">ಆಟ 1: 12:30</div>
+      <div class="time-box">ಆಟ 2: 3:30</div>
+      <div class="time-box">ಆಟ 3: 8:30</div>
     </div>
 
-    <!-- LOGIN CARD -->
+    <div class="note" id="funNote">
+      ಮನರಂಜನೆಗಾಗಿ ಮಾತ್ರ (ಒಟ್ಟು 3 ಆಟಗಳು): ಜೋಡಿ ಅಂಕಿಗಳು (00–99), ದರ ಆಯ್ಕೆ (₹10 / ₹8), 10 ರ ಲೆಂತ್ (₹100 ವರೆಗೆ) — ಯಾವುದೇ ನೈಜ ಹಣದ ವ್ಯವಹಾರವಲ್ಲ.
+    </div>
+
+    <!-- LOGIN CARD (No personal info hardcoded) -->
     <div class="card" id="loginCard">
-      <h3 id="loginTitle" style="margin:0 0 10px;font-size:16px;">ಲಾಗಿನ್ ಫಾರಂ</h3>
+      <h3 style="margin:0 0 10px;font-size:15px;">ಲಾಗಿನ್ (4-ಅಂಕಿಯ ID)</h3>
       <div class="field">
-        <label id="lblName">ಹೆಸರು / Name</label>
-        <input type="text" id="loginName" placeholder="ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಿರಿ" />
+        <label>ನಿಮ್ಮ ಹೆಸರು / Nickname</label>
+        <input type="text" id="loginName" placeholder="ಹೆಸರು ಹಾಕಿ" />
       </div>
       <div class="field">
-        <label id="lblPhone">ಮೊಬೈಲ್ ನಂಬರ್ / Mobile Number</label>
-        <input type="tel" id="loginPhone" maxlength="10" placeholder="10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್" />
+        <label>ನಿಮ್ಮ 4-ಅಂಕಿಯ ಕೋಡ್ / 4-Digit Code</label>
+        <input type="tel" id="loginCode" maxlength="4" placeholder="4 ಅಂಕಿ (ಉದಾ: 1234)" />
       </div>
-      <button class="primary-btn" id="btnLogin" onclick="doLogin()">ಲಾಗಿನ್ & 4-ಅಂಕಿಯ ID ಪಡೆಯಿರಿ</button>
+      <button class="primary-btn" onclick="doLogin()">ಲಾಗಿನ್ & ID ಪಡೆಯಿರಿ</button>
       <div class="msg" id="loginMsg"></div>
     </div>
 
     <!-- GAME VIEW -->
     <div id="gameView" class="hidden">
       <div class="id-banner">
-        <span id="userSummary">ಬಳಕೆದಾರರು: -</span>
+        <span id="userSummary">ಆಟಗಾರ: -</span>
         <span class="id-code" id="user4Id">ID: ----</span>
       </div>
 
       <div class="master-box">
-        <div class="master-label" id="masterSetLabel">ಮಾಸ್ಟರ್ ನಿಗದಿಪಡಿಸಿದ ಸಂಖ್ಯೆ</div>
+        <div class="master-label">ಮಾಸ್ಟರ್ ನಿಗದಿಪಡಿಸಿದ ಜೋಡಿ ಸಂಖ್ಯೆ</div>
         <div class="master-num" id="masterSetDisplay">--</div>
       </div>
 
       <div class="card">
         <div class="field">
-          <label id="lblRate">ಮನರಂಜನಾ ದರ ಆಯ್ಕೆ (ಪ್ರತಿ ನಂಬರ್‌ಗೆ)</label>
-          <select id="rateSelect" onchange="updateSummary()">
-            <option value="10">₹10 / ನಂಬರ್ (ಮನರಂಜನೆ)</option>
-            <option value="8">₹8 / ನಂಬರ್ (ಮನರಂಜನೆ)</option>
+          <label>ಆಟದ ಸಮಯ / Game Slot</label>
+          <select id="slotSelect">
+            <option value="12:30">12:30 ಆಟ</option>
+            <option value="3:30">3:30 ಆಟ</option>
+            <option value="8:30">8:30 ಆಟ</option>
           </select>
         </div>
 
+        <div class="field">
+          <label>ಮನರಂಜನಾ ದರ (ಪ್ರತಿ ಜೋಡಿ ಅಂಕಿಗೆ)</label>
+          <select id="rateSelect" onchange="updateSummary()">
+            <option value="10">₹10 / ಜೋಡಿ (ಮನರಂಜನೆ)</option>
+            <option value="8">₹8 / ಜೋಡಿ (ಮನರಂಜನೆ)</option>
+          </select>
+        </div>
+
+        <label>10 ರ ಲೆಂತ್ (₹100 ವರೆಗೆ — ಆಪ್ಷನ್)</label>
+        <div class="ten-steps">
+          <button type="button" class="step-btn" onclick="setStepAmount(10)">10</button>
+          <button type="button" class="step-btn" onclick="setStepAmount(20)">20</button>
+          <button type="button" class="step-btn" onclick="setStepAmount(30)">30</button>
+          <button type="button" class="step-btn" onclick="setStepAmount(40)">40</button>
+          <button type="button" class="step-btn" onclick="setStepAmount(50)">50</button>
+          <button type="button" class="step-btn" onclick="setStepAmount(60)">60</button>
+          <button type="button" class="step-btn" onclick="setStepAmount(70)">70</button>
+          <button type="button" class="step-btn" onclick="setStepAmount(80)">80</button>
+          <button type="button" class="step-btn" onclick="setStepAmount(90)">90</button>
+          <button type="button" class="step-btn" onclick="setStepAmount(100)">100</button>
+        </div>
+
         <div class="summary-box">
-          <span id="pickedCountText">ಆಯ್ಕೆ ಮಾಡಿದ ನಂಬರ್‌ಗಳು: ಯಾವುದೂ ಇಲ್ಲ</span>
+          <span id="pickedCountText">ಆಯ್ಕೆ ಮಾಡಿದ ಜೋಡಿ: ಯಾವುದೂ ಇಲ್ಲ</span>
           <span id="totalAmtText">ಒಟ್ಟು ಮೊತ್ತ: ₹0</span>
         </div>
 
         <div class="grid" id="numberGrid"></div>
 
-        <button class="primary-btn" id="btnOrder" onclick="placeOrder()">ಆರ್ಡರ್ / ಸಬ್‌ಮಿಟ್ (OK)</button>
+        <button class="primary-btn" onclick="placeOrder()">ಆರ್ಡರ್ / ಸಬ್‌ಮಿಟ್ (OK)</button>
         <div class="msg" id="orderMsg"></div>
       </div>
 
       <div class="card">
-        <h3 id="myOrdersTitle" style="margin:0 0 8px;font-size:15px;">ನನ್ನ ಸಲ್ಲಿಸಿದ ಆರ್ಡರ್‌ಗಳು</h3>
+        <h3 style="margin:0 0 8px;font-size:15px;">ನನ್ನ ಸಲ್ಲಿಸಿದ ಆರ್ಡರ್‌ಗಳು</h3>
         <div class="log-list" id="myOrdersList"></div>
+      </div>
+    </div>
+
+    <!-- LUCKY 1000 BOXES VIEW -->
+    <div id="luckyView" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:16px;">ಲಕ್ಕಿ ಪಟ್ಟಿ (1,000 ಬಾಕ್ಸ್‌ಗಳು)</h3>
+        <p style="margin:0 0 10px;font-size:12px;color:#475569;">
+          ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್‌ನಿಂದ ಆಯ್ಕೆ ಮಾಡುವ ಸಂಖ್ಯೆಗಳು ಇಲ್ಲಿ ಒಂದೊಂದಾಗಿ ಬಾಕ್ಸ್‌ಗಳಲ್ಲಿ ಸೇವ್ ಆಗುತ್ತವೆ. ನಿಮ್ಮ ನಂಬರ್ ಇದೆಯೇ ಎಂದು ಚೆಕ್ ಮಾಡಿ.
+        </p>
+        <input
+          type="text"
+          id="luckySearch"
+          maxlength="2"
+          placeholder="ನಂಬರ್ ಚೆಕ್ ಮಾಡಿ (ಉದಾ: 05, 42)"
+          oninput="renderLuckyBoxes()"
+          style="margin-bottom:10px;"
+        />
+        <div class="lucky-grid" id="luckyGrid"></div>
       </div>
     </div>
 
     <!-- MASTER PANEL VIEW -->
     <div id="masterView" class="hidden">
       <div class="card">
-        <h3 id="masterPanelTitle" style="margin:0 0 10px;font-size:16px;">ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ (Master Panel)</h3>
+        <h3 style="margin:0 0 10px;font-size:16px;">ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ (Master Panel)</h3>
         <div class="field">
-          <label id="lblMasterPick">ಬಳಕೆದಾರರಿಗೆ ಕಾಣಬೇಕಾದ ಮಾಸ್ಟರ್ ನಂಬರ್ (1–100)</label>
-          <input type="number" id="masterInputNum" min="1" max="100" placeholder="1 ರಿಂದ 100 ನಡುವೆ ನಂಬರ್ ಹಾಕಿ" />
+          <label>ಮಾಸ್ಟರ್ ಜೋಡಿ ಸಂಖ್ಯೆ (00 ರಿಂದ 99)</label>
+          <input type="text" id="masterInputNum" maxlength="2" placeholder="00 ರಿಂದ 99 (ಉದಾ: 07, 84)" />
         </div>
-        <button class="master-btn" id="btnMasterOk" onclick="setMasterNumber()">ಮಾಸ್ಟರ್ ನಂಬರ್ OK / ಸೇವ್ ಮಾಡಿ</button>
+        <button class="master-btn" onclick="setMasterNumber()">ಮಾಸ್ಟರ್ ನಂಬರ್ OK / ಸೇವ್ ಮಾಡಿ</button>
         <div class="msg" id="masterMsg"></div>
       </div>
 
       <div class="card">
-        <h3 id="allPicksTitle" style="margin:0 0 8px;font-size:15px;">ಬಳಕೆದಾರರ ಆಯ್ಕೆಗಳ ಪಟ್ಟಿ (ಡಿಲೀಟ್ ಆಗುವುದಿಲ್ಲ)</h3>
+        <h3 style="margin:0 0 8px;font-size:15px;">ಬಳಕೆದಾರರ ಆಯ್ಕೆಗಳ ಪಟ್ಟಿ (ಡಿಲೀಟ್ ಆಗುವುದಿಲ್ಲ)</h3>
         <div class="log-list" id="masterLogsList"></div>
       </div>
 
       <div class="card">
-        <h3 id="masterHistoryTitle" style="margin:0 0 8px;font-size:15px;">ಮಾಸ್ಟರ್ ನಂಬರ್ ಇತಿಹಾಸ (ದಿನಾಂಕ & ಸಮಯದೊಂದಿಗೆ)</h3>
+        <h3 style="margin:0 0 8px;font-size:15px;">ಮಾಸ್ಟರ್ ನಂಬರ್ ಇತಿಹಾಸ</h3>
         <div class="log-list" id="masterHistoryList"></div>
       </div>
     </div>
@@ -292,51 +403,29 @@
 
   <script>
     const STORAGE_KEYS = {
-      user: "funGameUser_v1",
-      orders: "funGameOrders_v1",
-      masterNum: "funGameMasterNum_v1",
-      masterHistory: "funGameMasterHistory_v1"
+      user: "pairGameUser_v2",
+      orders: "pairGameOrders_v2",
+      masterNum: "pairGameMasterNum_v2",
+      masterHistory: "pairGameMasterHistory_v2",
+      luckyBoxes: "pairGameLucky1000_v2"
     };
 
     let lang = "kn";
-    let selectedNums = [];
+    let selectedPairs = [];
     let currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.user) || "null");
     let allOrders = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders) || "[]");
     let masterCurrent = localStorage.getItem(STORAGE_KEYS.masterNum) || "";
     let masterHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.masterHistory) || "[]");
+    let luckyBoxes = JSON.parse(localStorage.getItem(STORAGE_KEYS.luckyBoxes) || "null");
 
-    const textMap = {
-      kn: {
-        appTitle: "1–100 ಮಜಾ ಸಂಖ್ಯೆ ಆಟ",
-        tabGame: "ಆಟ / ಆರ್ಡರ್",
-        tabMaster: "ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್",
-        langToggle: "English",
-        funNote: "ಮನರಂಜನೆಗಾಗಿ ಮಾತ್ರ: ಪ್ರತಿ ಸಂಖ್ಯೆಯ ಆಯ್ಕೆಗೆ ತೋರಿಸುವ ದರ (₹10 ಅಥವಾ ₹8) — ಯಾವುದೇ ನೈಜ ಹಣದ ವ್ಯವಹಾರವಲ್ಲ.",
-        masterSetLabel: "ಮಾಸ್ಟರ್ ನಿಗದಿಪಡಿಸಿದ ಸಂಖ್ಯೆ",
-        noPick: "ಆಯ್ಕೆ ಮಾಡಿದ ನಂಬರ್‌ಗಳು: ಯಾವುದೂ ಇಲ್ಲ",
-        pickedPrefix: "ಆಯ್ಕೆ ಮಾಡಿದ ನಂಬರ್‌ಗಳು: ",
-        totalPrefix: "ಒಟ್ಟು ಮೊತ್ತ: ₹",
-        btnOrder: "ಆರ್ಡರ್ / ಸಬ್‌ಮಿಟ್ (OK)",
-        needNum: "ದಯವಿಟ್ಟು ಕನಿಷ್ಠ ಒಂದು ನಂಬರ್ ಆಯ್ಕೆ ಮಾಡಿ.",
-        needLogin: "ದಯವಿಟ್ಟು ಮೊದಲು ಹೆಸರು ಮತ್ತು 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ಹಾಕಿ ಲಾಗಿನ್ ಆಗಿ.",
-        orderDone: "ನಿಮ್ಮ ಆರ್ಡರ್ ದಾಖಲಾಗಿದೆ! ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್‌ನಲ್ಲಿ ತಕ್ಷಣ ಕಾಣಿಸುತ್ತದೆ."
-      },
-      en: {
-        appTitle: "1–100 Fun Number Game",
-        tabGame: "Game / Order",
-        tabMaster: "Master Panel",
-        langToggle: "ಕನ್ನಡ",
-        funNote: "For fun & entertainment only: display rate per pick (₹10 or ₹8) — no real money or lottery.",
-        masterSetLabel: "Master Set Number",
-        noPick: "Selected Numbers: None",
-        pickedPrefix: "Selected Numbers: ",
-        totalPrefix: "Total Amount: ₹",
-        btnOrder: "Order / Submit (OK)",
-        needNum: "Please select at least one number.",
-        needLogin: "Please enter your name and 10-digit mobile number to login first.",
-        orderDone: "Your order is recorded and visible in Master Panel."
-      }
-    };
+    if (!Array.isArray(luckyBoxes) || luckyBoxes.length !== 1000) {
+      luckyBoxes = Array(1000).fill("");
+      localStorage.setItem(STORAGE_KEYS.luckyBoxes, JSON.stringify(luckyBoxes));
+    }
+
+    function toPairStr(n) {
+      return String(n).padStart(2, "0");
+    }
 
     function formatNow() {
       return new Date().toLocaleString("en-IN", {
@@ -354,84 +443,93 @@
     }
 
     function doLogin() {
-      const name = document.getElementById("loginName").value.trim();
-      const phone = document.getElementById("loginPhone").value.trim();
+      const name = document.getElementById("loginName").value.trim() || "Player";
+      const rawCode = document.getElementById("loginCode").value.trim();
       const msg = document.getElementById("loginMsg");
 
-      if (!name || phone.length < 10) {
-        msg.style.color = "#b91c1c";
-        msg.textContent = textMap[lang].needLogin;
-        return;
-      }
-
-      const existing = currentUser && currentUser.phone === phone ? currentUser.fourId : generate4DigitId();
-      currentUser = { name, phone, fourId: existing };
+      const fourId = /^\d{4}$/.test(rawCode) ? rawCode : generate4DigitId();
+      currentUser = { name, fourId };
       localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(currentUser));
       msg.style.color = "#065f46";
-      msg.textContent = `ID: ${currentUser.fourId}`;
+      msg.textContent = `ID: ${fourId}`;
       renderAll();
     }
 
     function buildGrid() {
       const grid = document.getElementById("numberGrid");
       grid.innerHTML = "";
-      for (let i = 1; i <= 100; i++) {
+      for (let i = 0; i <= 99; i++) {
+        const pair = toPairStr(i);
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "num-btn" + (selectedNums.includes(i) ? " selected" : "");
-        btn.textContent = i;
-        btn.onclick = () => toggleNumber(i);
+        btn.className = "num-btn" + (selectedPairs.includes(pair) ? " selected" : "");
+        btn.textContent = pair;
+        btn.onclick = () => togglePair(pair);
         grid.appendChild(btn);
       }
     }
 
-    function toggleNumber(num) {
-      if (selectedNums.includes(num)) {
-        selectedNums = selectedNums.filter((n) => n !== num);
+    function togglePair(pair) {
+      if (selectedPairs.includes(pair)) {
+        selectedPairs = selectedPairs.filter((p) => p !== pair);
       } else {
-        selectedNums.push(num);
-        selectedNums.sort((a, b) => a - b);
+        selectedPairs.push(pair);
+        selectedPairs.sort();
+      }
+      buildGrid();
+      updateSummary();
+    }
+
+    function setStepAmount(stepVal) {
+      const rate = Number(document.getElementById("rateSelect").value || 10);
+      const count = Math.max(1, Math.min(99, Math.floor(stepVal / rate)));
+      selectedPairs = [];
+      for (let i = 0; i < count; i++) {
+        selectedPairs.push(toPairStr(i));
       }
       buildGrid();
       updateSummary();
     }
 
     function updateSummary() {
-      const t = textMap[lang];
       const rate = Number(document.getElementById("rateSelect").value || 10);
       const countEl = document.getElementById("pickedCountText");
       const totalEl = document.getElementById("totalAmtText");
 
-      if (!selectedNums.length) {
-        countEl.textContent = t.noPick;
+      if (!selectedPairs.length) {
+        countEl.textContent = lang === "kn" ? "ಆಯ್ಕೆ ಮಾಡಿದ ಜೋಡಿ: ಯಾವುದೂ ಇಲ್ಲ" : "Selected Pairs: None";
       } else {
-        countEl.textContent = `${t.pickedPrefix}${selectedNums.join(", ")} (${selectedNums.length})`;
+        countEl.textContent =
+          (lang === "kn" ? "ಆಯ್ಕೆ ಜೋಡಿ: " : "Selected: ") +
+          `${selectedPairs.join(", ")} (${selectedPairs.length})`;
       }
-      totalEl.textContent = `${t.totalPrefix}${selectedNums.length * rate}`;
+      totalEl.textContent = (lang === "kn" ? "ಒಟ್ಟು ಮೊತ್ತ: ₹" : "Total: ₹") + selectedPairs.length * rate;
     }
 
     function placeOrder() {
       const orderMsg = document.getElementById("orderMsg");
       if (!currentUser) {
         orderMsg.style.color = "#b91c1c";
-        orderMsg.textContent = textMap[lang].needLogin;
+        orderMsg.textContent = "ಮೊದಲು ಲಾಗಿನ್ ಮಾಡಿ.";
         return;
       }
-      if (!selectedNums.length) {
+      if (!selectedPairs.length) {
         orderMsg.style.color = "#b91c1c";
-        orderMsg.textContent = textMap[lang].needNum;
+        orderMsg.textContent = "ಕನಿಷ್ಠ ಒಂದು ಜೋಡಿ ಅಂಕಿ (00–99) ಆಯ್ಕೆ ಮಾಡಿ.";
         return;
       }
 
+      const slot = document.getElementById("slotSelect").value;
       const rate = Number(document.getElementById("rateSelect").value || 10);
-      const totalAmount = selectedNums.length * rate;
+      const totalAmount = selectedPairs.length * rate;
+
       const record = {
         id: "ORD-" + Date.now(),
         fourId: currentUser.fourId,
         name: currentUser.name,
-        phone: currentUser.phone,
-        numbers: [...selectedNums],
-        count: selectedNums.length,
+        slot,
+        pairs: [...selectedPairs],
+        count: selectedPairs.length,
         rate,
         totalAmount,
         timestamp: formatNow()
@@ -440,55 +538,83 @@
       allOrders.unshift(record);
       localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(allOrders));
 
-      selectedNums = [];
+      selectedPairs = [];
       buildGrid();
       updateSummary();
       renderLogs();
 
       orderMsg.style.color = "#065f46";
-      orderMsg.textContent = textMap[lang].orderDone;
+      orderMsg.textContent = "ನಿಮ್ಮ ಆರ್ಡರ್ ಸೇವ್ ಆಗಿದೆ!";
     }
 
     function setMasterNumber() {
-      const inputVal = Number(document.getElementById("masterInputNum").value);
+      const raw = document.getElementById("masterInputNum").value.trim();
       const msg = document.getElementById("masterMsg");
-      if (!inputVal || inputVal < 1 || inputVal > 100) {
+      const parsed = Number(raw);
+
+      if (raw === "" || Number.isNaN(parsed) || parsed < 0 || parsed > 99) {
         msg.style.color = "#b91c1c";
-        msg.textContent = "1 ರಿಂದ 100 ರ ಒಳಗಿನ ಸಂಖ್ಯೆ ಹಾಕಿ.";
+        msg.textContent = "00 ರಿಂದ 99 ರ ಒಳಗಿನ ಜೋಡಿ ಸಂಖ್ಯೆ ಹಾಕಿ.";
         return;
       }
 
-      masterCurrent = String(inputVal);
+      const pair = toPairStr(parsed);
+      masterCurrent = pair;
       localStorage.setItem(STORAGE_KEYS.masterNum, masterCurrent);
 
       masterHistory.unshift({
-        number: masterCurrent,
+        number: pair,
         timestamp: formatNow()
       });
       localStorage.setItem(STORAGE_KEYS.masterHistory, JSON.stringify(masterHistory));
 
+      const emptyIndex = luckyBoxes.findIndex((item) => item === "");
+      if (emptyIndex !== -1) {
+        luckyBoxes[emptyIndex] = pair;
+      } else {
+        luckyBoxes.push(pair);
+      }
+      localStorage.setItem(STORAGE_KEYS.luckyBoxes, JSON.stringify(luckyBoxes));
+
       msg.style.color = "#065f46";
-      msg.textContent = `ಮಾಸ್ಟರ್ ಸಂಖ್ಯೆ ${masterCurrent} ಸೇವ್ ಆಗಿದೆ.`;
+      msg.textContent = `ಮಾಸ್ಟರ್ ಸಂಖ್ಯೆ ${pair} ಸೇವ್ ಆಗಿದೆ ಮತ್ತು ಲಕ್ಕಿ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಸೇರಿದೆ.`;
       renderAll();
+    }
+
+    function renderLuckyBoxes() {
+      const grid = document.getElementById("luckyGrid");
+      const q = (document.getElementById("luckySearch")?.value || "").trim();
+
+      grid.innerHTML = luckyBoxes
+        .map((val, idx) => {
+          const hasVal = val !== "";
+          const highlight = q !== "" && hasVal && val.includes(q);
+          const bgStyle = highlight ? 'style="background:#bbf7d0;border-color:#15803d;color:#14532d;"' : "";
+          return `<div class="lucky-box ${hasVal ? "filled" : ""}" ${bgStyle}>
+            <span class="idx">#${idx + 1}</span>
+            <span>${hasVal ? val : "--"}</span>
+          </div>`;
+        })
+        .join("");
     }
 
     function switchView(viewName) {
       document.getElementById("gameView").classList.toggle("hidden", viewName !== "game");
+      document.getElementById("luckyView").classList.toggle("hidden", viewName !== "lucky");
       document.getElementById("masterView").classList.toggle("hidden", viewName !== "master");
+
       document.getElementById("tabGame").classList.toggle("active-tab", viewName === "game");
+      document.getElementById("tabLucky").classList.toggle("active-tab", viewName === "lucky");
       document.getElementById("tabMaster").classList.toggle("active-tab", viewName === "master");
+
+      if (viewName === "lucky") renderLuckyBoxes();
     }
 
     function toggleLang() {
       lang = lang === "kn" ? "en" : "kn";
-      const t = textMap[lang];
-      document.getElementById("appTitle").textContent = t.appTitle;
-      document.getElementById("tabGame").textContent = t.tabGame;
-      document.getElementById("tabMaster").textContent = t.tabMaster;
-      document.getElementById("langToggle").textContent = t.langToggle;
-      document.getElementById("funNote").textContent = t.funNote;
-      document.getElementById("masterSetLabel").textContent = t.masterSetLabel;
-      document.getElementById("btnOrder").textContent = t.btnOrder;
+      document.getElementById("appTitle").textContent =
+        lang === "kn" ? "00–99 ಮಜಾ ಜೋಡಿ ಆಟ" : "00–99 Fun Pair Game";
+      document.getElementById("langToggle").textContent = lang === "kn" ? "English" : "ಕನ್ನಡ";
       updateSummary();
     }
 
@@ -502,8 +628,8 @@
         ? mine
             .map(
               (o) => `<div class="log-item">
-                <strong>ID: ${o.fourId}</strong> | ${o.timestamp}<br/>
-                ನಂಬರ್‌ಗಳು (${o.count}): <strong>${o.numbers.join(", ")}</strong><br/>
+                <strong>ID: ${o.fourId}</strong> | ಆಟ: <strong>${o.slot}</strong> | ${o.timestamp}<br/>
+                ಜೋಡಿ (${o.count}): <strong>${o.pairs.join(", ")}</strong><br/>
                 ದರ: ₹${o.rate} | ಒಟ್ಟು: <strong>₹${o.totalAmount}</strong> (ಮನರಂಜನೆ)
               </div>`
             )
@@ -514,10 +640,10 @@
         ? allOrders
             .map(
               (o) => `<div class="log-item">
-                <strong>ID: ${o.fourId}</strong> | <strong>${o.name}</strong> (${o.phone})<br/>
+                <strong>ID: ${o.fourId}</strong> | <strong>${o.name}</strong> | ಆಟ: <strong>${o.slot}</strong><br/>
                 ದಿನಾಂಕ/ಸಮಯ: ${o.timestamp}<br/>
-                ಆಯ್ಕೆ ನಂಬರ್‌ಗಳು (${o.count}): <strong>${o.numbers.join(", ")}</strong><br/>
-                ದರ: ₹${o.rate} | ಒಟ್ಟು ಮೊತ್ತ: <strong>₹${o.totalAmount}</strong>
+                ಜೋಡಿ (${o.count}): <strong>${o.pairs.join(", ")}</strong><br/>
+                ದರ: ₹${o.rate} | ಒಟ್ಟು: <strong>₹${o.totalAmount}</strong>
               </div>`
             )
             .join("")
@@ -527,7 +653,7 @@
         ? masterHistory
             .map(
               (h) => `<div class="log-item">
-                ಮಾಸ್ಟರ್ ನಂಬರ್: <strong>${h.number}</strong> | ದಿನಾಂಕ/ಸಮಯ: ${h.timestamp}
+                ಮಾಸ್ಟರ್ ಜೋಡಿ: <strong>${h.number}</strong> | ದಿನಾಂಕ/ಸಮಯ: ${h.timestamp}
               </div>`
             )
             .join("")
@@ -538,13 +664,14 @@
       if (currentUser) {
         document.getElementById("loginCard").classList.add("hidden");
         document.getElementById("gameView").classList.remove("hidden");
-        document.getElementById("userSummary").textContent = `${currentUser.name} (${currentUser.phone})`;
+        document.getElementById("userSummary").textContent = currentUser.name;
         document.getElementById("user4Id").textContent = `ID: ${currentUser.fourId}`;
       }
       document.getElementById("masterSetDisplay").textContent = masterCurrent || "--";
       buildGrid();
       updateSummary();
       renderLogs();
+      renderLuckyBoxes();
     }
 
     renderAll();
