@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>00–99 Pair Game</title>
+  <title>ಲಕ್ಕಿ ಬಾಸ್ — 00–99 ಆಟ (ಮನರಂಜನೆಗಾಗಿ)</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -32,13 +32,22 @@
       padding-bottom: 10px;
       border-bottom: 2px dashed #c7d2fe;
     }
+    .brand-wrap {
+      display: flex;
+      flex-direction: column;
+    }
     h1 {
-      font-size: 17px;
+      font-size: 18px;
       margin: 0;
       background: linear-gradient(90deg, #4f46e5, #db2777, #059669);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       font-weight: 900;
+    }
+    .fun-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
     }
     .btn-row { display: flex; gap: 5px; flex-wrap: wrap; }
     .chip-btn {
@@ -281,7 +290,8 @@
       border-color: #2563eb;
       color: #0f172a;
     }
-    .lucky-box.double-red {
+    /* ಸೇಮ್ ನಂಬರ್ ರಿಪೀಟ್ ಆದರೆ ಅಥವಾ ಡಬಲ್ ಅಂಕಿ / XXX ಇದ್ದರೆ ಕೆಂಪು ಬಣ್ಣ */
+    .lucky-box.same-red {
       background: #fee2e2;
       border-color: #dc2626;
       color: #dc2626;
@@ -307,36 +317,57 @@
       font-size: 12px;
       line-height: 1.5;
     }
+    .log-item.confirmed-order {
+      background: #dcfce7;
+      border: 2px solid #16a34a;
+      color: #14532d;
+      font-weight: 700;
+    }
+    .log-item.pending-order {
+      background: #fefce8;
+      border: 2px solid #eab308;
+      color: #854d0e;
+    }
     .log-item.locked-old {
       background: #fef2f2;
       border: 2px solid #ef4444;
       color: #b91c1c;
-      font-weight: 700;
+      font-weight: 800;
     }
     .order-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .confirm-pill {
+      display: inline-block;
+      background: #16a34a;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .pending-pill {
+      display: inline-block;
+      background: #f59e0b;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
     }
     .lock-tag {
       display: inline-block;
       background: #dc2626;
       color: #ffffff;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 6px;
-      font-size: 10px;
-      font-weight: 800;
-    }
-    .new-tag {
-      display: inline-block;
-      background: #16a34a;
-      color: #ffffff;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 10px;
-      font-weight: 800;
+      font-size: 11px;
+      font-weight: 900;
     }
     .del-order-btn {
       background: #fee2e2;
@@ -354,7 +385,10 @@
 <body>
   <div class="app">
     <div class="top-bar">
-      <h1 id="appTitle">00–99 ಜೋಡಿ ಸಂಖ್ಯೆ ಆಟ</h1>
+      <div class="brand-wrap">
+        <h1 id="appTitle">ಲಕ್ಕಿ ಬಾಸ್</h1>
+        <span class="fun-sub">ಮನರಂಜನೆಗಾಗಿ ಮಾತ್ರ</span>
+      </div>
       <div class="btn-row">
         <button class="chip-btn active-tab" id="tabGame" onclick="switchView('game')">ಆಟ</button>
         <button class="chip-btn" id="tabLucky" onclick="switchView('lucky')">ಲಕ್ಕಿ ಬಾಕ್ಸ್</button>
@@ -380,7 +414,8 @@
 
     <div id="mainAppContent">
       <div class="card card-pink" id="loginCard">
-        <h3 style="margin:0 0 10px;font-size:16px;">ಹೊಸ ಲಾಗಿನ್ ಫಾರಂ</h3>
+        <h3 style="margin:0 0 4px;font-size:16px;">ಲಕ್ಕಿ ಬಾಸ್ — ಹೊಸ ಲಾಗಿನ್</h3>
+        <p style="margin:0 0 10px;font-size:11px;color:#64748b;font-weight:700;">ಕೇವಲ ಮನರಂಜನೆಗಾಗಿ</p>
         <div class="field">
           <label>ಹೆಸರು / Name</label>
           <input type="text" id="loginName" placeholder="ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಿರಿ" />
@@ -441,7 +476,7 @@
         </div>
 
         <div class="card card-amber">
-          <h3 style="margin:0 0 8px;font-size:15px;">ನನ್ನ ಆರ್ಡರ್‌ಗಳು (ಡಿಲೀಟ್ ಆಪ್ಷನ್ ಸಹಿತ)</h3>
+          <h3 style="margin:0 0 8px;font-size:15px;">ನನ್ನ ಆರ್ಡರ್‌ಗಳು</h3>
           <div class="log-list" id="myOrdersList"></div>
         </div>
       </div>
@@ -527,7 +562,7 @@
     function shareWhatsAppLink() {
       const baseUrl = window.location.origin + window.location.pathname;
       const shareUrl = `${baseUrl}?new=1`;
-      const text = `00–99 ಜೋಡಿ ಸಂಖ್ಯೆ ಆಟದಲ್ಲಿ ಭಾಗವಹಿಸಲು ಈ ಲಿಂಕ್ ತೆರೆಯಿರಿ: ${shareUrl}`;
+      const text = `ಲಕ್ಕಿ ಬಾಸ್ (ಮನರಂಜನೆಗಾಗಿ) ಆ್ಯಪ್ ಓಪನ್ ಮಾಡಲು ಈ ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಿ: ${shareUrl}`;
       const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
       window.open(waUrl, "_blank");
     }
@@ -543,6 +578,14 @@
         });
       } catch (e) {
         console.error(e);
+      }
+    }
+
+    function applyThreeGameRetentionRule() {
+      // 3 ಆಟ ಮುಗಿದ ನಂತರ ಹಳೆಯ ಆರ್ಡರ್‌ಗಳಲ್ಲಿ ಮೊದಲ 2 ಡಿಲೀಟ್ ಆಗಿ, ಕೊನೆಯ 1 ಆಟದ ಆರ್ಡರ್ ಮಾತ್ರ ಉಳಿಯುವುದು
+      const finishedSlotsCount = SLOT_ORDER.filter((s) => isSlotClosed(s)).length;
+      if (finishedSlotsCount >= 3 && sharedState.orders.length > 1) {
+        sharedState.orders = [sharedState.orders[0]];
       }
     }
 
@@ -563,6 +606,7 @@
               starDisplay: data.starDisplay || "★ ★ ★",
               isServerDown: Boolean(data.isServerDown)
             };
+            applyThreeGameRetentionRule();
             localStorage.setItem(SHARED_KEY, JSON.stringify(sharedState));
           }
         } catch (e) {
@@ -574,6 +618,7 @@
           const boxes = Array.isArray(local.luckyBoxes) ? [...local.luckyBoxes] : [];
           while (boxes.length < TOTAL_LUCKY_BOXES) boxes.push("");
           sharedState = { ...sharedState, ...local, luckyBoxes: boxes };
+          applyThreeGameRetentionRule();
         }
       }
       renderPlayerUI();
@@ -645,6 +690,7 @@
 
     function isOrderLockedOld(order) {
       if (!order) return false;
+      if (order.settledByLucky) return true;
       const todayMap = getTodayDrawnMap();
       if (todayMap[order.slot] && order.dateKey === todayKey()) return true;
       if (
@@ -741,6 +787,7 @@
         count: selectedPairs.length,
         rate: perPickRate,
         totalAmount,
+        masterConfirmed: false,
         dateKey: todayKey(),
         timestamp: formatNow()
       };
@@ -754,7 +801,7 @@
       renderPlayerUI();
 
       orderMsg.style.color = "#065f46";
-      orderMsg.textContent = "ನಿಮ್ಮ ಹೊಸ ಆರ್ಡರ್ ಸಲ್ಲಿಕೆಯಾಗಿದೆ!";
+      orderMsg.textContent = "ನಿಮ್ಮ ಆರ್ಡರ್ ಸಲ್ಲಿಕೆಯಾಗಿದೆ — ಪೆಂಡಿಂಗ್‌ನಲ್ಲಿದೆ.";
     }
 
     async function deleteMyOrder(orderId) {
@@ -767,21 +814,25 @@
       renderPlayerUI();
     }
 
-    function isRedHighlightValue(val) {
+    function isSameOrDoubleRed(val, idx, allBoxes) {
       if (!val) return false;
       const s = String(val).trim().toUpperCase();
       if (s === "XXX") return true;
       if (s.length === 2 && s[0] === s[1]) return true;
+      // ಸೇಮ್ ನಂಬರ್ ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ಬಾರಿ ಬಂದರೆ ಕೆಂಪು ಬಣ್ಣ
+      const countSame = allBoxes.filter((x) => String(x).trim().toUpperCase() === s).length;
+      if (countSame > 1) return true;
       return false;
     }
 
     function renderLuckyBoxes() {
       const grid = document.getElementById("luckyGrid");
-      grid.innerHTML = sharedState.luckyBoxes
+      const boxes = sharedState.luckyBoxes;
+      grid.innerHTML = boxes
         .map((val, idx) => {
           const hasVal = val !== "";
-          const isRed = hasVal && isRedHighlightValue(val);
-          const cls = `lucky-box ${hasVal ? "filled" : ""} ${isRed ? "double-red" : ""}`;
+          const isRed = hasVal && isSameOrDoubleRed(val, idx, boxes);
+          const cls = `lucky-box ${hasVal ? "filled" : ""} ${isRed ? "same-red" : ""}`;
           return `<div class="${cls}">
             <span class="idx">#${idx + 1}</span>
             <span>${hasVal ? val : ""}</span>
@@ -805,7 +856,7 @@
     function toggleLang() {
       lang = lang === "kn" ? "en" : "kn";
       document.getElementById("appTitle").textContent =
-        lang === "kn" ? "00–99 ಜೋಡಿ ಸಂಖ್ಯೆ ಆಟ" : "00–99 Pair Game";
+        lang === "kn" ? "ಲಕ್ಕಿ ಬಾಸ್" : "Lucky Boss";
       document.getElementById("langToggle").textContent = lang === "kn" ? "English" : "ಕನ್ನಡ";
       updateSummary();
     }
@@ -869,12 +920,29 @@
         ? mine
             .map((o) => {
               const locked = isOrderLockedOld(o);
-              const headerBadge = locked
-                ? `<span class="lock-tag">🔒 ಆಟ ಮುಗಿದಿದೆ — ಹಳೆಯ ಆರ್ಡರ್</span>`
-                : `<span class="new-tag">ಹೊಸ ಆರ್ಡರ್</span>
-                   <button type="button" class="del-order-btn" onclick="deleteMyOrder('${o.id}')">🗑 ಡಿಲೀಟ್</button>`;
-              return `<div class="log-item ${locked ? "locked-old" : ""}">
-                <div class="order-head">${headerBadge}</div>
+              let cardClass = "log-item";
+              let statusHtml = "";
+
+              if (locked) {
+                cardClass += " locked-old";
+                statusHtml = `<span class="lock-tag">🔒 ಲಕ್ಕಿ ನಂಬರ್ ಬಂದಿದೆ — ಹಳೆಯ ಆರ್ಡರ್ ಲಾಕ್</span>`;
+              } else if (o.masterConfirmed) {
+                cardClass += " confirmed-order";
+                statusHtml = `<span class="confirm-pill">✓ ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ</span>`;
+              } else {
+                cardClass += " pending-order";
+                statusHtml = `<span class="pending-pill">⏳ ನಿಮ್ಮ ಆರ್ಡರ್ ಪೆಂಡಿಂಗ್‌ನಲ್ಲಿದೆ</span>`;
+              }
+
+              const delBtn = !locked
+                ? `<button type="button" class="del-order-btn" onclick="deleteMyOrder('${o.id}')">🗑 ಡಿಲೀಟ್</button>`
+                : "";
+
+              return `<div class="${cardClass}">
+                <div class="order-head">
+                  <div>${statusHtml}</div>
+                  ${delBtn}
+                </div>
                 <strong>ID: ${o.fourId}</strong> | ಆಟ: <strong>${o.slot}</strong> | ${o.timestamp}<br/>
                 ಜೋಡಿ (${o.count}): <strong>${o.pairs.join(", ")}</strong><br/>
                 ದರ: ₹${o.rate} | ಒಟ್ಟು: <strong>₹${o.totalAmount}</strong>
