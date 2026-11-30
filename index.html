@@ -26,26 +26,26 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 10px;
       flex-wrap: wrap;
       padding-bottom: 10px;
       border-bottom: 2px dashed #c7d2fe;
     }
     h1 {
-      font-size: 18px;
+      font-size: 17px;
       margin: 0;
       background: linear-gradient(90deg, #4f46e5, #db2777, #059669);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       font-weight: 900;
     }
-    .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-row { display: flex; gap: 5px; flex-wrap: wrap; }
     .chip-btn {
       border: 2px solid #818cf8;
       background: #eef2ff;
       color: #1e1b4b;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 800;
@@ -56,30 +56,10 @@
       color: #ffffff;
       border-color: #4f46e5;
     }
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .stat-pill {
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .stat-amt {
-      background: #fef3c7;
-      border: 2px solid #f59e0b;
-      color: #78350f;
-    }
-    .stat-cnt {
-      background: #e0f2fe;
-      border: 2px solid #0284c7;
-      color: #0c4a6e;
+    .chip-btn.share-btn {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
     }
     .timings-bar {
       display: grid;
@@ -270,19 +250,21 @@
       text-align: center;
       min-height: 18px;
     }
+    .lucky-chart-wrap {
+      border: 2px solid #0284c7;
+      border-radius: 14px;
+      padding: 8px;
+      background: #f0f9ff;
+    }
     .lucky-grid {
       display: grid;
       grid-template-columns: repeat(10, 1fr);
       gap: 4px;
-      max-height: 380px;
+      max-height: 72vh;
       overflow-y: auto;
-      padding: 6px;
-      border: 2px solid #38bdf8;
-      border-radius: 12px;
-      background: #f0f9ff;
     }
     .lucky-box {
-      height: 36px;
+      height: 38px;
       border: 1px solid #93c5fd;
       border-radius: 6px;
       background: #ffffff;
@@ -290,18 +272,25 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      color: #94a3b8;
+      color: #64748b;
     }
     .lucky-box.filled {
       background: #dbeafe;
       border-color: #2563eb;
-      color: #1e3a8a;
+      color: #0f172a;
+    }
+    .lucky-box.double-red {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #dc2626;
+      font-weight: 900;
     }
     .lucky-box span.idx {
       font-size: 8px;
       opacity: 0.75;
+      color: #475569;
     }
     .log-list {
       display: flex;
@@ -324,6 +313,13 @@
       color: #b91c1c;
       font-weight: 700;
     }
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
     .lock-tag {
       display: inline-block;
       background: #dc2626;
@@ -332,7 +328,6 @@
       border-radius: 6px;
       font-size: 10px;
       font-weight: 800;
-      margin-bottom: 4px;
     }
     .new-tag {
       display: inline-block;
@@ -342,7 +337,16 @@
       border-radius: 6px;
       font-size: 10px;
       font-weight: 800;
-      margin-bottom: 4px;
+    }
+    .del-order-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #ef4444;
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
     }
     .hidden { display: none; }
   </style>
@@ -354,22 +358,12 @@
       <div class="btn-row">
         <button class="chip-btn active-tab" id="tabGame" onclick="switchView('game')">ಆಟ</button>
         <button class="chip-btn" id="tabLucky" onclick="switchView('lucky')">ಲಕ್ಕಿ ಬಾಕ್ಸ್</button>
+        <button class="chip-btn share-btn" onclick="shareWhatsAppLink()">📤 ಶೇರ್</button>
         <button class="chip-btn" id="langToggle" onclick="toggleLang()">English</button>
       </div>
     </div>
 
-    <div class="stats-strip">
-      <div class="stat-pill stat-amt">
-        <span>ಒಟ್ಟು ಆರ್ಡರ್ ಹಣ</span>
-        <span id="topTotalMoney">₹0</span>
-      </div>
-      <div class="stat-pill stat-cnt">
-        <span>ಒಟ್ಟು ಆರ್ಡರ್ / ಜನರು</span>
-        <span id="topTotalCount">0</span>
-      </div>
-    </div>
-
-    <div class="timings-bar">
+    <div class="timings-bar" id="timingsBar">
       <div class="time-box" id="slotBadge-12:30">ಆಟ 1: 12:30</div>
       <div class="time-box" id="slotBadge-3:30">ಆಟ 2: 3:30</div>
       <div class="time-box" id="slotBadge-8:30">ಆಟ 3: 8:30</div>
@@ -377,7 +371,6 @@
 
     <div class="star-banner" id="starBanner">★ ★ ★</div>
 
-    <!-- SERVER DOWN MESSAGE -->
     <div class="down-box hidden" id="serverDownBanner">
       <h2 style="margin:0 0 8px;font-size:20px;">🔒 ಆಟ ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಂತಿದೆ</h2>
       <p style="margin:0;font-size:15px;font-weight:800;">
@@ -386,9 +379,8 @@
     </div>
 
     <div id="mainAppContent">
-      <!-- FIRST TIME LOGIN -->
       <div class="card card-pink" id="loginCard">
-        <h3 style="margin:0 0 10px;font-size:16px;">ಲಾಗಿನ್ ಫಾರಂ (ಮೊದಲ ಬಾರಿ ಮಾತ್ರ)</h3>
+        <h3 style="margin:0 0 10px;font-size:16px;">ಹೊಸ ಲಾಗಿನ್ ಫಾರಂ</h3>
         <div class="field">
           <label>ಹೆಸರು / Name</label>
           <input type="text" id="loginName" placeholder="ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಿರಿ" />
@@ -401,7 +393,6 @@
         <div class="msg" id="loginMsg"></div>
       </div>
 
-      <!-- PLAYER GAME VIEW -->
       <div id="gameView" class="hidden">
         <div class="id-banner">
           <span id="userSummary">ಆಟಗಾರ: -</span>
@@ -416,7 +407,7 @@
 
         <div class="card card-teal">
           <div class="field">
-            <label>ಆಟದ ಸಮಯ / Game Slot</label>
+            <label>ಆಟದ ಸಮಯ (ಮುಗಿದ ಆಟ ಆಯ್ಕೆಗೆ ಸಿಗುವುದಿಲ್ಲ)</label>
             <select id="slotSelect" onchange="saveSlotPref()">
               <option value="12:30">12:30 ಆಟ</option>
               <option value="3:30">3:30 ಆಟ</option>
@@ -426,7 +417,6 @@
 
           <label>ಪ್ರತಿ ಜೋಡಿ ಅಂಕಿಗೆ ದರ ಆಯ್ಕೆ (₹10 ರಿಂದ ₹100 ವರೆಗೆ)</label>
           <div class="ten-steps" id="tenSteps">
-            <button type="button" class="step-btn" onclick="setPerPickRate(8, this)">₹8</button>
             <button type="button" class="step-btn active-step" onclick="setPerPickRate(10, this)">₹10</button>
             <button type="button" class="step-btn" onclick="setPerPickRate(20, this)">₹20</button>
             <button type="button" class="step-btn" onclick="setPerPickRate(30, this)">₹30</button>
@@ -451,26 +441,13 @@
         </div>
 
         <div class="card card-amber">
-          <h3 style="margin:0 0 8px;font-size:15px;">ನನ್ನ ಆರ್ಡರ್‌ಗಳು (ಹೊಸ ಆರ್ಡರ್ ಮೇಲೆ / ಮುಗಿದ ಆಟ ಕೆಂಪು ಲಾಕ್)</h3>
+          <h3 style="margin:0 0 8px;font-size:15px;">ನನ್ನ ಆರ್ಡರ್‌ಗಳು (ಡಿಲೀಟ್ ಆಪ್ಷನ್ ಸಹಿತ)</h3>
           <div class="log-list" id="myOrdersList"></div>
         </div>
       </div>
 
-      <!-- LUCKY BOXES VIEW -->
       <div id="luckyView" class="hidden">
-        <div class="card card-teal">
-          <h3 id="luckyBoxTitle" style="margin:0 0 6px;font-size:16px;">ಲಕ್ಕಿ ಪಟ್ಟಿ (1,000 ಬಾಕ್ಸ್‌ಗಳು)</h3>
-          <p style="margin:0 0 10px;font-size:13px;font-weight:700;color:#0369a1;">
-            ನಿಮ್ಮ ಆಟದ ಲಕ್ಕಿ ನಂಬರ್‌ಗಳನ್ನು ನೋಡಿ — ಕೆಳಗೆ ಚೆಕ್ ಮಾಡಿ.
-          </p>
-          <input
-            type="text"
-            id="luckySearch"
-            maxlength="2"
-            placeholder="ನಂಬರ್ ಚೆಕ್ ಮಾಡಿ (ಉದಾ: 05, 45)"
-            oninput="renderLuckyBoxes()"
-            style="margin-bottom:10px;"
-          />
+        <div class="lucky-chart-wrap">
           <div class="lucky-grid" id="luckyGrid"></div>
         </div>
       </div>
@@ -478,22 +455,28 @@
   </div>
 
   <script>
-    // master.html ನಲ್ಲಿ ಹಾಕಿದ ಅದೇ Firebase Realtime Database URL ಇಲ್ಲಿಯೂ ಹಾಕಿ
     const FIREBASE_DB_URL = "";
 
-    const SHARED_KEY = "pairGameSharedCloud_v1";
+    const SHARED_KEY = "pairGameSharedCloud_v2";
     const LOCAL_USER_KEYS = {
-      userByPhone: "pairGameCustomerUsers_v1",
-      activePhone: "pairGameCustomerActive_v1",
-      selectedSlot: "pairGameCustomerSlot_v1"
+      userByPhone: "pairGameCustomerUsers_v2",
+      activePhone: "pairGameCustomerActive_v2",
+      selectedSlot: "pairGameCustomerSlot_v2"
     };
 
+    const TOTAL_LUCKY_BOXES = 10000;
     const SLOT_ORDER = ["12:30", "3:30", "8:30"];
     const SLOT_WINDOWS = {
       "12:30": { hour: 12, minute: 30 },
       "3:30": { hour: 15, minute: 30 },
       "8:30": { hour: 20, minute: 30 }
     };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("new") === "1") {
+      localStorage.removeItem(LOCAL_USER_KEYS.activePhone);
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
 
     let lang = "kn";
     let selectedPairs = [];
@@ -508,7 +491,7 @@
       drawState: { drawn: false, slot: "", number: "00", dateStr: "" },
       drawnSlotsByDate: {},
       masterHistory: [],
-      luckyBoxes: Array(1000).fill(""),
+      luckyBoxes: Array(TOTAL_LUCKY_BOXES).fill(""),
       starDisplay: "★ ★ ★",
       isServerDown: false
     };
@@ -541,6 +524,14 @@
       return String(1000 + Math.abs(hash));
     }
 
+    function shareWhatsAppLink() {
+      const baseUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseUrl}?new=1`;
+      const text = `00–99 ಜೋಡಿ ಸಂಖ್ಯೆ ಆಟದಲ್ಲಿ ಭಾಗವಹಿಸಲು ಈ ಲಿಂಕ್ ತೆರೆಯಿರಿ: ${shareUrl}`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, "_blank");
+    }
+
     async function pushToCloud() {
       localStorage.setItem(SHARED_KEY, JSON.stringify(sharedState));
       if (!FIREBASE_DB_URL) return;
@@ -561,14 +552,14 @@
           const res = await fetch(`${FIREBASE_DB_URL.replace(/\/$/, "")}/pairGameData.json`);
           const data = await res.json();
           if (data && typeof data === "object") {
+            const boxes = Array.isArray(data.luckyBoxes) ? [...data.luckyBoxes] : [];
+            while (boxes.length < TOTAL_LUCKY_BOXES) boxes.push("");
             sharedState = {
               orders: Array.isArray(data.orders) ? data.orders : [],
               drawState: data.drawState || { drawn: false, slot: "", number: "00", dateStr: "" },
               drawnSlotsByDate: data.drawnSlotsByDate || {},
               masterHistory: Array.isArray(data.masterHistory) ? data.masterHistory : [],
-              luckyBoxes: Array.isArray(data.luckyBoxes) && data.luckyBoxes.length >= 1000
-                ? data.luckyBoxes
-                : Array(1000).fill(""),
+              luckyBoxes: boxes,
               starDisplay: data.starDisplay || "★ ★ ★",
               isServerDown: Boolean(data.isServerDown)
             };
@@ -579,7 +570,11 @@
         }
       } else {
         const local = JSON.parse(localStorage.getItem(SHARED_KEY) || "null");
-        if (local) sharedState = { ...sharedState, ...local };
+        if (local) {
+          const boxes = Array.isArray(local.luckyBoxes) ? [...local.luckyBoxes] : [];
+          while (boxes.length < TOTAL_LUCKY_BOXES) boxes.push("");
+          sharedState = { ...sharedState, ...local, luckyBoxes: boxes };
+        }
       }
       renderPlayerUI();
     }
@@ -616,11 +611,36 @@
       return sharedState.drawnSlotsByDate[tKey] || {};
     }
 
-    function isSlotCompletedByClock(slotKey) {
+    function isSlotPassedByClock(slotKey) {
       const win = SLOT_WINDOWS[slotKey];
       if (!win) return false;
       const now = new Date();
       return now.getHours() * 60 + now.getMinutes() >= win.hour * 60 + win.minute;
+    }
+
+    function isSlotClosed(slotKey) {
+      const todayMap = getTodayDrawnMap();
+      return Boolean(todayMap[slotKey]) || isSlotPassedByClock(slotKey);
+    }
+
+    function refreshSlotOptions() {
+      const sel = document.getElementById("slotSelect");
+      let firstOpen = null;
+
+      SLOT_ORDER.forEach((slotKey) => {
+        const opt = sel.querySelector(`option[value="${slotKey}"]`);
+        const closed = isSlotClosed(slotKey);
+        if (opt) {
+          opt.disabled = closed;
+          opt.textContent = closed ? `${slotKey} ಆಟ (ಮುಗಿದಿದೆ)` : `${slotKey} ಆಟ`;
+        }
+        if (!closed && !firstOpen) firstOpen = slotKey;
+      });
+
+      if (isSlotClosed(sel.value) && firstOpen) {
+        sel.value = firstOpen;
+        saveSlotPref();
+      }
     }
 
     function isOrderLockedOld(order) {
@@ -693,15 +713,22 @@
         orderMsg.textContent = "ಮೊದಲು ಲಾಗಿನ್ ಮಾಡಿ.";
         return;
       }
+
+      const slot = document.getElementById("slotSelect").value;
+      if (isSlotClosed(slot)) {
+        orderMsg.style.color = "#b91c1c";
+        orderMsg.textContent = `${slot} ಆಟ ಈಗಾಗಲೇ ಮುಗಿದಿದೆ. ಮುಂದಿನ ಆಟ ಆರಿಸಿ.`;
+        refreshSlotOptions();
+        return;
+      }
+
       if (!selectedPairs.length) {
         orderMsg.style.color = "#b91c1c";
         orderMsg.textContent = "ಕನಿಷ್ಠ ಒಂದು ಜೋಡಿ ನಂಬರ್ ಆಯ್ಕೆ ಮಾಡಿ.";
         return;
       }
 
-      const slot = document.getElementById("slotSelect").value;
       const totalAmount = selectedPairs.length * perPickRate;
-
       await syncFromCloud();
 
       const record = {
@@ -727,34 +754,52 @@
       renderPlayerUI();
 
       orderMsg.style.color = "#065f46";
-      orderMsg.textContent = "ನಿಮ್ಮ ಹೊಸ ಆರ್ಡರ್ ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್‌ಗೆ ತಲುಪಿದೆ!";
+      orderMsg.textContent = "ನಿಮ್ಮ ಹೊಸ ಆರ್ಡರ್ ಸಲ್ಲಿಕೆಯಾಗಿದೆ!";
+    }
+
+    async function deleteMyOrder(orderId) {
+      await syncFromCloud();
+      const target = sharedState.orders.find((o) => o.id === orderId);
+      if (!target || isOrderLockedOld(target)) return;
+
+      sharedState.orders = sharedState.orders.filter((o) => o.id !== orderId);
+      await pushToCloud();
+      renderPlayerUI();
+    }
+
+    function isRedHighlightValue(val) {
+      if (!val) return false;
+      const s = String(val).trim().toUpperCase();
+      if (s === "XXX") return true;
+      if (s.length === 2 && s[0] === s[1]) return true;
+      return false;
     }
 
     function renderLuckyBoxes() {
       const grid = document.getElementById("luckyGrid");
-      const titleEl = document.getElementById("luckyBoxTitle");
-      const q = (document.getElementById("luckySearch")?.value || "").trim();
-
-      titleEl.textContent = `ಲಕ್ಕಿ ಪಟ್ಟಿ (${sharedState.luckyBoxes.length.toLocaleString("en-IN")} ಬಾಕ್ಸ್‌ಗಳು)`;
       grid.innerHTML = sharedState.luckyBoxes
         .map((val, idx) => {
           const hasVal = val !== "";
-          const highlight = q !== "" && hasVal && val.includes(q);
-          const bgStyle = highlight ? 'style="background:#bbf7d0;border-color:#15803d;color:#14532d;"' : "";
-          return `<div class="lucky-box ${hasVal ? "filled" : ""}" ${bgStyle}>
+          const isRed = hasVal && isRedHighlightValue(val);
+          const cls = `lucky-box ${hasVal ? "filled" : ""} ${isRed ? "double-red" : ""}`;
+          return `<div class="${cls}">
             <span class="idx">#${idx + 1}</span>
-            <span>${hasVal ? val : "XX"}</span>
+            <span>${hasVal ? val : ""}</span>
           </div>`;
         })
         .join("");
     }
 
     function switchView(viewName) {
-      document.getElementById("gameView").classList.toggle("hidden", viewName !== "game");
-      document.getElementById("luckyView").classList.toggle("hidden", viewName !== "lucky");
-      document.getElementById("tabGame").classList.toggle("active-tab", viewName === "game");
-      document.getElementById("tabLucky").classList.toggle("active-tab", viewName === "lucky");
-      if (viewName === "lucky") renderLuckyBoxes();
+      const isLucky = viewName === "lucky";
+      document.getElementById("gameView").classList.toggle("hidden", isLucky);
+      document.getElementById("luckyView").classList.toggle("hidden", !isLucky);
+      document.getElementById("timingsBar").classList.toggle("hidden", isLucky);
+      document.getElementById("starBanner").classList.toggle("hidden", isLucky);
+
+      document.getElementById("tabGame").classList.toggle("active-tab", !isLucky);
+      document.getElementById("tabLucky").classList.toggle("active-tab", isLucky);
+      if (isLucky) renderLuckyBoxes();
     }
 
     function toggleLang() {
@@ -776,9 +821,6 @@
         mainContent.classList.remove("hidden");
       }
 
-      const totalMoney = sharedState.orders.reduce((s, o) => s + Number(o.totalAmount || 0), 0);
-      document.getElementById("topTotalMoney").textContent = `₹${totalMoney}`;
-      document.getElementById("topTotalCount").textContent = `${sharedState.orders.length}`;
       document.getElementById("starBanner").textContent = sharedState.starDisplay;
 
       const todayMap = getTodayDrawnMap();
@@ -789,6 +831,8 @@
         badge.textContent = done ? `ಆಟ ${idx + 1}: ${slotKey} ✓` : `ಆಟ ${idx + 1}: ${slotKey}`;
       });
 
+      refreshSlotOptions();
+
       const masterDisp = document.getElementById("masterSetDisplay");
       const waitEl = document.getElementById("waitTimingText");
       const ds = sharedState.drawState;
@@ -797,7 +841,7 @@
         ds &&
         ds.drawn &&
         ds.dateStr === todayKey() &&
-        (isSlotCompletedByClock(ds.slot) || Boolean(todayMap[ds.slot]))
+        (isSlotPassedByClock(ds.slot) || Boolean(todayMap[ds.slot]))
       ) {
         masterDisp.textContent = ds.number;
         waitEl.textContent = `${ds.slot} ಆಟದ ಲಕ್ಕಿ ನಂಬರ್: ${ds.number}`;
@@ -808,13 +852,12 @@
 
       if (currentUser) {
         document.getElementById("loginCard").classList.add("hidden");
-        document.getElementById("gameView").classList.remove("hidden");
+        if (document.getElementById("luckyView").classList.contains("hidden")) {
+          document.getElementById("gameView").classList.remove("hidden");
+        }
         document.getElementById("userSummary").textContent = `${currentUser.name} (${currentUser.phone})`;
         document.getElementById("user4Id").textContent = `ID: ${currentUser.fourId}`;
       }
-
-      const savedSlot = localStorage.getItem(LOCAL_USER_KEYS.selectedSlot);
-      if (savedSlot) document.getElementById("slotSelect").value = savedSlot;
 
       const sortNewFirst = (a, b) => (isOrderLockedOld(a) ? 1 : 0) - (isOrderLockedOld(b) ? 1 : 0);
       const mine = (currentUser
@@ -826,8 +869,12 @@
         ? mine
             .map((o) => {
               const locked = isOrderLockedOld(o);
+              const headerBadge = locked
+                ? `<span class="lock-tag">🔒 ಆಟ ಮುಗಿದಿದೆ — ಹಳೆಯ ಆರ್ಡರ್</span>`
+                : `<span class="new-tag">ಹೊಸ ಆರ್ಡರ್</span>
+                   <button type="button" class="del-order-btn" onclick="deleteMyOrder('${o.id}')">🗑 ಡಿಲೀಟ್</button>`;
               return `<div class="log-item ${locked ? "locked-old" : ""}">
-                ${locked ? `<span class="lock-tag">🔒 ಆಟ ಮುಗಿದಿದೆ — ಹಳೆಯ ಆರ್ಡರ್</span><br/>` : `<span class="new-tag">ಹೊಸ ಆರ್ಡರ್</span><br/>`}
+                <div class="order-head">${headerBadge}</div>
                 <strong>ID: ${o.fourId}</strong> | ಆಟ: <strong>${o.slot}</strong> | ${o.timestamp}<br/>
                 ಜೋಡಿ (${o.count}): <strong>${o.pairs.join(", ")}</strong><br/>
                 ದರ: ₹${o.rate} | ಒಟ್ಟು: <strong>₹${o.totalAmount}</strong>
