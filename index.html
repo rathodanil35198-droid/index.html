@@ -2,988 +2,610 @@
 <html lang="kn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#4f46e5" />
-  <title>ಲಕ್ಕಿ ಬಾಸ್ — 00–99 ಆಟ (ಮನರಂಜನೆಗಾಗಿ)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ಮಾಸ್ಟರ್ ಚಾನೆಲ್ — ಪೋರ್ಟ್ ನಮ್ಮ ದೇಶ</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Kannada', 'Segoe UI', system-ui, sans-serif;
+    }
+
     body {
-      margin: 0;
-      padding: 12px;
-      background: linear-gradient(135deg, #fce7f3, #e0e7ff, #dcfce7);
-      min-height: 100vh;
+      background: linear-gradient(155deg, #eef2ff 0%, #fdf2f8 55%, #ecfdf5 100%);
       color: #0f172a;
+      min-height: 100vh;
+      padding-bottom: 40px;
     }
-    .app {
-      max-width: 600px;
+
+    .header {
+      background: linear-gradient(135deg, #1e1b4b, #3730a3 55%, #7c3aed);
+      color: #ffffff;
+      padding: 14px 16px;
+      box-shadow: 0 6px 18px rgba(30, 27, 75, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 760px;
       margin: 0 auto;
-      background: #ffffff;
-      border-radius: 22px;
-      padding: 16px;
-      border: 3px solid #6366f1;
-      box-shadow: 0 14px 34px rgba(79, 70, 229, 0.16);
-    }
-    .top-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-      padding-bottom: 10px;
-      border-bottom: 2px dashed #c7d2fe;
-    }
-    .brand-wrap {
-      display: flex;
-      flex-direction: column;
-    }
-    h1 {
-      font-size: 18px;
-      margin: 0;
-      background: linear-gradient(90deg, #4f46e5, #db2777, #059669);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-weight: 900;
-    }
-    .fun-sub {
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
-    }
-    .btn-row { display: flex; gap: 5px; flex-wrap: wrap; }
-    .chip-btn {
-      border: 2px solid #818cf8;
-      background: #eef2ff;
-      color: #1e1b4b;
-      padding: 6px 9px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .chip-btn.active-tab {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      color: #ffffff;
-      border-color: #4f46e5;
-    }
-    .chip-btn.share-btn {
-      background: #dcfce7;
-      border-color: #16a34a;
-      color: #14532d;
-    }
-    .chip-btn.install-btn {
-      background: #fef3c7;
-      border-color: #d97706;
-      color: #92400e;
-    }
-    .timings-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .time-box {
-      background: #fdf4ff;
-      border: 2px solid #d946ef;
-      border-radius: 12px;
-      padding: 8px 6px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 800;
-      color: #701a75;
-    }
-    .time-box.done {
-      background: #dcfce7;
-      border-color: #16a34a;
-      color: #14532d;
-    }
-    .star-banner {
-      text-align: center;
-      background: linear-gradient(90deg, #fef9c3, #ffedd5, #fef9c3);
-      border: 2px solid #eab308;
-      border-radius: 12px;
-      padding: 6px 10px;
-      margin-bottom: 12px;
-      font-size: 14px;
-      font-weight: 900;
-      color: #92400e;
-      letter-spacing: 2px;
-    }
-    .down-box {
-      text-align: center;
-      padding: 28px 16px;
-      border: 3px solid #ef4444;
-      background: #fef2f2;
-      border-radius: 18px;
-      color: #7f1d1d;
-    }
-    .card {
-      border: 2px solid #a5b4fc;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-      background: #ffffff;
-    }
-    .card.card-pink { border-color: #f472b6; }
-    .card.card-teal { border-color: #2dd4bf; }
-    .card.card-amber { border-color: #fbbf24; }
-    .id-banner {
-      display: flex;
       justify-content: space-between;
-      align-items: center;
-      background: #ecfdf5;
-      border: 2px solid #10b981;
-      color: #065f46;
-      padding: 10px 12px;
-      border-radius: 12px;
-      margin-bottom: 12px;
-      font-size: 13px;
-      font-weight: 800;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .id-code {
-      background: #059669;
-      color: #ffffff;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 14px;
-      letter-spacing: 1px;
+
+    .container {
+      max-width: 760px;
+      margin: 16px auto;
+      padding: 0 12px;
     }
-    .master-box {
-      background: linear-gradient(135deg, #eff6ff, #f3e8ff);
-      border: 2px solid #3b82f6;
-      border-radius: 16px;
-      padding: 14px;
+
+    .gate-card {
+      max-width: 420px;
+      margin: 28px auto;
       text-align: center;
-      margin-bottom: 14px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 22px 18px;
+      border: 2px solid #4f46e5;
+      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.16);
     }
-    .master-label {
-      font-size: 13px;
-      color: #1e3a8a;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-    .master-num {
-      font-size: 48px;
-      line-height: 1.1;
-      font-weight: 900;
-      color: #2563eb;
-    }
-    .wait-msg {
-      margin-top: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #b45309;
-    }
-    .field { margin-bottom: 10px; }
-    label {
+
+    .master-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #4f46e5;
+      margin: 0 auto 10px;
       display: block;
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 4px;
-      color: #1e293b;
+      background: #e2e8f0;
     }
+
+    .port-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
     input, select {
       width: 100%;
       padding: 10px 12px;
-      border: 2px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .ten-steps {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .step-btn {
-      padding: 8px 4px;
-      border-radius: 9px;
-      border: 2px solid #93c5fd;
-      background: #eff6ff;
-      color: #1e3a8a;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .step-btn.active-step {
-      background: #2563eb;
-      color: #ffffff;
-      border-color: #1d4ed8;
-    }
-    .summary-box {
-      background: #fdf2f8;
-      border: 2px solid #f9a8d4;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      color: #831843;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .num-btn {
-      padding: 9px 0;
-      border: 2px solid #cbd5e1;
-      border-radius: 8px;
-      background: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .num-btn.selected {
-      background: #16a34a;
-      color: #ffffff;
-      border-color: #15803d;
-    }
-    .primary-btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #16a34a, #0d9488);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .msg {
-      margin-top: 10px;
-      font-size: 13px;
-      font-weight: 800;
-      text-align: center;
-      min-height: 18px;
-    }
-    .lucky-chart-wrap {
-      border: 2px solid #0284c7;
-      border-radius: 14px;
-      padding: 8px;
-      background: #f0f9ff;
-    }
-    .lucky-grid {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 4px;
-      max-height: 72vh;
-      overflow-y: auto;
-    }
-    .lucky-box {
-      height: 38px;
-      border: 1px solid #93c5fd;
-      border-radius: 6px;
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
-      color: #64748b;
-    }
-    .lucky-box.filled {
-      background: #dbeafe;
-      border-color: #2563eb;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.9rem;
+      background: #f8fafc;
       color: #0f172a;
     }
-    /* ಡಬಲ್ / ರಿಪೀಟ್ ನಂಬರ್ ಕೆಂಪು ಅಕ್ಷರ */
-    .lucky-box.same-red {
-      background: #fee2e2;
-      border-color: #dc2626;
-      color: #dc2626;
-      font-weight: 900;
-    }
-    .lucky-box.same-red span.val-txt {
-      color: #dc2626;
-      font-weight: 900;
-    }
-    .lucky-box span.idx {
-      font-size: 8px;
-      opacity: 0.75;
-      color: #475569;
-    }
-    .log-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 340px;
-      overflow-y: auto;
-    }
-    .log-item {
-      border: 2px solid #cbd5e1;
-      background: #f8fafc;
-      border-radius: 12px;
-      padding: 10px;
-      font-size: 12px;
-      line-height: 1.5;
-    }
-    .log-item.confirmed-order {
-      background: #22c55e;
-      border: 2px solid #15803d;
-      color: #ffffff;
-      font-weight: 800;
-    }
-    .log-item.pending-order {
-      background: #fefce8;
-      border: 2px solid #eab308;
-      color: #854d0e;
-    }
-    .log-item.locked-old {
-      background: #fef2f2;
-      border: 2px solid #ef4444;
-      color: #b91c1c;
-      font-weight: 800;
-    }
-    .order-head {
-      display: flex;
-      justify-content: space-between;
+
+    .btn {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-    .confirm-pill {
-      display: inline-block;
-      background: #14532d;
-      color: #ffffff;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 900;
-    }
-    .pending-pill {
-      display: inline-block;
-      background: #f59e0b;
-      color: #ffffff;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.82rem;
       font-weight: 800;
-    }
-    .lock-tag {
-      display: inline-block;
-      background: #dc2626;
       color: #ffffff;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 900;
-    }
-    .del-order-btn {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: 1px solid #ef4444;
-      border-radius: 7px;
-      padding: 3px 8px;
-      font-size: 11px;
-      font-weight: 800;
       cursor: pointer;
     }
-    .hidden { display: none; }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #2563eb); }
+    .btn-success { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .btn-warn { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .btn-danger { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+    .btn-dark { background: #1e293b; }
+
+    .school-id-card {
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(30, 27, 75, 0.22);
+      cursor: pointer;
+    }
+
+    .school-id-top {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .avatar-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #93c5fd;
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .id-tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: #3730a3;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 3px 12px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .need-membership-red {
+      color: #ffffff;
+      background: #dc2626;
+      border: 1px solid #fca5a5;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      display: inline-block;
+      margin-top: 8px;
+    }
+
+    .active-member-box {
+      color: #dcfce7;
+      background: rgba(22, 163, 74, 0.28);
+      border: 1px solid #86efac;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    .locked-banner {
+      color: #ffffff;
+      background: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      margin-top: 8px;
+      display: inline-block;
+    }
+
+    .inner-pdf-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.25);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 999;
+    }
+
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="top-bar">
-      <div class="brand-wrap">
-        <h1 id="appTitle">ಲಕ್ಕಿ ಬಾಸ್</h1>
-        <span class="fun-sub">ಮನರಂಜನೆಗಾಗಿ ಮಾತ್ರ</span>
-      </div>
-      <div class="btn-row">
-        <button class="chip-btn active-tab" id="tabGame" onclick="switchView('game')">ಆಟ</button>
-        <button class="chip-btn" id="tabLucky" onclick="switchView('lucky')">ಲಕ್ಕಿ ಬಾಕ್ಸ್</button>
-        <button class="chip-btn share-btn" onclick="shareWhatsAppLink()">📤 ಶೇರ್</button>
-        <button class="chip-btn install-btn" id="installBtn" onclick="triggerInstallApp()">📲 ಇನ್‌ಸ್ಟಾಲ್</button>
-        <button class="chip-btn" id="langToggle" onclick="toggleLang()">English</button>
-      </div>
+
+<header class="header">
+  <div class="header-inner">
+    <div>
+      <div style="font-size:1.1rem; font-weight:900;">👑 ಮಾಸ್ಟರ್ ಚಾನೆಲ್</div>
+      <div style="font-size:0.74rem; opacity:0.9;">ಪೋರ್ಟ್ ನಮ್ಮ ದೇಶ • <span id="clockText"></span></div>
     </div>
-
-    <div class="timings-bar" id="timingsBar">
-      <div class="time-box" id="slotBadge-12:30">ಆಟ 1: 12:30</div>
-      <div class="time-box" id="slotBadge-3:30">ಆಟ 2: 3:30</div>
-      <div class="time-box" id="slotBadge-8:30">ಆಟ 3: 8:30</div>
-    </div>
-
-    <div class="star-banner" id="starBanner">★ ★ ★</div>
-
-    <div class="down-box hidden" id="serverDownBanner">
-      <h2 style="margin:0 0 8px;font-size:20px;">🔒 ಆಟ ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಂತಿದೆ</h2>
-      <p style="margin:0;font-size:15px;font-weight:800;">
-        ಇವತ್ತು ನಿಮ್ಮ ಲಕ್ಕಿ ಲಾಟರಿ ಡ್ರಾ ಬಂದಾಗಿದೆ, ನಾಳೆ ಓಪನ್ ಆಗುತ್ತದೆ.
-      </p>
-    </div>
-
-    <div id="mainAppContent">
-      <div class="card card-pink" id="loginCard">
-        <h3 style="margin:0 0 4px;font-size:16px;">ಲಕ್ಕಿ ಬಾಸ್ — ಹೊಸ ಲಾಗಿನ್</h3>
-        <p style="margin:0 0 10px;font-size:11px;color:#64748b;font-weight:700;">ಕೇವಲ ಮನರಂಜನೆಗಾಗಿ</p>
-        <div class="field">
-          <label>ಹೆಸರು / Name</label>
-          <input type="text" id="loginName" placeholder="ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಿರಿ" />
-        </div>
-        <div class="field">
-          <label>ಮೊಬೈಲ್ ನಂಬರ್ / Mobile Number</label>
-          <input type="tel" id="loginPhone" maxlength="10" placeholder="10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್" />
-        </div>
-        <button class="primary-btn" onclick="doLogin()">ಲಾಗಿನ್ & 4-ಅಂಕಿಯ ID ಪಡೆಯಿರಿ</button>
-        <div class="msg" id="loginMsg"></div>
-      </div>
-
-      <div id="gameView" class="hidden">
-        <div class="id-banner">
-          <span id="userSummary">ಆಟಗಾರ: -</span>
-          <span class="id-code" id="user4Id">ID: ----</span>
-        </div>
-
-        <div class="master-box">
-          <div class="master-label">ಲಕ್ಕಿ ನಂಬರ್ (Lucky Number)</div>
-          <div class="master-num" id="masterSetDisplay">00</div>
-          <div class="wait-msg" id="waitTimingText">ಇನ್ನೂ ಟೈಮಿಂಗ್ ಆಗಿಲ್ಲ, ದಯವಿಟ್ಟು ಕಾಯಿರಿ</div>
-        </div>
-
-        <div class="card card-teal">
-          <div class="field">
-            <label>ಆಟದ ಸಮಯ (ಮುಗಿದ ಆಟ ಆಯ್ಕೆಗೆ ಸಿಗುವುದಿಲ್ಲ)</label>
-            <select id="slotSelect" onchange="saveSlotPref()">
-              <option value="12:30">12:30 ಆಟ</option>
-              <option value="3:30">3:30 ಆಟ</option>
-              <option value="8:30">8:30 ಆಟ</option>
-            </select>
-          </div>
-
-          <label>ಪ್ರತಿ ಜೋಡಿ ಅಂಕಿಗೆ ದರ ಆಯ್ಕೆ (₹10 ರಿಂದ ₹100 ವರೆಗೆ)</label>
-          <div class="ten-steps" id="tenSteps">
-            <button type="button" class="step-btn active-step" onclick="setPerPickRate(10, this)">₹10</button>
-            <button type="button" class="step-btn" onclick="setPerPickRate(20, this)">₹20</button>
-            <button type="button" class="step-btn" onclick="setPerPickRate(30, this)">₹30</button>
-            <button type="button" class="step-btn" onclick="setPerPickRate(40, this)">₹40</button>
-            <button type="button" class="step-btn" onclick="setPerPickRate(50, this)">₹50</button>
-            <button type="button" class="step-btn" onclick="setPerPickRate(60, this)">₹60</button>
-            <button type="button" class="step-btn" onclick="setPerPickRate(70, this)">₹70</button>
-            <button type="button" class="step-btn" onclick="setPerPickRate(80, this)">₹80</button>
-            <button type="button" class="step-btn" onclick="setPerPickRate(90, this)">₹90</button>
-            <button type="button" class="step-btn" onclick="setPerPickRate(100, this)">₹100</button>
-          </div>
-
-          <div class="summary-box">
-            <span id="pickedCountText">ಆಯ್ಕೆ ಮಾಡಿದ ಜೋಡಿ: ಯಾವುದೂ ಇಲ್ಲ</span>
-            <span id="totalAmtText">ಒಟ್ಟು ಮೊತ್ತ: ₹0 (₹10 × 0)</span>
-          </div>
-
-          <div class="grid" id="numberGrid"></div>
-
-          <button class="primary-btn" onclick="placeOrder()">ಆರ್ಡರ್ / ಸಬ್‌ಮಿಟ್ (OK)</button>
-          <div class="msg" id="orderMsg"></div>
-        </div>
-
-        <div class="card card-amber">
-          <h3 style="margin:0 0 8px;font-size:15px;">ನನ್ನ ಆರ್ಡರ್‌ಗಳು</h3>
-          <div class="log-list" id="myOrdersList"></div>
-        </div>
-      </div>
-
-      <div id="luckyView" class="hidden">
-        <div class="lucky-chart-wrap">
-          <div class="lucky-grid" id="luckyGrid"></div>
-        </div>
-      </div>
-    </div>
+    <button id="lockPanelBtn" class="btn btn-dark hidden" onclick="lockMasterPanel()">🔒 ಲಾಕ್ ಮಾಡಿ</button>
   </div>
+</header>
 
-  <script>
-    const FIREBASE_DB_URL = "";
+<div class="container">
+  <section id="masterGateView" class="gate-card">
+    <img id="masterFrontPhoto" class="master-avatar" alt="ಮುಖ ಫೋಟೋ" />
+    <div class="port-badge">🌐 ಪೋರ್ಟ್ ನಮ್ಮ ದೇಶ</div>
+    <h2 style="color:#1e1b4b; margin-bottom:6px;">ಮಾಸ್ಟರ್ ಚಾನೆಲ್</h2>
+    <p style="font-size:0.8rem; color:#475569; margin-bottom:14px;">
+      ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ ಓಪನ್ ಮಾಡಲು ಕೋಡ್ ಹಾಕಿ
+    </p>
+    <form onsubmit="unlockMasterPanel(event)">
+      <input type="password" id="masterCodeInput" maxlength="10" placeholder="ಕೋಡ್ ನಮೂದಿಸಿ" required />
+      <br /><br />
+      <button type="submit" class="btn btn-primary" style="width:100%; padding:11px;">🔓 ಓಪನ್ ಮಾಡಿ</button>
+    </form>
+  </section>
 
-    const SHARED_KEY = "pairGameSharedCloud_v2";
-    const LOCAL_USER_KEYS = {
-      userByPhone: "pairGameCustomerUsers_v2",
-      activePhone: "pairGameCustomerActive_v2",
-      selectedSlot: "pairGameCustomerSlot_v2"
+  <section id="masterDashboardView" class="hidden">
+    <div id="principalsListContainer"></div>
+  </section>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const MASTER_ACCESS_CODE = "9353444070";
+  const MASTER_STORE_KEY = "PORT_NAMMA_DESHA_MASTER_V3";
+  const MAIN_APP_DB_KEY = "SHIKSHAKARU_DEVARU_V12";
+  const LINK_SYNC_KEY = "MASTER_CHANNEL_LINK_DATA";
+
+  function defaultFaceAvatar(label = "ID") {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#db2777"/></linearGradient></defs>
+      <rect width="160" height="160" rx="80" fill="url(#g)"/>
+      <circle cx="80" cy="62" r="28" fill="#ffffff" opacity="0.92"/>
+      <path d="M32 136 C34 106, 126 106, 128 136 Z" fill="#ffffff" opacity="0.92"/>
+      <text x="80" y="152" font-size="14" font-weight="bold" fill="#fde047" text-anchor="middle">${label}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  function loadMasterStore() {
+    try {
+      const raw = localStorage.getItem(MASTER_STORE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch {}
+    return { unlocked: false, deletedIds: [], metaByPrincipalId: {} };
+  }
+
+  let masterStore = loadMasterStore();
+  let expandedPrincipalId = null;
+  let lastSnapshotSignature = "";
+
+  function saveMasterStore() {
+    localStorage.setItem(MASTER_STORE_KEY, JSON.stringify(masterStore));
+  }
+
+  function readMainAppData() {
+    try {
+      const raw = localStorage.getItem(MAIN_APP_DB_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeMainAppData(mainDb) {
+    if (!mainDb) return;
+    mainDb.masterChannelSync = {
+      channelName: "ಶಿಕ್ಷಕರು ದೇವರು — ಮಾಸ್ಟರ್ ಚಾನೆಲ್",
+      connected: true,
+      syncedAt: new Date().toISOString()
     };
+    localStorage.setItem(MAIN_APP_DB_KEY, JSON.stringify(mainDb));
+    localStorage.setItem(LINK_SYNC_KEY, JSON.stringify(mainDb.masterChannelSync));
+  }
 
-    const TOTAL_LUCKY_BOXES = 10000;
-    const SLOT_ORDER = ["12:30", "3:30", "8:30"];
-    const SLOT_WINDOWS = {
-      "12:30": { hour: 12, minute: 30 },
-      "3:30": { hour: 15, minute: 30 },
-      "8:30": { hour: 20, minute: 30 }
-    };
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 3200);
+  }
 
-    let deferredPrompt = null;
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
+  function updateClock() {
+    document.getElementById("clockText").textContent = new Date().toLocaleString("kn-IN");
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
 
-    function triggerInstallApp() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.finally(() => {
-          deferredPrompt = null;
-        });
-      } else {
-        alert("ಮೊಬೈಲ್ ಬ್ರೌಸರ್‌ನ ⋮ (ಮೆನು) ಒತ್ತಿ 'Add to Home screen' / 'Install app' ಆಯ್ಕೆ ಮಾಡಿ.");
-      }
+  document.getElementById("masterFrontPhoto").src = defaultFaceAvatar("ನಮ್ಮ ದೇಶ");
+
+  function unlockMasterPanel(e) {
+    e.preventDefault();
+    const entered = document.getElementById("masterCodeInput").value.trim();
+    if (entered !== MASTER_ACCESS_CODE) {
+      showToast("❌ ತಪ್ಪಾದ ಕೋಡ್!");
+      return;
     }
+    masterStore.unlocked = true;
+    saveMasterStore();
+    document.getElementById("masterCodeInput").value = "";
+    renderViews();
+    showToast("✅ ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ ಓಪನ್ ಆಗಿದೆ!");
+  }
 
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("new") === "1") {
-      localStorage.removeItem(LOCAL_USER_KEYS.activePhone);
-      window.history.replaceState({}, document.title, window.location.pathname);
-    }
+  function lockMasterPanel() {
+    masterStore.unlocked = false;
+    saveMasterStore();
+    renderViews();
+    showToast("🔒 ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ ಲಾಕ್ ಆಗಿದೆ.");
+  }
 
-    let lang = "kn";
-    let selectedPairs = [];
-    let perPickRate = 10;
+  function getSyncedPrincipals() {
+    const mainDb = readMainAppData();
+    const schools = mainDb?.schools || [];
+    const teachers = mainDb?.teachers || [];
+    const students = mainDb?.students || [];
 
-    let userMap = JSON.parse(localStorage.getItem(LOCAL_USER_KEYS.userByPhone) || "{}");
-    let activePhone = localStorage.getItem(LOCAL_USER_KEYS.activePhone) || "";
-    let currentUser = activePhone && userMap[activePhone] ? userMap[activePhone] : null;
-
-    let sharedState = {
-      orders: [],
-      drawState: { drawn: false, slot: "", number: "00", dateStr: "" },
-      drawnSlotsByDate: {},
-      masterHistory: [],
-      luckyBoxes: Array(TOTAL_LUCKY_BOXES).fill(""),
-      starDisplay: "★ ★ ★",
-      isServerDown: false
-    };
-
-    function toPairStr(n) {
-      return String(n).padStart(2, "0");
-    }
-
-    function todayKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-    }
-
-    function formatNow() {
-      return new Date().toLocaleString("en-IN", {
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      });
-    }
-
-    function generate4DigitIdForPhone(phone) {
-      let hash = 0;
-      for (let i = 0; i < phone.length; i++) {
-        hash = (hash * 31 + phone.charCodeAt(i)) % 9000;
-      }
-      return String(1000 + Math.abs(hash));
-    }
-
-    function shareWhatsAppLink() {
-      const baseUrl = window.location.origin + window.location.pathname;
-      const shareUrl = `${baseUrl}?new=1`;
-      const text = `ಲಕ್ಕಿ ಬಾಸ್ (ಮನರಂಜನೆಗಾಗಿ) ಆ್ಯಪ್ ಓಪನ್ ಮಾಡಲು ಈ ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಿ: ${shareUrl}`;
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
-      window.open(waUrl, "_blank");
-    }
-
-    async function pushToCloud() {
-      localStorage.setItem(SHARED_KEY, JSON.stringify(sharedState));
-      if (!FIREBASE_DB_URL) return;
-      try {
-        await fetch(`${FIREBASE_DB_URL.replace(/\/$/, "")}/pairGameData.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(sharedState)
-        });
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    function applyThreeGameRetentionRule() {
-      const finishedSlotsCount = SLOT_ORDER.filter((s) => isSlotClosed(s)).length;
-      if (finishedSlotsCount >= 3 && sharedState.orders.length > 1) {
-        sharedState.orders = [sharedState.orders[0]];
-      }
-    }
-
-    async function syncFromCloud() {
-      if (FIREBASE_DB_URL) {
-        try {
-          const res = await fetch(`${FIREBASE_DB_URL.replace(/\/$/, "")}/pairGameData.json`);
-          const data = await res.json();
-          if (data && typeof data === "object") {
-            const boxes = Array.isArray(data.luckyBoxes) ? [...data.luckyBoxes] : [];
-            while (boxes.length < TOTAL_LUCKY_BOXES) boxes.push("");
-            sharedState = {
-              orders: Array.isArray(data.orders) ? data.orders : [],
-              drawState: data.drawState || { drawn: false, slot: "", number: "00", dateStr: "" },
-              drawnSlotsByDate: data.drawnSlotsByDate || {},
-              masterHistory: Array.isArray(data.masterHistory) ? data.masterHistory : [],
-              luckyBoxes: boxes,
-              starDisplay: data.starDisplay || "★ ★ ★",
-              isServerDown: Boolean(data.isServerDown)
-            };
-            applyThreeGameRetentionRule();
-            localStorage.setItem(SHARED_KEY, JSON.stringify(sharedState));
-          }
-        } catch (e) {
-          console.error(e);
+    const activePrincipals = schools
+      .filter(s => !masterStore.deletedIds.includes(s.id))
+      .map(s => {
+        if (!masterStore.metaByPrincipalId[s.id]) {
+          masterStore.metaByPrincipalId[s.id] = {
+            membershipMonths: 0,
+            membershipStartDate: null,
+            locked: false
+          };
         }
-      } else {
-        const local = JSON.parse(localStorage.getItem(SHARED_KEY) || "null");
-        if (local) {
-          const boxes = Array.isArray(local.luckyBoxes) ? [...local.luckyBoxes] : [];
-          while (boxes.length < TOTAL_LUCKY_BOXES) boxes.push("");
-          sharedState = { ...sharedState, ...local, luckyBoxes: boxes };
-          applyThreeGameRetentionRule();
+        const meta = masterStore.metaByPrincipalId[s.id];
+
+        if (mainDb && !mainDb.principalStatusById) mainDb.principalStatusById = {};
+        if (mainDb) {
+          mainDb.principalStatusById[s.id] = {
+            locked: Boolean(meta.locked),
+            membershipMonths: meta.membershipMonths || 0
+          };
         }
-      }
-      renderPlayerUI();
-    }
 
-    function doLogin() {
-      const name = document.getElementById("loginName").value.trim();
-      const phone = document.getElementById("loginPhone").value.replace(/\D/g, "").trim();
-      const msg = document.getElementById("loginMsg");
-
-      if (!name || phone.length < 10) {
-        msg.style.color = "#b91c1c";
-        msg.textContent = "ದಯವಿಟ್ಟು ಹೆಸರು ಮತ್ತು 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ಹಾಕಿ.";
-        return;
-      }
-
-      if (!userMap[phone]) {
-        userMap[phone] = { name, phone, fourId: generate4DigitIdForPhone(phone) };
-      } else {
-        userMap[phone].name = name;
-      }
-      localStorage.setItem(LOCAL_USER_KEYS.userByPhone, JSON.stringify(userMap));
-      currentUser = userMap[phone];
-      activePhone = phone;
-      localStorage.setItem(LOCAL_USER_KEYS.activePhone, activePhone);
-      renderPlayerUI();
-    }
-
-    function saveSlotPref() {
-      localStorage.setItem(LOCAL_USER_KEYS.selectedSlot, document.getElementById("slotSelect").value);
-    }
-
-    function getTodayDrawnMap() {
-      const tKey = todayKey();
-      return sharedState.drawnSlotsByDate[tKey] || {};
-    }
-
-    function isSlotPassedByClock(slotKey) {
-      const win = SLOT_WINDOWS[slotKey];
-      if (!win) return false;
-      const now = new Date();
-      return now.getHours() * 60 + now.getMinutes() >= win.hour * 60 + win.minute;
-    }
-
-    function isSlotClosed(slotKey) {
-      const todayMap = getTodayDrawnMap();
-      return Boolean(todayMap[slotKey]) || isSlotPassedByClock(slotKey);
-    }
-
-    function refreshSlotOptions() {
-      const sel = document.getElementById("slotSelect");
-      let firstOpen = null;
-
-      SLOT_ORDER.forEach((slotKey) => {
-        const opt = sel.querySelector(`option[value="${slotKey}"]`);
-        const closed = isSlotClosed(slotKey);
-        if (opt) {
-          opt.disabled = closed;
-          opt.textContent = closed ? `${slotKey} ಆಟ (ಮುಗಿದಿದೆ)` : `${slotKey} ಆಟ`;
-        }
-        if (!closed && !firstOpen) firstOpen = slotKey;
+        return {
+          id: s.id,
+          name: s.principalName || "ಪ್ರಾಂಶುಪಾಲರು",
+          schoolName: s.schoolName || "ಶಾಲೆ",
+          phone: s.mobile || "",
+          village: s.village || "-",
+          taluk: s.taluk || "-",
+          district: s.district || "-",
+          photo: s.photo || defaultFaceAvatar("ID"),
+          teachersCount: teachers.filter(t => t.schoolId === s.id).length,
+          studentsCount: students.filter(st => st.schoolId === s.id).length,
+          membershipMonths: meta.membershipMonths || 0,
+          membershipStartDate: meta.membershipStartDate || null,
+          locked: Boolean(meta.locked)
+        };
       });
 
-      if (isSlotClosed(sel.value) && firstOpen) {
-        sel.value = firstOpen;
-        saveSlotPref();
-      }
+    if (mainDb) writeMainAppData(mainDb);
+    saveMasterStore();
+    return activePrincipals;
+  }
+
+  function togglePrincipalCardExpand(id, event) {
+    if (event.target.closest("button, select, a")) return;
+    expandedPrincipalId = expandedPrincipalId === id ? null : id;
+    renderDashboard(true);
+  }
+
+  function confirmMembershipMonths(id) {
+    const sel = document.getElementById("monthsSel_" + id);
+    if (!sel) return;
+    const months = Number(sel.value);
+    if (!months || months < 1) {
+      showToast("⚠️ ಮೊದಲು 1 ರಿಂದ 12 ತಿಂಗಳು ಆಯ್ಕೆ ಮಾಡಿ!");
+      return;
     }
-
-    function isOrderLockedOld(order) {
-      if (!order) return false;
-      if (order.settledByLucky) return true;
-      const todayMap = getTodayDrawnMap();
-      if (todayMap[order.slot] && order.dateKey === todayKey()) return true;
-      if (
-        sharedState.drawState.drawn &&
-        sharedState.drawState.slot === order.slot &&
-        order.dateKey === sharedState.drawState.dateStr
-      ) {
-        return true;
-      }
-      return false;
+    if (!masterStore.metaByPrincipalId[id]) {
+      masterStore.metaByPrincipalId[id] = { membershipMonths: 0, membershipStartDate: null, locked: false };
     }
+    masterStore.metaByPrincipalId[id].membershipMonths = months;
+    masterStore.metaByPrincipalId[id].membershipStartDate = new Date().toISOString();
+    saveMasterStore();
+    renderDashboard(true);
+    showToast(`✅ ID ${id} ಗೆ ${months} ತಿಂಗಳ ಮೆಂಬರ್‌ಶಿಪ್ OK ಆಗಿದೆ!`);
+  }
 
-    function setPerPickRate(rateVal, btnEl) {
-      perPickRate = rateVal;
-      document.querySelectorAll(".step-btn").forEach((b) => b.classList.remove("active-step"));
-      if (btnEl) btnEl.classList.add("active-step");
-      updateSummary();
+  function toggleLockState(id) {
+    if (!masterStore.metaByPrincipalId[id]) {
+      masterStore.metaByPrincipalId[id] = { membershipMonths: 0, membershipStartDate: null, locked: false };
     }
+    const nextLocked = !masterStore.metaByPrincipalId[id].locked;
+    masterStore.metaByPrincipalId[id].locked = nextLocked;
 
-    function buildGrid() {
-      const grid = document.getElementById("numberGrid");
-      grid.innerHTML = "";
-      for (let i = 0; i <= 99; i++) {
-        const pair = toPairStr(i);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "num-btn" + (selectedPairs.includes(pair) ? " selected" : "");
-        btn.textContent = pair;
-        btn.onclick = () => togglePair(pair);
-        grid.appendChild(btn);
-      }
-    }
-
-    function togglePair(pair) {
-      if (selectedPairs.includes(pair)) {
-        selectedPairs = selectedPairs.filter((p) => p !== pair);
-      } else {
-        selectedPairs.push(pair);
-        selectedPairs.sort();
-      }
-      buildGrid();
-      updateSummary();
-    }
-
-    function updateSummary() {
-      const countEl = document.getElementById("pickedCountText");
-      const totalEl = document.getElementById("totalAmtText");
-      const total = selectedPairs.length * perPickRate;
-
-      if (!selectedPairs.length) {
-        countEl.textContent = lang === "kn" ? "ಆಯ್ಕೆ ಮಾಡಿದ ಜೋಡಿ: ಯಾವುದೂ ಇಲ್ಲ" : "Selected: None";
-      } else {
-        countEl.textContent =
-          (lang === "kn" ? "ಆಯ್ಕೆ ಜೋಡಿ: " : "Selected: ") +
-          `${selectedPairs.join(", ")} (${selectedPairs.length})`;
-      }
-      totalEl.textContent =
-        (lang === "kn" ? "ಒಟ್ಟು ಮೊತ್ತ: " : "Total: ") +
-        `₹${total} (₹${perPickRate} × ${selectedPairs.length})`;
-    }
-
-    async function placeOrder() {
-      const orderMsg = document.getElementById("orderMsg");
-      if (!currentUser) {
-        orderMsg.style.color = "#b91c1c";
-        orderMsg.textContent = "ಮೊದಲು ಲಾಗಿನ್ ಮಾಡಿ.";
-        return;
-      }
-
-      const slot = document.getElementById("slotSelect").value;
-      if (isSlotClosed(slot)) {
-        orderMsg.style.color = "#b91c1c";
-        orderMsg.textContent = `${slot} ಆಟ ಈಗಾಗಲೇ ಮುಗಿದಿದೆ. ಮುಂದಿನ ಆಟ ಆರಿಸಿ.`;
-        refreshSlotOptions();
-        return;
-      }
-
-      if (!selectedPairs.length) {
-        orderMsg.style.color = "#b91c1c";
-        orderMsg.textContent = "ಕನಿಷ್ಠ ಒಂದು ಜೋಡಿ ನಂಬರ್ ಆಯ್ಕೆ ಮಾಡಿ.";
-        return;
-      }
-
-      const totalAmount = selectedPairs.length * perPickRate;
-      await syncFromCloud();
-
-      const record = {
-        id: "ORD-" + Date.now(),
-        fourId: currentUser.fourId,
-        name: currentUser.name,
-        phone: currentUser.phone,
-        slot,
-        pairs: [...selectedPairs],
-        count: selectedPairs.length,
-        rate: perPickRate,
-        totalAmount,
-        masterConfirmed: false,
-        dateKey: todayKey(),
-        timestamp: formatNow()
+    const mainDb = readMainAppData();
+    if (mainDb) {
+      if (!mainDb.principalStatusById) mainDb.principalStatusById = {};
+      mainDb.principalStatusById[id] = {
+        ...(mainDb.principalStatusById[id] || {}),
+        locked: nextLocked
       };
-
-      sharedState.orders.unshift(record);
-      await pushToCloud();
-
-      selectedPairs = [];
-      buildGrid();
-      updateSummary();
-      renderPlayerUI();
-
-      orderMsg.style.color = "#065f46";
-      orderMsg.textContent = "ನಿಮ್ಮ ಆರ್ಡರ್ ಸಲ್ಲಿಕೆಯಾಗಿದೆ — ಪೆಂಡಿಂಗ್‌ನಲ್ಲಿದೆ.";
-    }
-
-    async function deleteMyOrder(orderId) {
-      await syncFromCloud();
-      const target = sharedState.orders.find((o) => o.id === orderId);
-      if (!target || isOrderLockedOld(target)) return;
-
-      sharedState.orders = sharedState.orders.filter((o) => o.id !== orderId);
-      await pushToCloud();
-      renderPlayerUI();
-    }
-
-    function isSameOrDoubleRed(val, allBoxes) {
-      if (!val) return false;
-      const s = String(val).trim().toUpperCase();
-      if (s === "XXX") return true;
-      if (s.length === 2 && s[0] === s[1]) return true;
-      const countSame = allBoxes.filter((x) => String(x).trim().toUpperCase() === s).length;
-      if (countSame > 1) return true;
-      return false;
-    }
-
-    function renderLuckyBoxes() {
-      const grid = document.getElementById("luckyGrid");
-      const boxes = sharedState.luckyBoxes;
-      grid.innerHTML = boxes
-        .map((val, idx) => {
-          const hasVal = val !== "";
-          const isRed = hasVal && isSameOrDoubleRed(val, boxes);
-          const cls = `lucky-box ${hasVal ? "filled" : ""} ${isRed ? "same-red" : ""}`;
-          return `<div class="${cls}">
-            <span class="idx">#${idx + 1}</span>
-            <span class="val-txt">${hasVal ? val : ""}</span>
-          </div>`;
-        })
-        .join("");
-    }
-
-    function switchView(viewName) {
-      const isLucky = viewName === "lucky";
-      document.getElementById("gameView").classList.toggle("hidden", isLucky);
-      document.getElementById("luckyView").classList.toggle("hidden", !isLucky);
-      document.getElementById("timingsBar").classList.toggle("hidden", isLucky);
-      document.getElementById("starBanner").classList.toggle("hidden", isLucky);
-
-      document.getElementById("tabGame").classList.toggle("active-tab", !isLucky);
-      document.getElementById("tabLucky").classList.toggle("active-tab", isLucky);
-      if (isLucky) renderLuckyBoxes();
-    }
-
-    function toggleLang() {
-      lang = lang === "kn" ? "en" : "kn";
-      document.getElementById("appTitle").textContent =
-        lang === "kn" ? "ಲಕ್ಕಿ ಬಾಸ್" : "Lucky Boss";
-      document.getElementById("langToggle").textContent = lang === "kn" ? "English" : "ಕನ್ನಡ";
-      updateSummary();
-    }
-
-    function renderPlayerUI() {
-      const downBanner = document.getElementById("serverDownBanner");
-      const mainContent = document.getElementById("mainAppContent");
-      if (sharedState.isServerDown) {
-        downBanner.classList.remove("hidden");
-        mainContent.classList.add("hidden");
-      } else {
-        downBanner.classList.add("hidden");
-        mainContent.classList.remove("hidden");
+      if (nextLocked && mainDb.session?.principalId === id) {
+        mainDb.session.principalUnlocked = false;
       }
-
-      document.getElementById("starBanner").textContent = sharedState.starDisplay;
-
-      const todayMap = getTodayDrawnMap();
-      SLOT_ORDER.forEach((slotKey, idx) => {
-        const badge = document.getElementById(`slotBadge-${slotKey}`);
-        const done = Boolean(todayMap[slotKey]);
-        badge.classList.toggle("done", done);
-        badge.textContent = done ? `ಆಟ ${idx + 1}: ${slotKey} ✓` : `ಆಟ ${idx + 1}: ${slotKey}`;
-      });
-
-      refreshSlotOptions();
-
-      const masterDisp = document.getElementById("masterSetDisplay");
-      const waitEl = document.getElementById("waitTimingText");
-      const ds = sharedState.drawState;
-
-      if (
-        ds &&
-        ds.drawn &&
-        ds.dateStr === todayKey() &&
-        (isSlotPassedByClock(ds.slot) || Boolean(todayMap[ds.slot]))
-      ) {
-        masterDisp.textContent = ds.number;
-        waitEl.textContent = `${ds.slot} ಆಟದ ಲಕ್ಕಿ ನಂಬರ್: ${ds.number}`;
-      } else {
-        masterDisp.textContent = "00";
-        waitEl.textContent = "ಇನ್ನೂ ಟೈಮಿಂಗ್ ಆಗಿಲ್ಲ, ದಯವಿಟ್ಟು ಕಾಯಿರಿ";
-      }
-
-      if (currentUser) {
-        document.getElementById("loginCard").classList.add("hidden");
-        if (document.getElementById("luckyView").classList.contains("hidden")) {
-          document.getElementById("gameView").classList.remove("hidden");
-        }
-        document.getElementById("userSummary").textContent = `${currentUser.name} (${currentUser.phone})`;
-        document.getElementById("user4Id").textContent = `ID: ${currentUser.fourId}`;
-      }
-
-      const sortNewFirst = (a, b) => (isOrderLockedOld(a) ? 1 : 0) - (isOrderLockedOld(b) ? 1 : 0);
-      const mine = (currentUser
-        ? sharedState.orders.filter((o) => o.fourId === currentUser.fourId)
-        : []
-      ).sort(sortNewFirst);
-
-      document.getElementById("myOrdersList").innerHTML = mine.length
-        ? mine
-            .map((o) => {
-              const locked = isOrderLockedOld(o);
-              let cardClass = "log-item";
-              let statusHtml = "";
-
-              if (locked) {
-                cardClass += " locked-old";
-                statusHtml = `<span class="lock-tag">🔒 ಲಕ್ಕಿ ನಂಬರ್ ಬಂದಿದೆ — ಹಳೆಯ ಆರ್ಡರ್ ಲಾಕ್</span>`;
-              } else if (o.masterConfirmed) {
-                cardClass += " confirmed-order";
-                statusHtml = `<span class="confirm-pill">✓ ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ</span>`;
-              } else {
-                cardClass += " pending-order";
-                statusHtml = `<span class="pending-pill">⏳ ನಿಮ್ಮ ಆರ್ಡರ್ ಪೆಂಡಿಂಗ್‌ನಲ್ಲಿದೆ</span>`;
-              }
-
-              const delBtn = !locked
-                ? `<button type="button" class="del-order-btn" onclick="deleteMyOrder('${o.id}')">🗑 ಡಿಲೀಟ್</button>`
-                : "";
-
-              return `<div class="${cardClass}">
-                <div class="order-head">
-                  <div>${statusHtml}</div>
-                  ${delBtn}
-                </div>
-                <strong>ID: ${o.fourId}</strong> | ಆಟ: <strong>${o.slot}</strong> | ${o.timestamp}<br/>
-                ಜೋಡಿ (${o.count}): <strong>${o.pairs.join(", ")}</strong><br/>
-                ದರ: ₹${o.rate} | ಒಟ್ಟು: <strong>₹${o.totalAmount}</strong>
-              </div>`;
-            })
-            .join("")
-        : `<div class="log-item">ಇನ್ನೂ ಯಾವುದೇ ಆರ್ಡರ್ ಸಲ್ಲಿಸಿಲ್ಲ.</div>`;
-
-      renderLuckyBoxes();
+      writeMainAppData(mainDb);
     }
 
-    buildGrid();
-    updateSummary();
-    syncFromCloud();
-    setInterval(syncFromCloud, 5000);
-  </script>
+    saveMasterStore();
+    renderDashboard(true);
+    showToast(nextLocked ? `🔒 ID ${id} ಲಾಕ್ ಮಾಡಲಾಗಿದೆ — ನಿಮಗೆ ಲಾಕ್ ಮಾಡಿದ್ದಾರೆ.` : `🔓 ID ${id} ಓಪನ್ (OK) ಆಗಿದೆ.`);
+  }
+
+  function deletePrincipalAuto(id) {
+    if (!masterStore.deletedIds.includes(id)) {
+      masterStore.deletedIds.push(id);
+    }
+    const mainDb = readMainAppData();
+    if (mainDb) {
+      mainDb.schools = (mainDb.schools || []).filter(s => s.id !== id);
+      mainDb.teachers = (mainDb.teachers || []).filter(t => t.schoolId !== id);
+      mainDb.drivers = (mainDb.drivers || []).filter(d => d.schoolId !== id);
+      mainDb.workers = (mainDb.workers || []).filter(w => w.schoolId !== id);
+      mainDb.students = (mainDb.students || []).filter(st => st.schoolId !== id);
+      if (mainDb.session?.principalId === id) {
+        mainDb.session.principalId = null;
+        mainDb.session.principalUnlocked = false;
+      }
+      if (!Array.isArray(mainDb.deletedCodes)) mainDb.deletedCodes = [];
+      if (!mainDb.deletedCodes.includes(id)) mainDb.deletedCodes.push(id);
+      writeMainAppData(mainDb);
+    }
+
+    if (expandedPrincipalId === id) expandedPrincipalId = null;
+    saveMasterStore();
+    renderDashboard(true);
+    showToast(`🗑️ ID ${id} ಆಟೋಮ್ಯಾಟಿಕ್ ಆಗಿ ಡಿಲೀಟ್ ಆಗಿದೆ!`);
+  }
+
+  function downloadPrincipalPdfInside(id) {
+    const list = getSyncedPrincipals();
+    const p = list.find(item => item.id === id);
+    if (!p || !window.jspdf) return;
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF("p", "mm", "a4");
+    const canvas = document.createElement("canvas");
+    canvas.width = 1240;
+    canvas.height = 1754;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, 1240, 1754);
+    ctx.fillStyle = "#312e81";
+    ctx.fillRect(40, 36, 1160, 74);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 32px 'Noto Sans Kannada', sans-serif";
+    ctx.fillText("ಮಾಸ್ಟರ್ ಚಾನೆಲ್ — ಪ್ರಾಂಶುಪಾಲರ ವರದಿ", 64, 84);
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 25px 'Noto Sans Kannada', sans-serif";
+    ctx.fillText(`ಐಡಿ: ${p.id} | ಪ್ರಾಂಶುಪಾಲರು: ${p.name}`, 56, 165);
+    ctx.font = "22px 'Noto Sans Kannada', sans-serif";
+    ctx.fillText(`ಶಾಲೆ: ${p.schoolName}`, 56, 210);
+    ctx.fillText(`ಊರು: ${p.village} | ತಾಲೂಕು: ${p.taluk} | ಜಿಲ್ಲೆ: ${p.district}`, 56, 255);
+    ctx.fillText(`ಮೊಬೈಲ್: ${p.phone || "-"} | ಶಿಕ್ಷಕರು: ${p.teachersCount} | ಮಕ್ಕಳು: ${p.studentsCount}`, 56, 300);
+    doc.addImage(canvas.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, 210, 297);
+    doc.save(`Principal_ID_${p.id}.pdf`);
+    showToast(`📥 ID ${p.id} PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!`);
+  }
+
+  function calcDaysElapsed(isoStr) {
+    if (!isoStr) return 0;
+    return Math.max(0, Math.floor((Date.now() - new Date(isoStr).getTime()) / (1000 * 60 * 60 * 24)));
+  }
+
+  function renderDashboard(force = false) {
+    const principals = getSyncedPrincipals();
+    const sig = JSON.stringify(principals.map(p => [p.id, p.name, p.schoolName, p.teachersCount, p.studentsCount, p.membershipMonths, p.locked, expandedPrincipalId]));
+    if (!force && sig === lastSnapshotSignature) return;
+    lastSnapshotSignature = sig;
+
+    const listEl = document.getElementById("principalsListContainer");
+    if (!principals.length) {
+      listEl.innerHTML = `<div class="school-id-card" style="cursor:default; text-align:center;">ಲಾಗಿನ್ ಆದ ಪ್ರಾಂಶುಪಾಲರ ಐಡಿಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = principals.map(p => {
+      const hasMembership = Number(p.membershipMonths) > 0 && p.membershipStartDate;
+      const daysUsed = calcDaysElapsed(p.membershipStartDate);
+      const isExpanded = expandedPrincipalId === p.id;
+
+      const membershipHtml = hasMembership
+        ? `<div class="active-member-box">✅ ಮೆಂಬರ್‌ಶಿಪ್: <strong>${p.membershipMonths} ತಿಂಗಳು</strong> • ಕಳೆದ ದಿನಗಳು: <strong>${daysUsed} ದಿನ</strong></div>`
+        : `<div class="need-membership-red">ಇವರಿಗೆ ಮೆಂಬರ್‌ಶಿಪ್ ಅನ್ನು ಕೊಡಿ</div>`;
+
+      const lockBannerHtml = p.locked
+        ? `<div class="locked-banner">⛔ ನಿಮಗೆ ಲಾಕ್ ಮಾಡಿದ್ದಾರೆ</div>`
+        : "";
+
+      const innerDownloadHtml = isExpanded
+        ? `<div class="inner-pdf-box">
+             <button type="button" class="btn btn-primary" onclick="downloadPrincipalPdfInside('${p.id}')">📥 PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</button>
+           </div>`
+        : "";
+
+      return `
+        <div class="school-id-card" onclick="togglePrincipalCardExpand('${p.id}', event)">
+          <div class="school-id-top">
+            <img src="${p.photo}" class="avatar-circle" alt="${p.name}" />
+            <div style="flex:1; min-width:210px;">
+              <div class="id-tag">ID ${p.id}</div>
+              <div style="font-size:1.05rem; font-weight:900;">${p.schoolName}</div>
+              <div style="font-size:0.84rem; color:#e0e7ff; margin-top:2px;">ಪ್ರಾಂಶುಪಾಲರು: <strong>${p.name}</strong></div>
+              <div style="font-size:0.8rem; color:#c7d2fe; margin-top:2px;">
+                ${p.village}, ${p.taluk}, ${p.district}
+              </div>
+              <div style="font-size:0.84rem; color:#fde047; margin-top:6px; font-weight:800;">
+                ಶಿಕ್ಷಕರು: ${p.teachersCount} &nbsp;|&nbsp; ಮಕ್ಕಳು: ${p.studentsCount}
+              </div>
+              <div style="font-size:0.84rem; color:#ffffff; margin-top:6px; font-weight:800;">
+                ನಂಬರ್: ${p.phone || "-"}
+                ${p.phone ? `<a href="tel:${p.phone}" class="btn btn-success" style="padding:5px 10px; margin-left:8px; text-decoration:none;">📞 ಕಾಲ್</a>` : ""}
+              </div>
+              ${membershipHtml}
+              ${lockBannerHtml}
+            </div>
+          </div>
+
+          ${innerDownloadHtml}
+
+          <div class="controls-row">
+            <select id="monthsSel_${p.id}" style="max-width:165px;">
+              <option value="">ತಿಂಗಳು ಆಯ್ಕೆ ಮಾಡಿ</option>
+              <option value="1" ${p.membershipMonths === 1 ? "selected" : ""}>1 ತಿಂಗಳು</option>
+              <option value="2" ${p.membershipMonths === 2 ? "selected" : ""}>2 ತಿಂಗಳು</option>
+              <option value="3" ${p.membershipMonths === 3 ? "selected" : ""}>3 ತಿಂಗಳು</option>
+              <option value="6" ${p.membershipMonths === 6 ? "selected" : ""}>6 ತಿಂಗಳು</option>
+              <option value="9" ${p.membershipMonths === 9 ? "selected" : ""}>9 ತಿಂಗಳು</option>
+              <option value="12" ${p.membershipMonths === 12 ? "selected" : ""}>1 ವರ್ಷ (12 ತಿಂಗಳು)</option>
+            </select>
+
+            <button type="button" class="btn btn-primary" onclick="confirmMembershipMonths('${p.id}')">✅ OK</button>
+
+            <button type="button" class="btn ${p.locked ? "btn-success" : "btn-warn"}" onclick="toggleLockState('${p.id}')">
+              ${p.locked ? "🟢 OK (ಓಪನ್)" : "🔒 ಲಾಕ್"}
+            </button>
+
+            <button type="button" class="btn btn-danger" onclick="deletePrincipalAuto('${p.id}')">
+              🗑️ ಡಿಲೀಟ್
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderViews() {
+    const isOpen = Boolean(masterStore.unlocked);
+    document.getElementById("masterGateView").classList.toggle("hidden", isOpen);
+    document.getElementById("masterDashboardView").classList.toggle("hidden", !isOpen);
+    document.getElementById("lockPanelBtn").classList.toggle("hidden", !isOpen);
+    if (isOpen) renderDashboard(true);
+  }
+
+  window.addEventListener("storage", (e) => {
+    if ((e.key === MAIN_APP_DB_KEY || e.key === LINK_SYNC_KEY) && masterStore.unlocked) {
+      renderDashboard(true);
+    }
+  });
+
+  setInterval(() => {
+    if (masterStore.unlocked) renderDashboard(false);
+  }, 1500);
+
+  renderViews();
+</script>
 </body>
 </html>
