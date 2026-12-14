@@ -2,224 +2,195 @@
 <html lang="kn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ಮಾಸ್ಟರ್ ಚಾನೆಲ್ — ಪೋರ್ಟ್ ನಮ್ಮ ದೇಶ</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>👑 ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್ — ಶಿಕ್ಷಕರು ದೇವರು</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Noto Sans Kannada', 'Segoe UI', system-ui, sans-serif;
+    :root {
+      --primary: #312e81;
+      --accent: #4f46e5;
+      --success: #16a34a;
+      --danger: #e11d48;
+      --warn: #d97706;
+      --bg: #eef2ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
     }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Kannada', 'Segoe UI', sans-serif; }
     body {
-      background: linear-gradient(155deg, #eef2ff 0%, #fdf2f8 55%, #ecfdf5 100%);
-      color: #0f172a;
+      background: linear-gradient(150deg, #eef2ff 0%, #f8fafc 60%, #ecfdf5 100%);
+      color: var(--text);
       min-height: 100vh;
-      padding-bottom: 40px;
+      padding-bottom: 50px;
     }
-
     .header {
-      background: linear-gradient(135deg, #1e1b4b, #3730a3 55%, #7c3aed);
-      color: #ffffff;
-      padding: 14px 16px;
-      box-shadow: 0 6px 18px rgba(30, 27, 75, 0.25);
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #7c3aed 100%);
+      color: #fff;
+      padding: 16px;
       position: sticky;
       top: 0;
       z-index: 100;
+      box-shadow: 0 6px 18px rgba(49, 46, 129, 0.25);
     }
-
     .header-inner {
-      max-width: 760px;
+      max-width: 900px;
       margin: 0 auto;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .header h1 { font-size: 1.15rem; font-weight: 900; }
+    .header p { font-size: 0.78rem; opacity: 0.92; margin-top: 2px; }
+    .container { max-width: 900px; margin: 16px auto; padding: 0 12px; }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 15px;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      margin-bottom: 14px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 11px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.3rem; font-weight: 900; color: var(--primary); }
+    .stat-lbl { font-size: 0.74rem; font-weight: 800; color: var(--muted); }
+    .p-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .p-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
       gap: 10px;
       flex-wrap: wrap;
     }
-
-    .container {
-      max-width: 760px;
-      margin: 16px auto;
-      padding: 0 12px;
-    }
-
-    .gate-card {
-      max-width: 420px;
-      margin: 28px auto;
-      text-align: center;
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 22px 18px;
-      border: 2px solid #4f46e5;
-      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.16);
-    }
-
-    .master-avatar {
-      width: 96px;
-      height: 96px;
+    .p-info-wrap { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid #4f46e5;
-      margin: 0 auto 10px;
-      display: block;
-      background: #e2e8f0;
-    }
-
-    .port-badge {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1.5px solid #f59e0b;
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 900;
-      margin-bottom: 12px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1.5px solid #cbd5e1;
-      font-size: 0.9rem;
-      background: #f8fafc;
-      color: #0f172a;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 13px;
-      border: none;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: #ffffff;
-      cursor: pointer;
-    }
-
-    .btn:active { transform: scale(0.97); }
-    .btn-primary { background: linear-gradient(135deg, #4f46e5, #2563eb); }
-    .btn-success { background: linear-gradient(135deg, #16a34a, #15803d); }
-    .btn-warn { background: linear-gradient(135deg, #f59e0b, #d97706); }
-    .btn-danger { background: linear-gradient(135deg, #dc2626, #b91c1c); }
-    .btn-dark { background: #1e293b; }
-
-    .school-id-card {
-      background: linear-gradient(135deg, #1e1b4b, #312e81);
-      color: #ffffff;
-      border-radius: 20px;
-      padding: 18px 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 24px rgba(30, 27, 75, 0.22);
-      cursor: pointer;
-    }
-
-    .school-id-top {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .avatar-circle {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #93c5fd;
+      object-position: center top;
+      border: 2.5px solid var(--accent);
       background: #e2e8f0;
       flex-shrink: 0;
     }
-
-    .id-tag {
-      display: inline-block;
+    .id-badge {
       background: #fef3c7;
-      color: #3730a3;
-      border: 2px solid #f59e0b;
-      border-radius: 12px;
-      padding: 3px 12px;
-      font-weight: 900;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-    }
-
-    .need-membership-red {
-      color: #ffffff;
-      background: #dc2626;
-      border: 1px solid #fca5a5;
-      padding: 5px 10px;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      padding: 2px 8px;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-family: monospace;
       font-weight: 900;
-      display: inline-block;
-      margin-top: 8px;
+      font-size: 0.85rem;
     }
-
-    .active-member-box {
-      color: #dcfce7;
-      background: rgba(22, 163, 74, 0.28);
-      border: 1px solid #86efac;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.82rem;
+    .status-ok {
+      background: #dcfce7;
+      color: #166534;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 0.74rem;
       font-weight: 800;
-      margin-top: 8px;
-    }
-
-    .locked-banner {
-      color: #ffffff;
-      background: #b91c1c;
-      border: 1px solid #fecaca;
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 900;
-      margin-top: 8px;
       display: inline-block;
     }
-
-    .inner-pdf-box {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+    .status-no {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-block;
     }
-
-    .controls-row {
+    .perm-controls {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1.5px dashed #cbd5e1;
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-      flex-wrap: wrap;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.25);
     }
-
+    select, input {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #94a3b8;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #fff;
+      color: var(--text);
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-green { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .btn-indigo { background: linear-gradient(135deg, #4f46e5, #2563eb); }
+    .btn-red { background: linear-gradient(135deg, #e11d48, #be123c); }
+    .btn-dark { background: linear-gradient(135deg, #334155, #0f172a); }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 999;
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 390px;
+      width: 100%;
+      padding: 18px;
+      text-align: center;
+    }
     .toast {
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
       background: #0f172a;
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 20px;
-      font-size: 0.82rem;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 22px;
+      font-size: 0.84rem;
       font-weight: 800;
+      z-index: 2000;
       opacity: 0;
-      pointer-events: none;
       transition: opacity 0.25s;
-      z-index: 999;
+      max-width: 92%;
+      text-align: center;
     }
-
     .toast.show { opacity: 1; }
     .hidden { display: none !important; }
   </style>
@@ -229,356 +200,379 @@
 <header class="header">
   <div class="header-inner">
     <div>
-      <div style="font-size:1.1rem; font-weight:900;">👑 ಮಾಸ್ಟರ್ ಚಾನೆಲ್</div>
-      <div style="font-size:0.74rem; opacity:0.9;">ಪೋರ್ಟ್ ನಮ್ಮ ದೇಶ • <span id="clockText"></span></div>
+      <h1>👑 ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್ — ಶಿಕ್ಷಕರು ದೇವರು</h1>
+      <p>ಲಿಂಕ್ ಆಗಿರುವ ಎಲ್ಲಾ ಪ್ರಾಂಶುಪಾಲರು ID, ಅವಧಿ ಪರ್ಮಿಷನ್, PDF & ಡಿಲೀಟ್ ನಿಯಂತ್ರಣ</p>
     </div>
-    <button id="lockPanelBtn" class="btn btn-dark hidden" onclick="lockMasterPanel()">🔒 ಲಾಕ್ ಮಾಡಿ</button>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-green" onclick="renderMasterPanel()">🔄 ರಿಫ್ರೆಶ್ ಮಾಡಿ</button>
+      <a href="./index.html" class="btn btn-dark" style="text-decoration:none;">🏠 ಮುಖ್ಯ ಆ್ಯಪ್</a>
+    </div>
   </div>
 </header>
 
 <div class="container">
-  <section id="masterGateView" class="gate-card">
-    <img id="masterFrontPhoto" class="master-avatar" alt="ಮುಖ ಫೋಟೋ" />
-    <div class="port-badge">🌐 ಪೋರ್ಟ್ ನಮ್ಮ ದೇಶ</div>
-    <h2 style="color:#1e1b4b; margin-bottom:6px;">ಮಾಸ್ಟರ್ ಚಾನೆಲ್</h2>
-    <p style="font-size:0.8rem; color:#475569; margin-bottom:14px;">
-      ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ ಓಪನ್ ಮಾಡಲು ಕೋಡ್ ಹಾಕಿ
-    </p>
-    <form onsubmit="unlockMasterPanel(event)">
-      <input type="password" id="masterCodeInput" maxlength="10" placeholder="ಕೋಡ್ ನಮೂದಿಸಿ" required />
-      <br /><br />
-      <button type="submit" class="btn btn-primary" style="width:100%; padding:11px;">🔓 ಓಪನ್ ಮಾಡಿ</button>
-    </form>
-  </section>
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num" id="mTotalPrincipals">0</div>
+      <div class="stat-lbl">ಒಟ್ಟು ಪ್ರಾಂಶುಪಾಲರು ID</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" style="color:var(--success);" id="mActivePrincipals">0</div>
+      <div class="stat-lbl">ಪರ್ಮಿಷನ್ ಚಾಲ್ತಿಯಲ್ಲಿರುವವು</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" style="color:var(--danger);" id="mPendingPrincipals">0</div>
+      <div class="stat-lbl">ಪರ್ಮಿಷನ್ ಬಾಕಿ / ಮುಗಿದವು</div>
+    </div>
+  </div>
 
-  <section id="masterDashboardView" class="hidden">
-    <div id="principalsListContainer"></div>
-  </section>
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <h2 style="font-size:1rem; color:var(--primary); font-weight:900;">📋 ಲಿಂಕ್ ಆಗಿರುವ ಪ್ರಾಂಶುಪಾಲರು ID ಪಟ್ಟಿ</h2>
+      <input type="text" id="mSearchInput" placeholder="ID ಅಥವಾ ಹೆಸರು / ಶಾಲೆ ಹುಡುಕಿ..." oninput="renderMasterPanel()" style="min-width:210px;" />
+    </div>
+    <div id="masterPrincipalsContainer"></div>
+  </div>
 </div>
 
-<div id="toast" class="toast"></div>
+<!-- ವರ್ಷ ಆಯ್ಕೆ ಮಾಡಿ PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡುವ ಮಾಡಲ್ -->
+<div id="yearSelectModal" class="modal-bg hidden">
+  <div class="modal-card">
+    <h3 style="color:var(--primary); margin-bottom:6px;">📅 ಯಾವ ಸನ್ / ವರ್ಷದ PDF ಬೇಕು ಆಯ್ಕೆ ಮಾಡಿ</h3>
+    <p id="yearModalTargetInfo" style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;"></p>
+    <div id="yearButtonsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    <button type="button" class="btn btn-dark" style="width:100%; margin-top:12px;" onclick="closeYearSelectModal()">❌ ಮುಚ್ಚಿ</button>
+  </div>
+</div>
+
+<div id="masterToast" class="toast"></div>
 
 <script>
-  const MASTER_ACCESS_CODE = "9353444070";
-  const MASTER_STORE_KEY = "PORT_NAMMA_DESHA_MASTER_V3";
-  const MAIN_APP_DB_KEY = "SHIKSHAKARU_DEVARU_V12";
-  const LINK_SYNC_KEY = "MASTER_CHANNEL_LINK_DATA";
+  const MASTER_DB_KEY = "SHIKSHAKARU_DEVARU_V15_5YR";
+  let pendingPdfPrincipalId = null;
 
-  function defaultFaceAvatar(label = "ID") {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#db2777"/></linearGradient></defs>
-      <rect width="160" height="160" rx="80" fill="url(#g)"/>
-      <circle cx="80" cy="62" r="28" fill="#ffffff" opacity="0.92"/>
-      <path d="M32 136 C34 106, 126 106, 128 136 Z" fill="#ffffff" opacity="0.92"/>
-      <text x="80" y="152" font-size="14" font-weight="bold" fill="#fde047" text-anchor="middle">${label}</text>
-    </svg>`;
-    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  function showMasterToast(msg) {
+    const t = document.getElementById("masterToast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window.__mToastTimer);
+    window.__mToastTimer = setTimeout(() => t.classList.remove("show"), 3500);
   }
 
-  function loadMasterStore() {
+  function getMasterDb() {
     try {
-      const raw = localStorage.getItem(MASTER_STORE_KEY);
-      if (raw) return JSON.parse(raw);
-    } catch {}
-    return { unlocked: false, deletedIds: [], metaByPrincipalId: {} };
-  }
-
-  let masterStore = loadMasterStore();
-  let expandedPrincipalId = null;
-  let lastSnapshotSignature = "";
-
-  function saveMasterStore() {
-    localStorage.setItem(MASTER_STORE_KEY, JSON.stringify(masterStore));
-  }
-
-  function readMainAppData() {
-    try {
-      const raw = localStorage.getItem(MAIN_APP_DB_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch {
-      return null;
-    }
-  }
-
-  function writeMainAppData(mainDb) {
-    if (!mainDb) return;
-    mainDb.masterChannelSync = {
-      channelName: "ಶಿಕ್ಷಕರು ದೇವರು — ಮಾಸ್ಟರ್ ಚಾನೆಲ್",
-      connected: true,
-      syncedAt: new Date().toISOString()
-    };
-    localStorage.setItem(MAIN_APP_DB_KEY, JSON.stringify(mainDb));
-    localStorage.setItem(LINK_SYNC_KEY, JSON.stringify(mainDb.masterChannelSync));
-  }
-
-  function showToast(msg) {
-    const el = document.getElementById("toast");
-    el.textContent = msg;
-    el.classList.add("show");
-    setTimeout(() => el.classList.remove("show"), 3200);
-  }
-
-  function updateClock() {
-    document.getElementById("clockText").textContent = new Date().toLocaleString("kn-IN");
-  }
-  setInterval(updateClock, 1000);
-  updateClock();
-
-  document.getElementById("masterFrontPhoto").src = defaultFaceAvatar("ನಮ್ಮ ದೇಶ");
-
-  function unlockMasterPanel(e) {
-    e.preventDefault();
-    const entered = document.getElementById("masterCodeInput").value.trim();
-    if (entered !== MASTER_ACCESS_CODE) {
-      showToast("❌ ತಪ್ಪಾದ ಕೋಡ್!");
-      return;
-    }
-    masterStore.unlocked = true;
-    saveMasterStore();
-    document.getElementById("masterCodeInput").value = "";
-    renderViews();
-    showToast("✅ ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ ಓಪನ್ ಆಗಿದೆ!");
-  }
-
-  function lockMasterPanel() {
-    masterStore.unlocked = false;
-    saveMasterStore();
-    renderViews();
-    showToast("🔒 ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ ಲಾಕ್ ಆಗಿದೆ.");
-  }
-
-  function getSyncedPrincipals() {
-    const mainDb = readMainAppData();
-    const schools = mainDb?.schools || [];
-    const teachers = mainDb?.teachers || [];
-    const students = mainDb?.students || [];
-
-    const activePrincipals = schools
-      .filter(s => !masterStore.deletedIds.includes(s.id))
-      .map(s => {
-        if (!masterStore.metaByPrincipalId[s.id]) {
-          masterStore.metaByPrincipalId[s.id] = {
-            membershipMonths: 0,
-            membershipStartDate: null,
-            locked: false
-          };
-        }
-        const meta = masterStore.metaByPrincipalId[s.id];
-
-        if (mainDb && !mainDb.principalStatusById) mainDb.principalStatusById = {};
-        if (mainDb) {
-          mainDb.principalStatusById[s.id] = {
-            locked: Boolean(meta.locked),
-            membershipMonths: meta.membershipMonths || 0
-          };
-        }
-
-        return {
-          id: s.id,
-          name: s.principalName || "ಪ್ರಾಂಶುಪಾಲರು",
-          schoolName: s.schoolName || "ಶಾಲೆ",
-          phone: s.mobile || "",
-          village: s.village || "-",
-          taluk: s.taluk || "-",
-          district: s.district || "-",
-          photo: s.photo || defaultFaceAvatar("ID"),
-          teachersCount: teachers.filter(t => t.schoolId === s.id).length,
-          studentsCount: students.filter(st => st.schoolId === s.id).length,
-          membershipMonths: meta.membershipMonths || 0,
-          membershipStartDate: meta.membershipStartDate || null,
-          locked: Boolean(meta.locked)
-        };
-      });
-
-    if (mainDb) writeMainAppData(mainDb);
-    saveMasterStore();
-    return activePrincipals;
-  }
-
-  function togglePrincipalCardExpand(id, event) {
-    if (event.target.closest("button, select, a")) return;
-    expandedPrincipalId = expandedPrincipalId === id ? null : id;
-    renderDashboard(true);
-  }
-
-  function confirmMembershipMonths(id) {
-    const sel = document.getElementById("monthsSel_" + id);
-    if (!sel) return;
-    const months = Number(sel.value);
-    if (!months || months < 1) {
-      showToast("⚠️ ಮೊದಲು 1 ರಿಂದ 12 ತಿಂಗಳು ಆಯ್ಕೆ ಮಾಡಿ!");
-      return;
-    }
-    if (!masterStore.metaByPrincipalId[id]) {
-      masterStore.metaByPrincipalId[id] = { membershipMonths: 0, membershipStartDate: null, locked: false };
-    }
-    masterStore.metaByPrincipalId[id].membershipMonths = months;
-    masterStore.metaByPrincipalId[id].membershipStartDate = new Date().toISOString();
-    saveMasterStore();
-    renderDashboard(true);
-    showToast(`✅ ID ${id} ಗೆ ${months} ತಿಂಗಳ ಮೆಂಬರ್‌ಶಿಪ್ OK ಆಗಿದೆ!`);
-  }
-
-  function toggleLockState(id) {
-    if (!masterStore.metaByPrincipalId[id]) {
-      masterStore.metaByPrincipalId[id] = { membershipMonths: 0, membershipStartDate: null, locked: false };
-    }
-    const nextLocked = !masterStore.metaByPrincipalId[id].locked;
-    masterStore.metaByPrincipalId[id].locked = nextLocked;
-
-    const mainDb = readMainAppData();
-    if (mainDb) {
-      if (!mainDb.principalStatusById) mainDb.principalStatusById = {};
-      mainDb.principalStatusById[id] = {
-        ...(mainDb.principalStatusById[id] || {}),
-        locked: nextLocked
+      const raw = localStorage.getItem(MASTER_DB_KEY) || localStorage.getItem("SHIKSHAKARU_DEVARU_V14_SAFE");
+      const base = raw ? JSON.parse(raw) : {};
+      return {
+        lang: base.lang || "kn",
+        lastDayKey: base.lastDayKey || "",
+        lastMorning9ResetKey: base.lastMorning9ResetKey || "",
+        masterListVisible: base.masterListVisible !== false,
+        session: base.session || { screen: "home", principalId: null, principalUnlocked: false, principalTab: "drivers", teacherId: null },
+        deletedCodes: Array.isArray(base.deletedCodes) ? base.deletedCodes : [],
+        schools: Array.isArray(base.schools) ? base.schools : [],
+        teachers: Array.isArray(base.teachers) ? base.teachers : [],
+        drivers: Array.isArray(base.drivers) ? base.drivers : [],
+        workers: Array.isArray(base.workers) ? base.workers : [],
+        students: Array.isArray(base.students) ? base.students : [],
+        attendanceLogs: Array.isArray(base.attendanceLogs) ? base.attendanceLogs : [],
+        homeworks: Array.isArray(base.homeworks) ? base.homeworks : [],
+        driverGps: base.driverGps || {}
       };
-      if (nextLocked && mainDb.session?.principalId === id) {
-        mainDb.session.principalUnlocked = false;
-      }
-      writeMainAppData(mainDb);
+    } catch {
+      return {
+        lang: "kn", deletedCodes: [], schools: [], teachers: [], drivers: [],
+        workers: [], students: [], attendanceLogs: [], homeworks: [], driverGps: {},
+        session: { screen: "home", principalId: null, principalUnlocked: false, principalTab: "drivers", teacherId: null }
+      };
     }
-
-    saveMasterStore();
-    renderDashboard(true);
-    showToast(nextLocked ? `🔒 ID ${id} ಲಾಕ್ ಮಾಡಲಾಗಿದೆ — ನಿಮಗೆ ಲಾಕ್ ಮಾಡಿದ್ದಾರೆ.` : `🔓 ID ${id} ಓಪನ್ (OK) ಆಗಿದೆ.`);
   }
 
-  function deletePrincipalAuto(id) {
-    if (!masterStore.deletedIds.includes(id)) {
-      masterStore.deletedIds.push(id);
-    }
-    const mainDb = readMainAppData();
-    if (mainDb) {
-      mainDb.schools = (mainDb.schools || []).filter(s => s.id !== id);
-      mainDb.teachers = (mainDb.teachers || []).filter(t => t.schoolId !== id);
-      mainDb.drivers = (mainDb.drivers || []).filter(d => d.schoolId !== id);
-      mainDb.workers = (mainDb.workers || []).filter(w => w.schoolId !== id);
-      mainDb.students = (mainDb.students || []).filter(st => st.schoolId !== id);
-      if (mainDb.session?.principalId === id) {
-        mainDb.session.principalId = null;
-        mainDb.session.principalUnlocked = false;
-      }
-      if (!Array.isArray(mainDb.deletedCodes)) mainDb.deletedCodes = [];
-      if (!mainDb.deletedCodes.includes(id)) mainDb.deletedCodes.push(id);
-      writeMainAppData(mainDb);
-    }
-
-    if (expandedPrincipalId === id) expandedPrincipalId = null;
-    saveMasterStore();
-    renderDashboard(true);
-    showToast(`🗑️ ID ${id} ಆಟೋಮ್ಯಾಟಿಕ್ ಆಗಿ ಡಿಲೀಟ್ ಆಗಿದೆ!`);
+  function saveMasterDb(db) {
+    localStorage.setItem(MASTER_DB_KEY, JSON.stringify(db));
   }
 
-  function downloadPrincipalPdfInside(id) {
-    const list = getSyncedPrincipals();
-    const p = list.find(item => item.id === id);
-    if (!p || !window.jspdf) return;
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF("p", "mm", "a4");
+  function isPrincipalPermissionValid(school) {
+    if (!school || !school.membershipApproved) return false;
+    if (!school.permissionExpiresAt) return true;
+    return Date.now() <= Number(school.permissionExpiresAt);
+  }
+
+  function syncPermissionExpiry(db) {
+    let changed = false;
+    (db.schools || []).forEach(s => {
+      if (s.membershipApproved && s.permissionExpiresAt && Date.now() > Number(s.permissionExpiresAt)) {
+        s.membershipApproved = false;
+        changed = true;
+      }
+    });
+    if (changed) saveMasterDb(db);
+    return db;
+  }
+
+  function formatExpiryDateKn(ts) {
+    if (!ts) return "ಅವಧಿ ನಿಗದಿಯಾಗಿಲ್ಲ";
+    const d = new Date(Number(ts));
+    return d.toLocaleDateString("kn-IN", { year: "numeric", month: "short", day: "2-digit" });
+  }
+
+  function grantDurationPermission(schoolId) {
+    const sel = document.getElementById("permMonthsSelect_" + schoolId);
+    const months = sel ? parseInt(sel.value, 10) : 1;
+    const db = getMasterDb();
+    const school = db.schools.find(s => s.id === schoolId);
+    if (!school) return;
+
+    const now = new Date();
+    const expiryDate = new Date(now.getFullYear(), now.getMonth() + months, now.getDate(), 23, 59, 59);
+
+    school.membershipApproved = true;
+    school.permissionRequested = false;
+    school.permissionMonths = months;
+    school.permissionExpiresAt = expiryDate.getTime();
+    saveMasterDb(db);
+    renderMasterPanel();
+    showMasterToast(`✅ ${school.principalName} (ID: ${school.id}) ಅವರಿಗೆ ${months} ತಿಂಗಳ ಪರ್ಮಿಷನ್ ಕೊಡಲಾಗಿದೆ!`);
+  }
+
+  function revokePermission(schoolId) {
+    const db = getMasterDb();
+    const school = db.schools.find(s => s.id === schoolId);
+    if (!school) return;
+    school.membershipApproved = false;
+    school.permissionExpiresAt = null;
+    saveMasterDb(db);
+    renderMasterPanel();
+    showMasterToast(`🔒 ${school.principalName} (ID: ${school.id}) ಪರ್ಮಿಷನ್ ನಿಲ್ಲಿಸಲಾಗಿದೆ.`);
+  }
+
+  function deletePrincipalId(schoolId) {
+    const db = getMasterDb();
+    const school = db.schools.find(s => s.id === schoolId);
+    if (!school) return;
+
+    const ok = confirm(`⚠️ ಪ್ರಾಂಶುಪಾಲರು ID: ${schoolId} (${school.principalName} — ${school.schoolName}) ಮತ್ತು ಅದಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ದಾಖಲೆಗಳನ್ನು ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?`);
+    if (!ok) return;
+
+    if (!db.deletedCodes.includes(schoolId)) {
+      db.deletedCodes.push(schoolId);
+    }
+
+    const removedTeacherIds = db.teachers.filter(t => t.schoolId === schoolId).map(t => t.id);
+    const removedDriverIds = db.drivers.filter(d => d.schoolId === schoolId).map(d => d.id);
+    const removedWorkerIds = db.workers.filter(w => w.schoolId === schoolId).map(w => w.id);
+    const removedStudentIds = db.students.filter(st => st.schoolId === schoolId).map(st => st.id);
+    const allRemovedIds = new Set([schoolId, ...removedTeacherIds, ...removedDriverIds, ...removedWorkerIds, ...removedStudentIds]);
+
+    db.deletedCodes = Array.from(new Set([...db.deletedCodes, ...allRemovedIds]));
+    db.schools = db.schools.filter(s => s.id !== schoolId);
+    db.teachers = db.teachers.filter(t => t.schoolId !== schoolId);
+    db.drivers = db.drivers.filter(d => d.schoolId !== schoolId);
+    db.workers = db.workers.filter(w => w.schoolId !== schoolId);
+    db.students = db.students.filter(st => st.schoolId !== schoolId);
+    db.attendanceLogs = db.attendanceLogs.filter(a => a.schoolId !== schoolId && !allRemovedIds.has(a.personId));
+    removedDriverIds.forEach(did => { if (db.driverGps) delete db.driverGps[did]; });
+
+    if (db.session?.principalId === schoolId) {
+      db.session.principalId = null;
+      db.session.principalUnlocked = false;
+    }
+
+    saveMasterDb(db);
+    renderMasterPanel();
+    showMasterToast(`🗑️ ID ${schoolId} ಡಿಲೀಟ್ ಆಗಿದೆ!`);
+  }
+
+  function openYearSelectModal(schoolId) {
+    const db = getMasterDb();
+    const school = db.schools.find(s => s.id === schoolId);
+    if (!school) return;
+    pendingPdfPrincipalId = schoolId;
+    document.getElementById("yearModalTargetInfo").textContent = `ID: ${school.id} • ${school.principalName} (${school.schoolName})`;
+
+    const currYear = new Date().getFullYear();
+    const years = [currYear, currYear - 1, currYear - 2, currYear - 3, currYear - 4];
+
+    document.getElementById("yearButtonsList").innerHTML = years.map(yr => `
+      <button type="button" class="btn btn-indigo" style="padding:10px;" onclick="downloadPrincipalYearPdf('${schoolId}', ${yr})">
+        📥 ${yr} ನೇ ಸನ್ / ವರ್ಷದ PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
+      </button>
+    `).join("");
+
+    document.getElementById("yearSelectModal").classList.remove("hidden");
+  }
+
+  function closeYearSelectModal() {
+    document.getElementById("yearSelectModal").classList.add("hidden");
+    pendingPdfPrincipalId = null;
+  }
+
+  async function downloadPrincipalYearPdf(schoolId, year) {
+    closeYearSelectModal();
+    const db = getMasterDb();
+    const school = db.schools.find(s => s.id === schoolId);
+    if (!school) return;
+
+    const yearStr = String(year);
+    const tCount = db.teachers.filter(t => t.schoolId === schoolId).length;
+    const dCount = db.drivers.filter(d => d.schoolId === schoolId).length;
+    const wCount = db.workers.filter(w => w.schoolId === schoolId).length;
+    const sCount = db.students.filter(st => st.schoolId === schoolId).length;
+    const logs = db.attendanceLogs.filter(a => a.schoolId === schoolId && String(a.date || "").startsWith(yearStr + "-"));
+
     const canvas = document.createElement("canvas");
     canvas.width = 1240;
     canvas.height = 1754;
     const ctx = canvas.getContext("2d");
     ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, 1240, 1754);
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
     ctx.fillStyle = "#312e81";
-    ctx.fillRect(40, 36, 1160, 74);
+    ctx.fillRect(40, 36, canvas.width - 80, 74);
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 32px 'Noto Sans Kannada', sans-serif";
-    ctx.fillText("ಮಾಸ್ಟರ್ ಚಾನೆಲ್ — ಪ್ರಾಂಶುಪಾಲರ ವರದಿ", 64, 84);
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "bold 25px 'Noto Sans Kannada', sans-serif";
-    ctx.fillText(`ಐಡಿ: ${p.id} | ಪ್ರಾಂಶುಪಾಲರು: ${p.name}`, 56, 165);
-    ctx.font = "22px 'Noto Sans Kannada', sans-serif";
-    ctx.fillText(`ಶಾಲೆ: ${p.schoolName}`, 56, 210);
-    ctx.fillText(`ಊರು: ${p.village} | ತಾಲೂಕು: ${p.taluk} | ಜಿಲ್ಲೆ: ${p.district}`, 56, 255);
-    ctx.fillText(`ಮೊಬೈಲ್: ${p.phone || "-"} | ಶಿಕ್ಷಕರು: ${p.teachersCount} | ಮಕ್ಕಳು: ${p.studentsCount}`, 56, 300);
-    doc.addImage(canvas.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, 210, 297);
-    doc.save(`Principal_ID_${p.id}.pdf`);
-    showToast(`📥 ID ${p.id} PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!`);
+    ctx.fillText(`ಶಿಕ್ಷಕರು ದೇವರು — ಪ್ರಾಂಶುಪಾಲರು ವರದಿ (${yearStr})`, 64, 84);
+
+    const drawContent = (imgObj = null) => {
+      if (imgObj) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(canvas.width - 140, 210, 72, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        ctx.drawImage(imgObj, canvas.width - 212, 138, 144, 144);
+        ctx.restore();
+      }
+
+      const lines = [
+        `ಪ್ರಾಂಶುಪಾಲರು ಐಡಿ: ${school.id} | ಹೆಸರು: ${school.principalName}`,
+        `ಶಾಲೆ: ${school.schoolName} (${school.schoolType || "-"})`,
+        `ಊರು: ${school.village || "-"} | ತಾಲೂಕು: ${school.taluk || "-"} | ಜಿಲ್ಲೆ: ${school.district || "-"}`,
+        `ಮೊಬೈಲ್: ${school.mobile || "-"} | ಸನ್ / ವರ್ಷ: ${yearStr}`,
+        `ಒಟ್ಟು ಶಿಕ್ಷಕರು: ${tCount} | ಚಾಲಕರು: ${dCount} | ವರ್ಕರ್ಸ್: ${wCount} | ಮಕ್ಕಳು: ${sCount}`
+      ];
+
+      let y = 156;
+      ctx.fillStyle = "#0f172a";
+      lines.forEach((line, idx) => {
+        ctx.font = idx === 0 ? "bold 26px 'Noto Sans Kannada', sans-serif" : "22px 'Noto Sans Kannada', sans-serif";
+        ctx.fillText(line, 56, y);
+        y += 40;
+      });
+
+      y = Math.max(y + 18, 330);
+      const entries = logs.length
+        ? logs.slice(0, 20).map(l => `ದಿನಾಂಕ: ${l.date} | ಪಾತ್ರ: ${l.role} | ID: ${l.personId} | ಸಮಯ: ${l.time} | ಸ್ಥಿತಿ: ${l.status}`)
+        : [`${yearStr} ನೇ ಸನ್ / ವರ್ಷದ ಹಾಜರಾತಿ ದಾಖಲೆ ಲಭ್ಯವಿದೆ.`];
+
+      entries.forEach((txt, i) => {
+        y += 46;
+        ctx.strokeStyle = "#4f46e5";
+        ctx.strokeRect(56, y - 32, canvas.width - 112, 38);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "19px 'Noto Sans Kannada', sans-serif";
+        ctx.fillText(`${i + 1}. ${txt}`, 68, y - 6);
+      });
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF("p", "mm", "a4");
+      doc.addImage(canvas.toDataURL("image/jpeg", 0.85), "JPEG", 0, 0, 210, 297);
+      doc.save(`Master_Principal_${school.id}_${yearStr}.pdf`);
+      showMasterToast(`📥 ${yearStr} ನೇ ಸನ್ / ವರ್ಷದ PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!`);
+    };
+
+    if (school.photo) {
+      const img = new Image();
+      img.onload = () => drawContent(img);
+      img.onerror = () => drawContent(null);
+      img.src = school.photo;
+    } else {
+      drawContent(null);
+    }
   }
 
-  function calcDaysElapsed(isoStr) {
-    if (!isoStr) return 0;
-    return Math.max(0, Math.floor((Date.now() - new Date(isoStr).getTime()) / (1000 * 60 * 60 * 24)));
-  }
+  function renderMasterPanel() {
+    const db = syncPermissionExpiry(getMasterDb());
+    const query = (document.getElementById("mSearchInput")?.value || "").trim().toLowerCase();
 
-  function renderDashboard(force = false) {
-    const principals = getSyncedPrincipals();
-    const sig = JSON.stringify(principals.map(p => [p.id, p.name, p.schoolName, p.teachersCount, p.studentsCount, p.membershipMonths, p.locked, expandedPrincipalId]));
-    if (!force && sig === lastSnapshotSignature) return;
-    lastSnapshotSignature = sig;
+    const schools = (db.schools || []).filter(s => {
+      if (!query) return true;
+      return (
+        String(s.id || "").toLowerCase().includes(query) ||
+        String(s.principalName || "").toLowerCase().includes(query) ||
+        String(s.schoolName || "").toLowerCase().includes(query) ||
+        String(s.village || "").toLowerCase().includes(query)
+      );
+    });
 
-    const listEl = document.getElementById("principalsListContainer");
-    if (!principals.length) {
-      listEl.innerHTML = `<div class="school-id-card" style="cursor:default; text-align:center;">ಲಾಗಿನ್ ಆದ ಪ್ರಾಂಶುಪಾಲರ ಐಡಿಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</div>`;
+    const activeCount = (db.schools || []).filter(isPrincipalPermissionValid).length;
+    const pendingCount = (db.schools || []).length - activeCount;
+
+    document.getElementById("mTotalPrincipals").textContent = (db.schools || []).length;
+    document.getElementById("mActivePrincipals").textContent = activeCount;
+    document.getElementById("mPendingPrincipals").textContent = pendingCount;
+
+    const box = document.getElementById("masterPrincipalsContainer");
+    if (!schools.length) {
+      box.innerHTML = `<p style="font-size:0.86rem; color:var(--muted); padding:10px 0;">ಯಾವುದೇ ಪ್ರಾಂಶುಪಾಲರು ID ಕಂಡುಬಂದಿಲ್ಲ.</p>`;
       return;
     }
 
-    listEl.innerHTML = principals.map(p => {
-      const hasMembership = Number(p.membershipMonths) > 0 && p.membershipStartDate;
-      const daysUsed = calcDaysElapsed(p.membershipStartDate);
-      const isExpanded = expandedPrincipalId === p.id;
-
-      const membershipHtml = hasMembership
-        ? `<div class="active-member-box">✅ ಮೆಂಬರ್‌ಶಿಪ್: <strong>${p.membershipMonths} ತಿಂಗಳು</strong> • ಕಳೆದ ದಿನಗಳು: <strong>${daysUsed} ದಿನ</strong></div>`
-        : `<div class="need-membership-red">ಇವರಿಗೆ ಮೆಂಬರ್‌ಶಿಪ್ ಅನ್ನು ಕೊಡಿ</div>`;
-
-      const lockBannerHtml = p.locked
-        ? `<div class="locked-banner">⛔ ನಿಮಗೆ ಲಾಕ್ ಮಾಡಿದ್ದಾರೆ</div>`
-        : "";
-
-      const innerDownloadHtml = isExpanded
-        ? `<div class="inner-pdf-box">
-             <button type="button" class="btn btn-primary" onclick="downloadPrincipalPdfInside('${p.id}')">📥 PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</button>
-           </div>`
+    box.innerHTML = schools.map(s => {
+      const valid = isPrincipalPermissionValid(s);
+      const savedMonths = s.permissionMonths || 1;
+      const expiryLabel = valid && s.permissionExpiresAt
+        ? ` (${s.permissionMonths || 1} ತಿಂಗಳು • ${formatExpiryDateKn(s.permissionExpiresAt)} ವರೆಗೆ)`
         : "";
 
       return `
-        <div class="school-id-card" onclick="togglePrincipalCardExpand('${p.id}', event)">
-          <div class="school-id-top">
-            <img src="${p.photo}" class="avatar-circle" alt="${p.name}" />
-            <div style="flex:1; min-width:210px;">
-              <div class="id-tag">ID ${p.id}</div>
-              <div style="font-size:1.05rem; font-weight:900;">${p.schoolName}</div>
-              <div style="font-size:0.84rem; color:#e0e7ff; margin-top:2px;">ಪ್ರಾಂಶುಪಾಲರು: <strong>${p.name}</strong></div>
-              <div style="font-size:0.8rem; color:#c7d2fe; margin-top:2px;">
-                ${p.village}, ${p.taluk}, ${p.district}
+        <div class="p-card">
+          <div class="p-top">
+            <div class="p-info-wrap">
+              <img src="${s.photo || ''}" class="avatar" onerror="this.style.display='none'" />
+              <div>
+                <div>
+                  <span class="id-badge">🆔 ${s.id}</span>
+                  <strong style="font-size:0.98rem; margin-left:6px;">${s.principalName || "-"}</strong>
+                </div>
+                <div style="margin-top:5px;">
+                  ${valid
+                    ? `<span class="status-ok">✅ ಪರ್ಮಿಷನ್ ಚಾಲ್ತಿಯಲ್ಲಿದೆ${expiryLabel}</span>`
+                    : `<span class="status-no">❌ ಪರ್ಮಿಷನ್ ಬಾಕಿ / ಮುಗಿದಿದೆ</span>`
+                  }
+                  ${s.permissionRequested && !valid ? `<span style="margin-left:6px; font-size:0.74rem; font-weight:800; color:#b45309;">📩 ನ್ಯೂ ಪರ್ಮಿಷನ್ ಕೇಳಿದ್ದಾರೆ</span>` : ""}
+                </div>
+                <div style="font-size:0.78rem; color:var(--muted); margin-top:5px;">
+                  🏫 <strong>${s.schoolName || "-"}</strong> • 📍 ${s.village || "-"}, ${s.taluk || "-"}, ${s.district || "-"} • 📞 ${s.mobile || "-"}
+                </div>
               </div>
-              <div style="font-size:0.84rem; color:#fde047; margin-top:6px; font-weight:800;">
-                ಶಿಕ್ಷಕರು: ${p.teachersCount} &nbsp;|&nbsp; ಮಕ್ಕಳು: ${p.studentsCount}
-              </div>
-              <div style="font-size:0.84rem; color:#ffffff; margin-top:6px; font-weight:800;">
-                ನಂಬರ್: ${p.phone || "-"}
-                ${p.phone ? `<a href="tel:${p.phone}" class="btn btn-success" style="padding:5px 10px; margin-left:8px; text-decoration:none;">📞 ಕಾಲ್</a>` : ""}
-              </div>
-              ${membershipHtml}
-              ${lockBannerHtml}
             </div>
           </div>
 
-          ${innerDownloadHtml}
-
-          <div class="controls-row">
-            <select id="monthsSel_${p.id}" style="max-width:165px;">
-              <option value="">ತಿಂಗಳು ಆಯ್ಕೆ ಮಾಡಿ</option>
-              <option value="1" ${p.membershipMonths === 1 ? "selected" : ""}>1 ತಿಂಗಳು</option>
-              <option value="2" ${p.membershipMonths === 2 ? "selected" : ""}>2 ತಿಂಗಳು</option>
-              <option value="3" ${p.membershipMonths === 3 ? "selected" : ""}>3 ತಿಂಗಳು</option>
-              <option value="6" ${p.membershipMonths === 6 ? "selected" : ""}>6 ತಿಂಗಳು</option>
-              <option value="9" ${p.membershipMonths === 9 ? "selected" : ""}>9 ತಿಂಗಳು</option>
-              <option value="12" ${p.membershipMonths === 12 ? "selected" : ""}>1 ವರ್ಷ (12 ತಿಂಗಳು)</option>
+          <div class="perm-controls">
+            <label style="font-size:0.8rem; font-weight:900; color:#1e293b;">⏳ ಪರ್ಮಿಷನ್ ಅವಧಿ:</label>
+            <select id="permMonthsSelect_${s.id}">
+              <option value="1" ${savedMonths === 1 ? "selected" : ""}>1 ತಿಂಗಳು</option>
+              <option value="3" ${savedMonths === 3 ? "selected" : ""}>3 ತಿಂಗಳು</option>
+              <option value="6" ${savedMonths === 6 ? "selected" : ""}>6 ತಿಂಗಳು</option>
+              <option value="12" ${savedMonths === 12 ? "selected" : ""}>1 ವರ್ಷ (12 ತಿಂಗಳು)</option>
             </select>
 
-            <button type="button" class="btn btn-primary" onclick="confirmMembershipMonths('${p.id}')">✅ OK</button>
-
-            <button type="button" class="btn ${p.locked ? "btn-success" : "btn-warn"}" onclick="toggleLockState('${p.id}')">
-              ${p.locked ? "🟢 OK (ಓಪನ್)" : "🔒 ಲಾಕ್"}
+            <button type="button" class="btn btn-green" onclick="grantDurationPermission('${s.id}')">
+              ✅ OK / ಪರ್ಮಿಷನ್ ಕೊಡಿ
             </button>
 
-            <button type="button" class="btn btn-danger" onclick="deletePrincipalAuto('${p.id}')">
+            ${valid ? `
+              <button type="button" class="btn btn-dark" onclick="revokePermission('${s.id}')">
+                🔒 ಪರ್ಮಿಷನ್ ನಿಲ್ಲಿಸಿ
+              </button>
+            ` : ""}
+
+            <button type="button" class="btn btn-indigo" onclick="openYearSelectModal('${s.id}')">
+              📥 PDF ಡೌನ್‌ಲೋಡ್
+            </button>
+
+            <button type="button" class="btn btn-red" onclick="deletePrincipalId('${s.id}')">
               🗑️ ಡಿಲೀಟ್
             </button>
           </div>
@@ -587,25 +581,13 @@
     }).join("");
   }
 
-  function renderViews() {
-    const isOpen = Boolean(masterStore.unlocked);
-    document.getElementById("masterGateView").classList.toggle("hidden", isOpen);
-    document.getElementById("masterDashboardView").classList.toggle("hidden", !isOpen);
-    document.getElementById("lockPanelBtn").classList.toggle("hidden", !isOpen);
-    if (isOpen) renderDashboard(true);
-  }
-
   window.addEventListener("storage", (e) => {
-    if ((e.key === MAIN_APP_DB_KEY || e.key === LINK_SYNC_KEY) && masterStore.unlocked) {
-      renderDashboard(true);
+    if (e.key === MASTER_DB_KEY || e.key === "SHIKSHAKARU_DEVARU_V14_SAFE") {
+      renderMasterPanel();
     }
   });
 
-  setInterval(() => {
-    if (masterStore.unlocked) renderDashboard(false);
-  }, 1500);
-
-  renderViews();
+  renderMasterPanel();
 </script>
 </body>
 </html>
