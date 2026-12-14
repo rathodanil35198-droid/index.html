@@ -2,7 +2,14 @@
 <html lang="kn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3730a3" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
   <title>👑 ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್ — ಶಿಕ್ಷಕರು ದೇವರು</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
   <style>
@@ -24,6 +31,85 @@
       min-height: 100vh;
       padding-bottom: 50px;
     }
+
+    /* 2-Second Real App Logo Splash */
+    #masterSplash {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(145deg, #1e1b4b 0%, #3730a3 55%, #7c3aed 100%);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+      transition: opacity 0.25s ease;
+    }
+    #masterSplash.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .splash-logo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fde047;
+      background: #ffffff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transform: scale(0.55);
+      animation: realLogoPop 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes realLogoPop {
+      0% { transform: scale(0.55); opacity: 0.35; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1.0); opacity: 1; }
+    }
+
+    /* Master Code Lock Gate */
+    #codeLockScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: linear-gradient(145deg, #1e1b4b 0%, #312e81 60%, #4f46e5 100%);
+    }
+    .lock-card {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 390px;
+      width: 100%;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+    .lock-card h2 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .lock-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .lock-input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid #4f46e5;
+      font-size: 1.2rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 6px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+    }
+
     .header {
       background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #7c3aed 100%);
       color: #fff;
@@ -74,6 +160,12 @@
       border-radius: 14px;
       padding: 13px;
       margin-bottom: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .p-card.selected-id {
+      border-color: #4f46e5;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.16);
+      background: #ffffff;
     }
     .p-top {
       display: flex;
@@ -81,6 +173,7 @@
       align-items: flex-start;
       gap: 10px;
       flex-wrap: wrap;
+      cursor: pointer;
     }
     .p-info-wrap { display: flex; align-items: center; gap: 10px; }
     .avatar {
@@ -121,6 +214,19 @@
       font-weight: 800;
       display: inline-block;
     }
+    .school-counts-box {
+      margin-top: 10px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #1e1b4b;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
     .perm-controls {
       margin-top: 12px;
       padding-top: 10px;
@@ -154,6 +260,7 @@
     .btn:active { transform: scale(0.98); }
     .btn-green { background: linear-gradient(135deg, #16a34a, #15803d); }
     .btn-indigo { background: linear-gradient(135deg, #4f46e5, #2563eb); }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #ea580c); }
     .btn-red { background: linear-gradient(135deg, #e11d48, #be123c); }
     .btn-dark { background: linear-gradient(135deg, #334155, #0f172a); }
     .modal-bg {
@@ -197,51 +304,88 @@
 </head>
 <body>
 
-<header class="header">
-  <div class="header-inner">
-    <div>
-      <h1>👑 ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್ — ಶಿಕ್ಷಕರು ದೇವರು</h1>
-      <p>ಲಿಂಕ್ ಆಗಿರುವ ಎಲ್ಲಾ ಪ್ರಾಂಶುಪಾಲರು ID, ಅವಧಿ ಪರ್ಮಿಷನ್, PDF & ಡಿಲೀಟ್ ನಿಯಂತ್ರಣ</p>
-    </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button type="button" class="btn btn-green" onclick="renderMasterPanel()">🔄 ರಿಫ್ರೆಶ್ ಮಾಡಿ</button>
-      <a href="./index.html" class="btn btn-dark" style="text-decoration:none;">🏠 ಮುಖ್ಯ ಆ್ಯಪ್</a>
-    </div>
-  </div>
-</header>
+<!-- 2-Second Real App Logo Splash -->
+<div id="masterSplash">
+  <img src="./logo.png" alt="ಶಿಕ್ಷಕರು ದೇವರು ಲೋಗೋ" class="splash-logo" onerror="this.style.display='none'" />
+  <div style="margin-top:14px; font-size:1.3rem; font-weight:900;">👑 ಶಿಕ್ಷಕರು ದೇವರು</div>
+  <div style="font-size:0.78rem; opacity:0.92; margin-top:4px;">ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್</div>
+</div>
 
-<div class="container">
-  <div class="stats-row">
-    <div class="stat-box">
-      <div class="stat-num" id="mTotalPrincipals">0</div>
-      <div class="stat-lbl">ಒಟ್ಟು ಪ್ರಾಂಶುಪಾಲರು ID</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-num" style="color:var(--success);" id="mActivePrincipals">0</div>
-      <div class="stat-lbl">ಪರ್ಮಿಷನ್ ಚಾಲ್ತಿಯಲ್ಲಿರುವವು</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-num" style="color:var(--danger);" id="mPendingPrincipals">0</div>
-      <div class="stat-lbl">ಪರ್ಮಿಷನ್ ಬಾಕಿ / ಮುಗಿದವು</div>
-    </div>
+<!-- Master Code Lock Screen ("ಕೋಡ್ ನಮ್ಮ ವಿಷಯ") -->
+<section id="codeLockScreen" class="hidden">
+  <div class="lock-card">
+    <img src="./logo.png" alt="ಲೋಗೋ" style="width:74px; height:74px; border-radius:50%; object-fit:cover; border:2.5px solid #4f46e5; margin:0 auto 10px; display:block;" onerror="this.style.display='none'" />
+    <h2>🔐 ಕೋಡ್ ನಮ್ಮ ವಿಷಯ</h2>
+    <p>ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್ ಐಡಿಗಳನ್ನು ನೋಡಲು ನಿಮ್ಮ ರಹಸ್ಯ ಕೋಡ್ ಹಾಕಿ.</p>
+    <form onsubmit="unlockMasterWithCode(event)">
+      <input
+        type="password"
+        id="masterSecretCodeInput"
+        class="lock-input"
+        inputmode="numeric"
+        placeholder="••••••••••"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="btn btn-indigo" style="width:100%; justify-content:center; padding:11px;">
+        🔓 ಕೋಡ್ ದೃಢೀಕರಿಸಿ
+      </button>
+    </form>
   </div>
+</section>
 
-  <div class="card">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-      <h2 style="font-size:1rem; color:var(--primary); font-weight:900;">📋 ಲಿಂಕ್ ಆಗಿರುವ ಪ್ರಾಂಶುಪಾಲರು ID ಪಟ್ಟಿ</h2>
-      <input type="text" id="mSearchInput" placeholder="ID ಅಥವಾ ಹೆಸರು / ಶಾಲೆ ಹುಡುಕಿ..." oninput="renderMasterPanel()" style="min-width:210px;" />
+<!-- Main Master Panel UI -->
+<div id="masterMainApp" class="hidden">
+  <header class="header">
+    <div class="header-inner">
+      <div>
+        <h1>👑 ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್ — ಶಿಕ್ಷಕರು ದೇವರು</h1>
+        <p>ಲಿಂಕ್ ಆಗಿರುವ ಎಲ್ಲಾ ಪ್ರಾಂಶುಪಾಲರು ID, ಶಾಲೆಯ ಶಿಕ್ಷಕರು/ಮಕ್ಕಳು, ಪರ್ಮಿಷನ್ & PDF</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" id="masterInstallBtn" class="btn btn-amber hidden" onclick="installMasterApp()">
+          📲 ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ
+        </button>
+        <button type="button" class="btn btn-green" onclick="renderMasterPanel()">🔄 ರಿಫ್ರೆಶ್ ಮಾಡಿ</button>
+        <button type="button" class="btn btn-dark" onclick="lockMasterPanelNow()">🔒 ಲಾಕ್ ಮಾಡಿ</button>
+        <a href="./index.html" class="btn btn-indigo" style="text-decoration:none;">🏠 ಮುಖ್ಯ ಆ್ಯಪ್</a>
+      </div>
     </div>
-    <div id="masterPrincipalsContainer"></div>
+  </header>
+
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-num" id="mTotalPrincipals">0</div>
+        <div class="stat-lbl">ಒಟ್ಟು ಪ್ರಾಂಶುಪಾಲರು ID</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--success);" id="mActivePrincipals">0</div>
+        <div class="stat-lbl">ಪರ್ಮಿಷನ್ ಚಾಲ್ತಿಯಲ್ಲಿರುವವು</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--danger);" id="mPendingPrincipals">0</div>
+        <div class="stat-lbl">ಪರ್ಮಿಷನ್ ಬಾಕಿ / ಮುಗಿದವು</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h2 style="font-size:1rem; color:var(--primary); font-weight:900;">📋 ಲಿಂಕ್ ಆಗಿರುವ ಪ್ರಾಂಶುಪಾಲರು ID ಪಟ್ಟಿ</h2>
+        <input type="text" id="mSearchInput" placeholder="ID ಅಥವಾ ಹೆಸರು / ಶಾಲೆ ಹುಡುಕಿ..." oninput="renderMasterPanel()" style="min-width:210px;" />
+      </div>
+      <div id="masterPrincipalsContainer"></div>
+    </div>
   </div>
 </div>
 
-<!-- ವರ್ಷ ಆಯ್ಕೆ ಮಾಡಿ PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡುವ ಮಾಡಲ್ -->
+<!-- ವರ್ಷ ಆಯ್ಕೆ ಮಾಡಿ PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡುವ ಮಾಡಲ್ (ID ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ ಮಾತ್ರ ತೆರೆಯುತ್ತದೆ) -->
 <div id="yearSelectModal" class="modal-bg hidden">
   <div class="modal-card">
     <h3 style="color:var(--primary); margin-bottom:6px;">📅 ಯಾವ ಸನ್ / ವರ್ಷದ PDF ಬೇಕು ಆಯ್ಕೆ ಮಾಡಿ</h3>
     <p id="yearModalTargetInfo" style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;"></p>
     <div id="yearButtonsList" style="display:flex; flex-direction:column; gap:8px;"></div>
-    <button type="button" class="btn btn-dark" style="width:100%; margin-top:12px;" onclick="closeYearSelectModal()">❌ ಮುಚ್ಚಿ</button>
+    <button type="button" class="btn btn-dark" style="width:100%; justify-content:center; margin-top:12px;" onclick="closeYearSelectModal()">❌ ಮುಚ್ಚಿ</button>
   </div>
 </div>
 
@@ -249,7 +393,11 @@
 
 <script>
   const MASTER_DB_KEY = "SHIKSHAKARU_DEVARU_V15_5YR";
-  let pendingPdfPrincipalId = null;
+  const MASTER_ACCESS_CODE = "9353444070";
+  const MASTER_UNLOCK_KEY = "SHIKSHAKARU_MASTER_UNLOCKED_V1";
+
+  let selectedPrincipalId = null;
+  let deferredMasterInstall = null;
 
   function showMasterToast(msg) {
     const t = document.getElementById("masterToast");
@@ -259,6 +407,130 @@
     window.__mToastTimer = setTimeout(() => t.classList.remove("show"), 3500);
   }
 
+  function speakMaster(msg) {
+    if (!("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(msg);
+      u.lang = "kn-IN";
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
+
+  /* ==================== PWA INSTALL BUTTON ==================== */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredMasterInstall = e;
+    const btn = document.getElementById("masterInstallBtn");
+    if (btn) btn.classList.remove("hidden");
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredMasterInstall = null;
+    const btn = document.getElementById("masterInstallBtn");
+    if (btn) btn.classList.add("hidden");
+    const doneText = "ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್ ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ!";
+    showMasterToast(doneText);
+    speakMaster(doneText);
+  });
+
+  async function installMasterApp() {
+    if (deferredMasterInstall) {
+      deferredMasterInstall.prompt();
+      const res = await deferredMasterInstall.userChoice;
+      deferredMasterInstall = null;
+      if (res && res.outcome === "accepted") {
+        const msg = "ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್ ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಗುತ್ತಿದೆ";
+        showMasterToast(msg);
+        speakMaster(msg);
+      }
+    } else {
+      const tip = "ಬ್ರೌಸರ್ ಮೆನು ಒತ್ತಿ Add to Home screen ಆಯ್ಕೆ ಮಾಡಿ";
+      showMasterToast(tip);
+      speakMaster(tip);
+    }
+  }
+
+  /* ==================== MASTER CODE LOCK ("ಕೋಡ್ ನಮ್ಮ ವಿಷಯ") ==================== */
+  function isMasterUnlocked() {
+    return sessionStorage.getItem(MASTER_UNLOCK_KEY) === "YES";
+  }
+
+  function applyLockOrMainView() {
+    const lockSec = document.getElementById("codeLockScreen");
+    const mainApp = document.getElementById("masterMainApp");
+    if (isMasterUnlocked()) {
+      lockSec.classList.add("hidden");
+      mainApp.classList.remove("hidden");
+      renderMasterPanel();
+    } else {
+      mainApp.classList.add("hidden");
+      lockSec.classList.remove("hidden");
+      const inp = document.getElementById("masterSecretCodeInput");
+      if (inp) inp.value = "";
+    }
+  }
+
+  function unlockMasterWithCode(e) {
+    e.preventDefault();
+    const inp = document.getElementById("masterSecretCodeInput");
+    const code = (inp?.value || "").trim();
+    if (code === MASTER_ACCESS_CODE) {
+      sessionStorage.setItem(MASTER_UNLOCK_KEY, "YES");
+      if (inp) inp.value = "";
+      applyLockOrMainView();
+      showMasterToast("✅ ಕೋಡ್ ಸರಿ ಇದೆ — ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್ ತೆರೆದಿದೆ.");
+      speakMaster("ಕೋಡ್ ಸರಿ ಇದೆ");
+    } else {
+      if (inp) inp.value = "";
+      showMasterToast("❌ ತಪ್ಪಾದ ಕೋಡ್! ಸರಿಯಾದ ಕೋಡ್ ಹಾಕಿ.");
+      speakMaster("ತಪ್ಪಾದ ಕೋಡ್");
+    }
+  }
+
+  function lockMasterPanelNow() {
+    sessionStorage.removeItem(MASTER_UNLOCK_KEY);
+    selectedPrincipalId = null;
+    applyLockOrMainView();
+    showMasterToast("🔒 ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್ ಲಾಕ್ ಆಗಿದೆ.");
+  }
+
+  /* ==================== MOBILE BACK BUTTON FIX ==================== */
+  function pushAppHistoryState() {
+    if (window.history && typeof window.history.pushState === "function") {
+      window.history.pushState({ masterPanel: true, t: Date.now() }, "");
+    }
+  }
+
+  window.addEventListener("popstate", () => {
+    const yearModal = document.getElementById("yearSelectModal");
+    if (yearModal && !yearModal.classList.contains("hidden")) {
+      closeYearSelectModal();
+      pushAppHistoryState();
+      return;
+    }
+    if (selectedPrincipalId !== null) {
+      selectedPrincipalId = null;
+      renderMasterPanel();
+      pushAppHistoryState();
+      return;
+    }
+    if (isMasterUnlocked()) {
+      lockMasterPanelNow();
+      pushAppHistoryState();
+      return;
+    }
+    pushAppHistoryState();
+  });
+
+  /* ==================== DATABASE & PERMISSION LOGIC ==================== */
   function getMasterDb() {
     try {
       const raw = localStorage.getItem(MASTER_DB_KEY) || localStorage.getItem("SHIKSHAKARU_DEVARU_V14_SAFE");
@@ -267,7 +539,6 @@
         lang: base.lang || "kn",
         lastDayKey: base.lastDayKey || "",
         lastMorning9ResetKey: base.lastMorning9ResetKey || "",
-        masterListVisible: base.masterListVisible !== false,
         session: base.session || { screen: "home", principalId: null, principalUnlocked: false, principalTab: "drivers", teacherId: null },
         deletedCodes: Array.isArray(base.deletedCodes) ? base.deletedCodes : [],
         schools: Array.isArray(base.schools) ? base.schools : [],
@@ -316,6 +587,14 @@
     return d.toLocaleDateString("kn-IN", { year: "numeric", month: "short", day: "2-digit" });
   }
 
+  function selectPrincipalIdCard(schoolId) {
+    selectedPrincipalId = (selectedPrincipalId === schoolId) ? null : schoolId;
+    renderMasterPanel();
+    if (selectedPrincipalId === schoolId) {
+      openYearSelectModal(schoolId);
+    }
+  }
+
   function grantDurationPermission(schoolId) {
     const sel = document.getElementById("permMonthsSelect_" + schoolId);
     const months = sel ? parseInt(sel.value, 10) : 1;
@@ -354,17 +633,13 @@
     const ok = confirm(`⚠️ ಪ್ರಾಂಶುಪಾಲರು ID: ${schoolId} (${school.principalName} — ${school.schoolName}) ಮತ್ತು ಅದಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ದಾಖಲೆಗಳನ್ನು ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?`);
     if (!ok) return;
 
-    if (!db.deletedCodes.includes(schoolId)) {
-      db.deletedCodes.push(schoolId);
-    }
-
     const removedTeacherIds = db.teachers.filter(t => t.schoolId === schoolId).map(t => t.id);
     const removedDriverIds = db.drivers.filter(d => d.schoolId === schoolId).map(d => d.id);
     const removedWorkerIds = db.workers.filter(w => w.schoolId === schoolId).map(w => w.id);
     const removedStudentIds = db.students.filter(st => st.schoolId === schoolId).map(st => st.id);
     const allRemovedIds = new Set([schoolId, ...removedTeacherIds, ...removedDriverIds, ...removedWorkerIds, ...removedStudentIds]);
 
-    db.deletedCodes = Array.from(new Set([...db.deletedCodes, ...allRemovedIds]));
+    db.deletedCodes = Array.from(new Set([...(db.deletedCodes || []), ...allRemovedIds]));
     db.schools = db.schools.filter(s => s.id !== schoolId);
     db.teachers = db.teachers.filter(t => t.schoolId !== schoolId);
     db.drivers = db.drivers.filter(d => d.schoolId !== schoolId);
@@ -377,6 +652,9 @@
       db.session.principalId = null;
       db.session.principalUnlocked = false;
     }
+    if (selectedPrincipalId === schoolId) {
+      selectedPrincipalId = null;
+    }
 
     saveMasterDb(db);
     renderMasterPanel();
@@ -384,17 +662,22 @@
   }
 
   function openYearSelectModal(schoolId) {
+    if (!isMasterUnlocked()) return;
     const db = getMasterDb();
     const school = db.schools.find(s => s.id === schoolId);
     if (!school) return;
-    pendingPdfPrincipalId = schoolId;
-    document.getElementById("yearModalTargetInfo").textContent = `ID: ${school.id} • ${school.principalName} (${school.schoolName})`;
+
+    const tCount = db.teachers.filter(t => t.schoolId === schoolId).length;
+    const sCount = db.students.filter(st => st.schoolId === schoolId).length;
+
+    document.getElementById("yearModalTargetInfo").textContent =
+      `ID: ${school.id} • ${school.principalName} (${school.schoolName}) — ಶಿಕ್ಷಕರು: ${tCount}, ಮಕ್ಕಳು: ${sCount}`;
 
     const currYear = new Date().getFullYear();
     const years = [currYear, currYear - 1, currYear - 2, currYear - 3, currYear - 4];
 
     document.getElementById("yearButtonsList").innerHTML = years.map(yr => `
-      <button type="button" class="btn btn-indigo" style="padding:10px;" onclick="downloadPrincipalYearPdf('${schoolId}', ${yr})">
+      <button type="button" class="btn btn-indigo" style="justify-content:center; padding:10px;" onclick="downloadPrincipalYearPdf('${schoolId}', ${yr})">
         📥 ${yr} ನೇ ಸನ್ / ವರ್ಷದ PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
       </button>
     `).join("");
@@ -404,7 +687,6 @@
 
   function closeYearSelectModal() {
     document.getElementById("yearSelectModal").classList.add("hidden");
-    pendingPdfPrincipalId = null;
   }
 
   async function downloadPrincipalYearPdf(schoolId, year) {
@@ -449,7 +731,7 @@
         `ಶಾಲೆ: ${school.schoolName} (${school.schoolType || "-"})`,
         `ಊರು: ${school.village || "-"} | ತಾಲೂಕು: ${school.taluk || "-"} | ಜಿಲ್ಲೆ: ${school.district || "-"}`,
         `ಮೊಬೈಲ್: ${school.mobile || "-"} | ಸನ್ / ವರ್ಷ: ${yearStr}`,
-        `ಒಟ್ಟು ಶಿಕ್ಷಕರು: ${tCount} | ಚಾಲಕರು: ${dCount} | ವರ್ಕರ್ಸ್: ${wCount} | ಮಕ್ಕಳು: ${sCount}`
+        `ಫುಲ್ ಶಾಲೆಯಲ್ಲಿ — ಒಟ್ಟು ಶಿಕ್ಷಕರು: ${tCount} | ಒಟ್ಟು ಮಕ್ಕಳು: ${sCount} (ಚಾಲಕರು: ${dCount}, ವರ್ಕರ್ಸ್: ${wCount})`
       ];
 
       let y = 156;
@@ -492,6 +774,7 @@
   }
 
   function renderMasterPanel() {
+    if (!isMasterUnlocked()) return;
     const db = syncPermissionExpiry(getMasterDb());
     const query = (document.getElementById("mSearchInput")?.value || "").trim().toLowerCase();
 
@@ -525,15 +808,20 @@
         ? ` (${s.permissionMonths || 1} ತಿಂಗಳು • ${formatExpiryDateKn(s.permissionExpiresAt)} ವರೆಗೆ)`
         : "";
 
+      const teachersCount = db.teachers.filter(t => t.schoolId === s.id).length;
+      const studentsCount = db.students.filter(st => st.schoolId === s.id).length;
+      const isSelected = selectedPrincipalId === s.id;
+
       return `
-        <div class="p-card">
-          <div class="p-top">
+        <div class="p-card ${isSelected ? "selected-id" : ""}">
+          <div class="p-top" onclick="selectPrincipalIdCard('${s.id}')" title="PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ID ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ">
             <div class="p-info-wrap">
               <img src="${s.photo || ''}" class="avatar" onerror="this.style.display='none'" />
               <div>
                 <div>
                   <span class="id-badge">🆔 ${s.id}</span>
                   <strong style="font-size:0.98rem; margin-left:6px;">${s.principalName || "-"}</strong>
+                  ${isSelected ? `<span style="margin-left:6px; font-size:0.72rem; font-weight:900; color:#4f46e5;">(ಆಯ್ಕೆಯಾಗಿದೆ)</span>` : ""}
                 </div>
                 <div style="margin-top:5px;">
                   ${valid
@@ -547,6 +835,11 @@
                 </div>
               </div>
             </div>
+          </div>
+
+          <div class="school-counts-box">
+            <span>👩‍🏫 ಫುಲ್ ಶಾಲೆಯಲ್ಲಿ ಶಿಕ್ಷಕರು: <strong>${teachersCount}</strong></span>
+            <span>🧒 ಫುಲ್ ಶಾಲೆಯಲ್ಲಿ ಮಕ್ಕಳು: <strong>${studentsCount}</strong></span>
           </div>
 
           <div class="perm-controls">
@@ -568,10 +861,6 @@
               </button>
             ` : ""}
 
-            <button type="button" class="btn btn-indigo" onclick="openYearSelectModal('${s.id}')">
-              📥 PDF ಡೌನ್‌ಲೋಡ್
-            </button>
-
             <button type="button" class="btn btn-red" onclick="deletePrincipalId('${s.id}')">
               🗑️ ಡಿಲೀಟ್
             </button>
@@ -587,7 +876,21 @@
     }
   });
 
-  renderMasterPanel();
+  window.addEventListener("load", () => {
+    pushAppHistoryState();
+    setTimeout(() => {
+      const sp = document.getElementById("masterSplash");
+      if (sp) {
+        sp.classList.add("fade-out");
+        setTimeout(() => {
+          sp.classList.add("hidden");
+          applyLockOrMainView();
+        }, 250);
+      } else {
+        applyLockOrMainView();
+      }
+    }, 2000);
+  });
 </script>
 </body>
 </html>
